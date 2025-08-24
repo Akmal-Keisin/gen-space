@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MasterData\Region;
+namespace App\Http\Controllers\Region;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\MasterData\Group\GroupViewController;
-use App\Http\Controllers\MasterData\Region\RegionViewController;
-use App\Http\Controllers\MasterData\User\UserViewController;
-use App\Http\Controllers\MasterData\Village\VillageViewController;
+use App\Http\Controllers\Group\GroupViewController;
+use App\Http\Controllers\Region\RegionViewController;
+use App\Http\Controllers\User\UserViewController;
+use App\Http\Controllers\Village\VillageViewController;
 use App\Models\Village;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;

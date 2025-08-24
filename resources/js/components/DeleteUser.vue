@@ -3,8 +3,8 @@ import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 // Components
-import HeadingSmall from '@/components/heading/HeadingSmall.vue';
-import InputError from '@/components/InputError.vue';
+import HeadingSmall from '@/components/custom-ui/typography/HeadingSmall.vue';
+import InputError from '@/components/custom-ui/typography/InputError.vue';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,

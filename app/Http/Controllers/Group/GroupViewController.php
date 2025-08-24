@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MasterData\Group;
+namespace App\Http\Controllers\Group;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

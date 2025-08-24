@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MasterData\Village;
+namespace App\Http\Controllers\Village;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
