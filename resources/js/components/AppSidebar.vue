@@ -1,57 +1,90 @@
 <script setup lang="ts">
-import NavFooter from '@/components/NavFooter.vue';
-import NavMain from '@/components/NavMain.vue';
-import NavUser from '@/components/NavUser.vue';
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/vue3';
-import { LayoutGrid } from 'lucide-vue-next';
+import type { SidebarProps } from '@/components/ui/sidebar';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutGrid,
+import NavMain from '@/components/nav/NavMain.vue';
+import NavUser from '@/components/nav/NavUser.vue';
+import { MapPinHouse, Shield, Users } from 'lucide-vue-next';
+
+import NavSetting from '@/components/nav/NavSetting.vue';
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
+import { route } from 'ziggy-js';
+
+const props = withDefaults(defineProps<SidebarProps>(), {
+    collapsible: 'icon',
+});
+
+// This is sample data.
+const data = {
+    user: {
+        name: 'shadcn',
+        email: 'm@example.com',
+        avatar: '/avatars/shadcn.jpg',
     },
-];
-
-const footerNavItems: NavItem[] = [
-    // {
-    //     title: 'Github Repo',
-    //     href: 'https://github.com/laravel/vue-starter-kit',
-    //     icon: Folder,
-    // },
-    // {
-    //     title: 'Documentation',
-    //     href: 'https://laravel.com/docs/starter-kits#vue',
-    //     icon: BookOpen,
-    // },
-];
+    navMain: [
+        {
+            title: 'Users',
+            url: '#',
+            icon: Users,
+            isActive: true,
+        },
+    ],
+    navSetting: [
+        {
+            title: 'Master Data Regional',
+            url: '#',
+            icon: MapPinHouse,
+            isActive: true,
+            items: [
+                {
+                    title: 'Daerah',
+                    url: route('master-data.region.index'),
+                },
+                {
+                    title: 'Desa',
+                    url: route('master-data.village.index'),
+                },
+                {
+                    title: 'Kelompok',
+                    url: route('master-data.group.index'),
+                },
+            ],
+        },
+        {
+            title: 'Role & Permission',
+            url: '#',
+            icon: Shield,
+            isActive: true,
+            items: [
+                {
+                    title: 'Assign Role',
+                    url: route('master-data.users.index'),
+                },
+                {
+                    title: 'Role',
+                    url: '#',
+                },
+                {
+                    title: 'Permission',
+                    url: '#',
+                },
+            ],
+        },
+    ],
+};
 </script>
 
 <template>
-    <Sidebar collapsible="icon" variant="inset">
+    <Sidebar v-bind="props">
         <SidebarHeader>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton size="lg" as-child>
-                        <Link class="font-bold" :href="route('dashboard')">
-                            <!-- <AppLogo /> -->
-                            NS Project Demo
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
+            <!-- <TeamSwitcher :teams="data.teams" /> -->
         </SidebarHeader>
-
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="data.navMain" />
+            <NavSetting :items="data.navSetting" />
         </SidebarContent>
-
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
-            <NavUser />
+            <NavUser :user="data.user" />
         </SidebarFooter>
+        <SidebarRail />
     </Sidebar>
-    <slot />
 </template>
