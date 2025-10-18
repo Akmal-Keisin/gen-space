@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import NavMain from '@/components/nav/NavMain.vue';
-import NavUser from '@/components/nav/NavUser.vue';
+import NavMain from '@/components/layouts/nav/NavMain.vue';
+import NavUser from '@/components/layouts/nav/NavUser.vue';
 import { MapPinHouse, Shield, Users } from 'lucide-vue-next';
 
-import NavSetting from '@/components/nav/NavSetting.vue';
+import NavSetting from '@/components/layouts/nav/NavSetting.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
 import { route } from 'ziggy-js';
 

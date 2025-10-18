@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('groups', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('village_id')->constrained('villages')->onDelete('cascade');
+            $table->string('name');
+            $table->timestampsTz();
+            $table->softDeletesTz();
         });
     }
 

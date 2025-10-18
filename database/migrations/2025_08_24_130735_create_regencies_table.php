@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('roles', function (Blueprint $table) {
+        Schema::create('regencies', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('province_id')->constrained('provinces')->onDelete('cascade');
+            $table->string('regency');
+            $table->enum('type', ['Kota', 'Kabupaten']);
+            $table->timestampsTz();
+            $table->softDeletesTz();
         });
     }
 
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roles');
+        Schema::dropIfExists('regencies');
     }
 };

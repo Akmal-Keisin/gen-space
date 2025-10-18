@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('regions', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('regency_id')->constrained('regencies')->onDelete('cascade');
+            $table->string('name');
+            $table->timestampsTz();
+            $table->softDeletesTz();
         });
     }
 
