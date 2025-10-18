@@ -31,6 +31,9 @@ We work in stages (First, Second, Third, ...). Each stage ships focused modules 
 - If a future stage adds/changes behavior, document it under the relevant stage folder and update the guides when merging
 - Keep backward compatibility where possible; note any intentional breaking change
 
+Stage template
+- To create a new stage, copy `requirements/StageTemplate/instructions.md` into `requirements/<YourStageName>/instructions.md`, then fill in the placeholders and add your stage’s module requirement files.
+
 ## How We Work
 - Keep it simple: no unnecessary abstractions; prefer readable, conventional Laravel + Vue code
 - Consistency over cleverness: follow the guides for route names, file locations, components, and spacing
