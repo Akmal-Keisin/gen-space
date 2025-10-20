@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
+use App\Http\Requests\User\StoreUserRequest;
+use App\Http\Requests\User\UpdateUserRequest;
+use App\Models\Group;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class UsersController extends Controller
+{
+    public function index(Request $request): Response
+    {
+        // TODO: filters (group), search (name/phone), sort
+        $users = User::with('group')->latest('id')->paginate(15);
+        return Inertia::render('Users/Index', [
+            'users' => UserResource::collection($users),
+            'can' => [
+                'create' => Gate::allows('master-data.users:create'),
+                'edit' => Gate::allows('master-data.users:edit'),
+                'delete' => Gate::allows('master-data.users:delete'),
+                'detail' => Gate::allows('master-data.users:detail'),
+            ],
+        ]);
+    }
+
+    public function create(): Response
+    {
+        $groups = Group::orderBy('name')->get(['id', 'name']);
+        return Inertia::render('Users/Create', compact('groups'));
+    }
+
+    public function store(StoreUserRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        $user = new User($data);
+        $user->save();
+        return redirect()->route('master-data.users.index')->with('success', 'User created');
+    }
+
+    public function edit(User $user): Response
+    {
+        $user->load('group');
+        $groups = Group::orderBy('name')->get(['id', 'name']);
+        return Inertia::render('Users/Edit', [
+            'user' => new UserResource($user),
+            'groups' => $groups,
+        ]);
+    }
+
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    {
+        $data = $request->validated();
+        // password is optional; if not present, don't override
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
+        $user->update($data);
+        return redirect()->route('master-data.users.index')->with('success', 'User updated');
+    }
+
+    public function show(User $user): Response
+    {
+        $user->load(['group', 'bioData', 'foreignerData', 'educationElementary', 'educationJuniorHigh', 'educationSeniorHigh', 'educationCollege', 'jobData', 'marriageData']);
+        return Inertia::render('Users/Show', [
+            'user' => new UserResource($user),
+            'can' => [
+                'edit' => Gate::allows('master-data.users:edit'),
+                'data' => Gate::allows('master-data.users:edit'),
+            ],
+        ]);
+    }
+
+    public function destroy(User $user): RedirectResponse
+    {
+        $user->delete();
+        return back()->with('success', 'User deleted');
+    }
+}

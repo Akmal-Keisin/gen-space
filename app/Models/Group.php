@@ -3,8 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Group extends Model
 {
-    //
+    use SoftDeletes;
+
+    protected $fillable = [
+        'village_id',
+        'name',
+    ];
+
+    public function village()
+    {
+        return $this->belongsTo(Village::class);
+    }
 }

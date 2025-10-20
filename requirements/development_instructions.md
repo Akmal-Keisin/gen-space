@@ -63,18 +63,22 @@ See `requirements/frontend_development_instructions.md` for details. Highlights:
 - After adding tables/columns, update `database_structure.md`
 
 ## Permissions & Roles
-- Permissions derive from `App\Constant\Permissions`
-- Sync permissions to DB:
 	- `php artisan permissions:sync` (create/update)
 	- `php artisan permissions:sync --prune` (optional prune)
-- Assign roles and permissions via Admin Management module
-- Expose `can` flags in Inertia props to coordinate with UI
 
+## Super Admin Role & Authentication
+
+- We use Spatie Permission. A global bypass is configured via Gate::before in `App\Providers\AppServiceProvider` for admins with the `Super Admin` role.
+- Authentication uses the `Admin` model (stored in `admins` table) with username as the login identifier.
+- Create the Super Admin interactively:
+  - Run the artisan command and follow prompts to set username, name, and password.
+  - Command: `php artisan make:super-admin [username] --name="Your Name"`
+  - Username must be alphanumeric (can include underscore and hyphen)
+  - The role `Super Admin` will be created if missing and assigned.
+  - You can re-run to update the same admin (matched by username).
+- Users table remains for application users (members); Admins table is for authenticated staff/administrators.
 ## Testing & QA
 - Backend: feature tests for routes/permissions, request validation, and model relations
-- Frontend: verify layout patterns, spacing, form validation, dialogs/toasts
-- Run the test suite locally before pushing if available
-
 ## Git & PR Process
 - Branch from `main`, use descriptive names: `feature/<module>-<short-description>` or `fix/<issue>`
 - Keep PRs small and focused; link to the requirement module you’re implementing
@@ -88,4 +92,26 @@ See `requirements/frontend_development_instructions.md` for details. Highlights:
 - Permissions synced (and cache cleared by the command)
 - Inertia props and resources match frontend expectations
 - Tests updated/added where relevant; manual QA done for impacted pages
+
+---
+
+## Current Progress (Oct 19, 2025)
+
+Implemented
+- Master Data: Region, Village, Group (list/create/edit/delete) with Resources and Form Requests
+- Users: list/create/edit/delete, Details view, Additional Data hub
+- User Additional Data sub-modules: Bio, Foreigner, Education (Elementary/Junior/Senior/College), Job, Marriage with single-record upsert
+- Permissions: Constants defined; sync command available via `php artisan permissions:sync` (see routes/console.php). Controllers guarded via middleware; UI now consumes `can` flags to gate buttons.
+- Database: Migrations for core and sub-module tables with `user_id` unique constraints; schema documented in `database/database_structure.md`.
+
+Pending / Follow-ups
+- Master Data filters and cascading selects (Province→Regency→Region for Region/Village/Group forms). Currently lists are provided; client-side filtering logic can be added.
+- Province/Regency list pages (optional this stage); they are used as selects in other modules per requirements.
+- Tests: add minimal feature tests for route permissions and request validation.
+- Optional: expose per-page `can` flags more broadly (e.g., create/edit views) for disabling submit when lacking permission.
+
+How to Verify
+- Run `php artisan migrate` and `php artisan permissions:sync`.
+- Verify Master Data pages under `/master-data/*` and Users under `/master-data/user*` render and respect permissions.
+- Use Hub under `/master-data/user/{id}/data` to manage sub-modules; saving redirects back with a success flash.
 

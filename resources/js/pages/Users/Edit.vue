@@ -1,0 +1,139 @@
+<script setup lang="ts">
+import InputError from '@/components/custom-ui/typography/InputError.vue';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import AppLayout from '@/layouts/AppLayout.vue';
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from 'lucide-vue-next';
+
+interface User {
+    id: number;
+    name: string;
+    phone_number: string;
+    group_id: number | null;
+    group?: {
+        id: number;
+        name: string;
+    };
+}
+
+interface Group {
+    id: number;
+    name: string;
+}
+
+const props = defineProps<{
+    user: User;
+    groups?: Group[];
+}>();
+
+const form = useForm({
+    name: props.user.name,
+    phone_number: props.user.phone_number,
+    group_id: props.user.group_id || '',
+    password: '',
+    password_confirmation: '',
+});
+
+function submit() {
+    form.put(route('master-data.users.update', props.user.id), {
+        preserveScroll: true,
+    });
+}
+</script>
+
+<template>
+    <AppLayout title="Edit User">
+        <div class="space-y-6 p-6">
+            <div class="flex items-center gap-4">
+                <Button variant="outline" size="icon" as-child>
+                    <Link :href="route('master-data.users.index')">
+                        <ArrowLeft class="h-4 w-4" />
+                    </Link>
+                </Button>
+                <div>
+                    <h1 class="text-2xl font-semibold">Edit User</h1>
+                    <p class="text-sm text-muted-foreground">Update user information</p>
+                </div>
+            </div>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>User Information</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <form @submit.prevent="submit" class="space-y-6">
+                        <div class="grid gap-4">
+                            <div class="grid gap-2">
+                                <Label for="name">Full Name</Label>
+                                <Input id="name" v-model="form.name" type="text" placeholder="Enter full name" :aria-invalid="!!form.errors.name" />
+                                <InputError :message="form.errors.name" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="phone_number">Phone Number</Label>
+                                <Input
+                                    id="phone_number"
+                                    v-model="form.phone_number"
+                                    type="text"
+                                    placeholder="Enter phone number"
+                                    :aria-invalid="!!form.errors.phone_number"
+                                />
+                                <InputError :message="form.errors.phone_number" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="group_id">Group</Label>
+                                <select
+                                    id="group_id"
+                                    v-model="form.group_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    :aria-invalid="!!form.errors.group_id"
+                                >
+                                    <option value="">Select group</option>
+                                    <option v-for="group in groups" :key="group.id" :value="group.id">
+                                        {{ group.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.group_id" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="password">New Password (optional)</Label>
+                                <Input
+                                    id="password"
+                                    v-model="form.password"
+                                    type="password"
+                                    placeholder="Leave blank to keep current"
+                                    :aria-invalid="!!form.errors.password"
+                                />
+                                <InputError :message="form.errors.password" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="password_confirmation">Confirm New Password</Label>
+                                <Input
+                                    id="password_confirmation"
+                                    v-model="form.password_confirmation"
+                                    type="password"
+                                    placeholder="Confirm new password"
+                                    :aria-invalid="!!form.errors.password_confirmation"
+                                />
+                                <InputError :message="form.errors.password_confirmation" />
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <Button type="submit" :disabled="form.processing">Update User</Button>
+                            <Button variant="outline" type="button" as-child>
+                                <Link :href="route('master-data.users.index')">Cancel</Link>
+                            </Button>
+                        </div>
+                    </form>
+                </CardContent>
+            </Card>
+        </div>
+    </AppLayout>
+</template>

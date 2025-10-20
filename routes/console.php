@@ -19,3 +19,5 @@ Artisan::command('permissions:sync {--prune}', function () {
         $this->warn('Pruned: ' . implode(', ', $result['pruned']));
     }
 })->purpose('Sync Spatie permissions from App\Constant\Permissions constants');
+
+// Commands are auto-discovered in app/Console/Commands

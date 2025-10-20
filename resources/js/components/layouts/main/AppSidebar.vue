@@ -23,42 +23,42 @@ const data = {
     navMain: [
         {
             title: 'Users',
-            url: '#',
+            url: route('master-data.users.index'),
             icon: Users,
             isActive: true,
         },
     ],
     navSetting: [
         {
-            title: 'Master Data Regional',
+            title: 'Master Data',
             url: '#',
             icon: MapPinHouse,
             isActive: true,
             items: [
                 {
-                    title: 'Daerah',
+                    title: 'Region',
                     url: route('master-data.region.index'),
                 },
                 {
-                    title: 'Desa',
+                    title: 'Village',
                     url: route('master-data.village.index'),
                 },
                 {
-                    title: 'Kelompok',
+                    title: 'Group',
                     url: route('master-data.group.index'),
+                },
+                {
+                    title: 'User',
+                    url: route('master-data.users.index'),
                 },
             ],
         },
         {
-            title: 'Role & Permission',
+            title: 'Admin Settings',
             url: '#',
             icon: Shield,
             isActive: true,
             items: [
-                {
-                    title: 'Assign Role',
-                    url: route('master-data.users.index'),
-                },
                 {
                     title: 'Role',
                     url: '#',

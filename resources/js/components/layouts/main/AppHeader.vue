@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import AppLogo from '@/components/layouts/main/AppLogo.vue';
 import AppLogoIcon from '@/components/layouts/main/AppLogoIcon.vue';
-import AppLogo from '@/components/layouts/nav/AppLogo.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
