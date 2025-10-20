@@ -18,8 +18,15 @@ class UsersController extends Controller
 {
     public function index(Request $request): Response
     {
-        // TODO: filters (group), search (name/phone), sort
-        $users = User::with('group')->latest('id')->paginate(15);
+        $search = $request->input('search');
+
+        // TODO: filters (group), sort
+        $users = User::with('group')
+            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%")
+                ->orWhere('phone_number', 'like', "%{$search}%"))
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
         return Inertia::render('Users/Index', [
             'users' => UserResource::collection($users),
             'can' => [

@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
 
 interface Region {
     id: number;
@@ -23,16 +26,27 @@ interface Region {
 
 interface PaginatedRegions {
     data: Region[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
+    meta: PaginationMeta;
 }
 
 const props = defineProps<{
     regions: PaginatedRegions;
     can?: { create?: boolean; edit?: boolean; delete?: boolean };
 }>();
+
+const search = ref('');
+
+watch(search, (value) => {
+    router.get(
+        route('master-data.region.index'),
+        { search: value },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            only: ['regions'],
+        },
+    );
+});
 
 function deleteRegion(id: number) {
     if (confirm('Are you sure you want to delete this region?')) {
@@ -61,7 +75,12 @@ function deleteRegion(id: number) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>All Regions</CardTitle>
+                    <div class="flex items-center justify-between">
+                        <CardTitle>All Regions</CardTitle>
+                        <div class="w-64">
+                            <Input v-model="search" type="search" placeholder="Search regions..." />
+                        </div>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -99,27 +118,7 @@ function deleteRegion(id: number) {
                         </TableBody>
                     </Table>
 
-                    <div v-if="regions.last_page > 1" class="mt-4 flex items-center justify-between">
-                        <p class="text-sm text-muted-foreground">Showing {{ regions.data.length }} of {{ regions.total }} regions</p>
-                        <div class="flex gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="regions.current_page === 1"
-                                @click="router.visit(route('master-data.region.index', { page: regions.current_page - 1 }))"
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="regions.current_page === regions.last_page"
-                                @click="router.visit(route('master-data.region.index', { page: regions.current_page + 1 }))"
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
+                    <DataPagination :meta="regions.meta" route-name="master-data.region.index" />
                 </CardContent>
             </Card>
         </div>

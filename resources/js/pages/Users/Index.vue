@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -21,10 +22,7 @@ interface User {
 
 interface PaginatedUsers {
     data: User[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
+    meta: PaginationMeta;
 }
 
 const props = defineProps<{
@@ -121,27 +119,7 @@ function deleteUser(id: number) {
                         </TableBody>
                     </Table>
 
-                    <div v-if="users.last_page > 1" class="mt-4 flex items-center justify-between">
-                        <p class="text-sm text-muted-foreground">Showing {{ users.data.length }} of {{ users.total }} users</p>
-                        <div class="flex gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="users.current_page === 1"
-                                @click="router.visit(route('master-data.users.index', { page: users.current_page - 1 }))"
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="users.current_page === users.last_page"
-                                @click="router.visit(route('master-data.users.index', { page: users.current_page + 1 }))"
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
+                    <DataPagination :meta="users.meta" route-name="master-data.users.index" />
                 </CardContent>
             </Card>
         </div>

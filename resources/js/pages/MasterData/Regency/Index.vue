@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button';
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { router } from '@inertiajs/vue3';
+import { ref, watch } from 'vue';
 
 interface Regency {
     id: number;
@@ -19,16 +21,27 @@ interface Regency {
 
 interface PaginatedRegencies {
     data: Regency[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
+    meta: PaginationMeta;
 }
 
 defineProps<{
     regencies: PaginatedRegencies;
     can?: { view?: boolean };
 }>();
+
+const search = ref('');
+
+watch(search, (value) => {
+    router.get(
+        route('master-data.regency.index'),
+        { search: value },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            only: ['regencies'],
+        },
+    );
+});
 </script>
 
 <template>
@@ -43,7 +56,12 @@ defineProps<{
 
             <Card>
                 <CardHeader>
-                    <CardTitle>All Regencies</CardTitle>
+                    <div class="flex items-center justify-between">
+                        <CardTitle>All Regencies</CardTitle>
+                        <div class="w-64">
+                            <Input v-model="search" type="search" placeholder="Search regencies..." />
+                        </div>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -70,27 +88,7 @@ defineProps<{
                         </TableBody>
                     </Table>
 
-                    <div v-if="regencies.last_page > 1" class="mt-4 flex items-center justify-between">
-                        <p class="text-sm text-muted-foreground">Showing {{ regencies.data.length }} of {{ regencies.total }} regencies</p>
-                        <div class="flex gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="regencies.current_page === 1"
-                                @click="router.visit(route('master-data.regency.index', { page: regencies.current_page - 1 }))"
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="regencies.current_page === regencies.last_page"
-                                @click="router.visit(route('master-data.regency.index', { page: regencies.current_page + 1 }))"
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
+                    <DataPagination :meta="regencies.meta" route-name="master-data.regency.index" />
                 </CardContent>
             </Card>
         </div>

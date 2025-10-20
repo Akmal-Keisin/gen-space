@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button';
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { router } from '@inertiajs/vue3';
+import { ref, watch } from 'vue';
 
 interface Province {
     id: number;
@@ -13,16 +15,27 @@ interface Province {
 
 interface PaginatedProvinces {
     data: Province[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
+    meta: PaginationMeta;
 }
 
 defineProps<{
     provinces: PaginatedProvinces;
     can?: { view?: boolean };
 }>();
+
+const search = ref('');
+
+watch(search, (value) => {
+    router.get(
+        route('master-data.province.index'),
+        { search: value },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            only: ['provinces'],
+        },
+    );
+});
 </script>
 
 <template>
@@ -37,7 +50,12 @@ defineProps<{
 
             <Card>
                 <CardHeader>
-                    <CardTitle>All Provinces</CardTitle>
+                    <div class="flex items-center justify-between">
+                        <CardTitle>All Provinces</CardTitle>
+                        <div class="w-64">
+                            <Input v-model="search" type="search" placeholder="Search provinces..." />
+                        </div>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -60,27 +78,7 @@ defineProps<{
                         </TableBody>
                     </Table>
 
-                    <div v-if="provinces.last_page > 1" class="mt-4 flex items-center justify-between">
-                        <p class="text-sm text-muted-foreground">Showing {{ provinces.data.length }} of {{ provinces.total }} provinces</p>
-                        <div class="flex gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="provinces.current_page === 1"
-                                @click="router.visit(route('master-data.province.index', { page: provinces.current_page - 1 }))"
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="provinces.current_page === provinces.last_page"
-                                @click="router.visit(route('master-data.province.index', { page: provinces.current_page + 1 }))"
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
+                    <DataPagination :meta="provinces.meta" route-name="master-data.province.index" />
                 </CardContent>
             </Card>
         </div>

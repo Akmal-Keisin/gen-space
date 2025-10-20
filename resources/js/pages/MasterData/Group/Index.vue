@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
 
 interface Group {
     id: number;
@@ -18,16 +21,27 @@ interface Group {
 
 interface PaginatedGroups {
     data: Group[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
+    meta: PaginationMeta;
 }
 
 const props = defineProps<{
     groups: PaginatedGroups;
     can?: { create?: boolean; edit?: boolean; delete?: boolean };
 }>();
+
+const search = ref('');
+
+watch(search, (value) => {
+    router.get(
+        route('master-data.group.index'),
+        { search: value },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            only: ['groups'],
+        },
+    );
+});
 
 function deleteGroup(id: number) {
     if (confirm('Are you sure you want to delete this group?')) {
@@ -56,7 +70,12 @@ function deleteGroup(id: number) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>All Groups</CardTitle>
+                    <div class="flex items-center justify-between">
+                        <CardTitle>All Groups</CardTitle>
+                        <div class="w-64">
+                            <Input v-model="search" type="search" placeholder="Search groups..." />
+                        </div>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -92,27 +111,7 @@ function deleteGroup(id: number) {
                         </TableBody>
                     </Table>
 
-                    <div v-if="groups.last_page > 1" class="mt-4 flex items-center justify-between">
-                        <p class="text-sm text-muted-foreground">Showing {{ groups.data.length }} of {{ groups.total }} groups</p>
-                        <div class="flex gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="groups.current_page === 1"
-                                @click="router.visit(route('master-data.group.index', { page: groups.current_page - 1 }))"
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                :disabled="groups.current_page === groups.last_page"
-                                @click="router.visit(route('master-data.group.index', { page: groups.current_page + 1 }))"
-                            >
-                                Next
-                            </Button>
-                        </div>
-                    </div>
+                    <DataPagination :meta="groups.meta" route-name="master-data.group.index" />
                 </CardContent>
             </Card>
         </div>
