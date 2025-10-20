@@ -10,6 +10,7 @@ import {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
+import { Link } from '@inertiajs/vue3';
 import { ChevronRight, type LucideIcon } from 'lucide-vue-next';
 
 defineProps<{
@@ -28,7 +29,7 @@ defineProps<{
 
 <template>
     <SidebarGroup>
-        <SidebarGroupLabel>Setting</SidebarGroupLabel>
+        <SidebarGroupLabel>User Management</SidebarGroupLabel>
         <SidebarMenu>
             <Collapsible v-for="item in items" :key="item.title" as-child :default-open="item.isActive" class="group/collapsible">
                 <SidebarMenuItem>
@@ -43,9 +44,9 @@ defineProps<{
                         <SidebarMenuSub>
                             <SidebarMenuSubItem v-for="subItem in item.items" :key="subItem.title">
                                 <SidebarMenuSubButton as-child>
-                                    <a :href="subItem.url">
+                                    <Link :href="subItem.url">
                                         <span>{{ subItem.title }}</span>
-                                    </a>
+                                    </Link>
                                 </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
                         </SidebarMenuSub>

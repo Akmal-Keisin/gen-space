@@ -2,11 +2,12 @@
 import type { SidebarProps } from '@/components/ui/sidebar';
 
 import NavUser from '@/components/layouts/nav/NavUser.vue';
-import { MapPinHouse, Shield } from 'lucide-vue-next';
+import { MapPinHouse, Shield, Users } from 'lucide-vue-next';
 
-import NavSetting from '@/components/layouts/nav/NavSetting.vue';
+import NavUserManagement from '@/components/layouts/nav/NavUserManagement.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
 import { route } from 'ziggy-js';
+import NavMasterData from '../nav/NavMasterData.vue';
 
 const props = withDefaults(defineProps<SidebarProps>(), {
     collapsible: 'icon',
@@ -19,7 +20,7 @@ const data = {
         email: 'm@example.com',
         avatar: '/avatars/shadcn.jpg',
     },
-    navSetting: [
+    navMasterData: [
         {
             title: 'Master Data',
             url: '#',
@@ -46,6 +47,16 @@ const data = {
                     title: 'Group',
                     url: route('master-data.group.index'),
                 },
+            ],
+        },
+    ],
+    navUserManagement: [
+        {
+            title: 'User Management',
+            url: '#',
+            icon: Users,
+            isActive: true,
+            items: [
                 {
                     title: 'User',
                     url: route('master-data.users.index'),
@@ -78,8 +89,8 @@ const data = {
             <!-- <TeamSwitcher :teams="data.teams" /> -->
         </SidebarHeader>
         <SidebarContent>
-            <!-- <NavMain :items="data.navMain" /> -->
-            <NavSetting :items="data.navSetting" />
+            <NavMasterData :items="data.navMasterData" />
+            <NavUserManagement :items="data.navUserManagement" />
         </SidebarContent>
         <SidebarFooter>
             <NavUser :user="data.user" />
