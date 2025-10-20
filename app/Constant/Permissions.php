@@ -27,6 +27,22 @@ class Permissions
 		],
 	];
 
+	// Master Data: Province
+	const MASTER_DATA_PROVINCE = [
+		'moduleName' => 'Master Data Province',
+		'permissions' => [
+			'master-data.province:view',
+		],
+	];
+
+	// Master Data: Regency
+	const MASTER_DATA_REGENCY = [
+		'moduleName' => 'Master Data Regency',
+		'permissions' => [
+			'master-data.regency:view',
+		],
+	];
+
 	// Master Data: Region
 	const MASTER_DATA_REGION = [
 		'moduleName' => 'Master Data Region',

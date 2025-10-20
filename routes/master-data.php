@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Master\GroupController;
+use App\Http\Controllers\Master\ProvinceController;
+use App\Http\Controllers\Master\RegencyController;
 use App\Http\Controllers\Master\RegionController;
 use App\Http\Controllers\Master\VillageController;
 use App\Http\Controllers\User\UsersController;
@@ -20,6 +22,16 @@ Route::group([
     'prefix' => 'master-data',
     'as' => 'master-data.',
 ], function () {
+    // Provinces
+    Route::prefix('province')->name('province.')->group(function () {
+        Route::get('/', [ProvinceController::class, 'index'])->name('index')->middleware('permission:master-data.province:view');
+    });
+
+    // Regencies
+    Route::prefix('regency')->name('regency.')->group(function () {
+        Route::get('/', [RegencyController::class, 'index'])->name('index')->middleware('permission:master-data.regency:view');
+    });
+
     // Regions
     Route::prefix('region')->name('region.')->group(function () {
         Route::get('/', [RegionController::class, 'index'])->name('index')->middleware('permission:master-data.region:view');

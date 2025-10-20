@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import NavMain from '@/components/layouts/nav/NavMain.vue';
 import NavUser from '@/components/layouts/nav/NavUser.vue';
-import { MapPinHouse, Shield, Users } from 'lucide-vue-next';
+import { MapPinHouse, Shield } from 'lucide-vue-next';
 
 import NavSetting from '@/components/layouts/nav/NavSetting.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
@@ -20,14 +19,6 @@ const data = {
         email: 'm@example.com',
         avatar: '/avatars/shadcn.jpg',
     },
-    navMain: [
-        {
-            title: 'Users',
-            url: route('master-data.users.index'),
-            icon: Users,
-            isActive: true,
-        },
-    ],
     navSetting: [
         {
             title: 'Master Data',
@@ -35,6 +26,14 @@ const data = {
             icon: MapPinHouse,
             isActive: true,
             items: [
+                {
+                    title: 'Province',
+                    url: route('master-data.province.index'),
+                },
+                {
+                    title: 'Regencies',
+                    url: route('master-data.regency.index'),
+                },
                 {
                     title: 'Region',
                     url: route('master-data.region.index'),
@@ -79,7 +78,7 @@ const data = {
             <!-- <TeamSwitcher :teams="data.teams" /> -->
         </SidebarHeader>
         <SidebarContent>
-            <NavMain :items="data.navMain" />
+            <!-- <NavMain :items="data.navMain" /> -->
             <NavSetting :items="data.navSetting" />
         </SidebarContent>
         <SidebarFooter>
