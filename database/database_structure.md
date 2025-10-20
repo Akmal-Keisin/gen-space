@@ -167,24 +167,25 @@ Note: Planned table (not yet present in migrations); mirrors `users` but uses ph
 | deleted_at  | timestamp with time zone | NULLABLE                                       |         |
 
 ## user_bio_data
-| Column Name        | Data Type                | Attributes                                          | Comment               |
-| ------------------ | ------------------------ | --------------------------------------------------- | --------------------- |
-| id                 | big serial               | PRIMARY KEY                                         |                       |
-| user_id            | bigint                   | NOT NULL, UNIQUE, FK -> users(id) ON DELETE CASCADE | One-to-one with users |
-| profile_photo_path | varchar(2048)            | NULLABLE                                            | Stored path           |
-| full_name          | varchar(255)             | NULLABLE                                            |                       |
-| nickname           | varchar(255)             | NULLABLE                                            |                       |
-| birth_city         | varchar(255)             | NULLABLE                                            |                       |
-| date_of_birth      | date                     | NULLABLE                                            |                       |
-| gender             | enum('male','female')    | NULLABLE                                            |                       |
-| talent             | text                     | NULLABLE                                            |                       |
-| interests          | text                     | NULLABLE                                            |                       |
-| father_name        | varchar(255)             | NULLABLE                                            |                       |
-| father_phone       | varchar(255)             | NULLABLE                                            |                       |
-| mother_name        | varchar(255)             | NULLABLE                                            |                       |
-| mother_phone       | varchar(255)             | NULLABLE                                            |                       |
-| created_at         | timestamp with time zone | NULLABLE                                            |                       |
-| updated_at         | timestamp with time zone | NULLABLE                                            |                       |
+| Column Name        | Data Type                | Attributes                                          | Comment                        |
+| ------------------ | ------------------------ | --------------------------------------------------- | ------------------------------ |
+| id                 | big serial               | PRIMARY KEY                                         |                                |
+| user_id            | bigint                   | NOT NULL, UNIQUE, FK -> users(id) ON DELETE CASCADE | One-to-one with users          |
+| profile_photo_path | varchar(2048)            | NULLABLE                                            | Stored path                    |
+| full_name          | varchar(255)             | NULLABLE                                            | Synced with users.name         |
+| phone_number       | varchar(255)             | NULLABLE                                            | Synced with users.phone_number |
+| nickname           | varchar(255)             | NULLABLE                                            |                                |
+| birth_city         | varchar(255)             | NULLABLE                                            |                                |
+| date_of_birth      | date                     | NULLABLE                                            |                                |
+| gender             | enum('male','female')    | NULLABLE                                            |                                |
+| talent             | text                     | NULLABLE                                            |                                |
+| interests          | text                     | NULLABLE                                            |                                |
+| father_name        | varchar(255)             | NULLABLE                                            |                                |
+| father_phone       | varchar(255)             | NULLABLE                                            |                                |
+| mother_name        | varchar(255)             | NULLABLE                                            |                                |
+| mother_phone       | varchar(255)             | NULLABLE                                            |                                |
+| created_at         | timestamp with time zone | NULLABLE                                            |                                |
+| updated_at         | timestamp with time zone | NULLABLE                                            |                                |
 
 ## user_foreigner_data
 | Column Name | Data Type                | Attributes                                          | Comment |

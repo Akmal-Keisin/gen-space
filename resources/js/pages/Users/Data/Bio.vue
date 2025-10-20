@@ -11,6 +11,7 @@ import { ArrowLeft } from 'lucide-vue-next';
 interface UserBioData {
     profile_photo_path?: string | null;
     full_name?: string | null;
+    phone_number?: string | null;
     nickname?: string | null;
     birth_city?: string | null;
     date_of_birth?: string | null;
@@ -38,6 +39,7 @@ const bio = props.user.bio_data || {};
 const form = useForm({
     profile_photo_path: bio.profile_photo_path || '',
     full_name: bio.full_name || '',
+    phone_number: bio.phone_number || '',
     nickname: bio.nickname || '',
     birth_city: bio.birth_city || '',
     date_of_birth: bio.date_of_birth || '',
@@ -87,6 +89,18 @@ function submit() {
                                     :aria-invalid="!!form.errors.full_name"
                                 />
                                 <InputError :message="form.errors.full_name" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="phone_number">Phone Number</Label>
+                                <Input
+                                    id="phone_number"
+                                    v-model="form.phone_number"
+                                    type="text"
+                                    placeholder="08xxxx"
+                                    :aria-invalid="!!form.errors.phone_number"
+                                />
+                                <InputError :message="form.errors.phone_number" />
                             </div>
 
                             <div class="grid gap-2">

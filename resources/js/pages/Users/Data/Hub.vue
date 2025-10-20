@@ -22,48 +22,56 @@ const subModules = [
         description: 'Personal biographical information',
         route: 'master-data.users.data.bio.edit',
         icon: User,
+        permission: 'bio',
     },
     {
         name: 'Foreigner Data',
         description: 'Foreign national information',
         route: 'master-data.users.data.foreigner.edit',
         icon: Globe,
+        permission: 'foreigner',
     },
     {
         name: 'Elementary Education',
         description: 'Elementary school education details',
         route: 'master-data.users.data.education-elementary.edit',
         icon: GraduationCap,
+        permission: 'education_elementary',
     },
     {
         name: 'Junior High Education',
         description: 'Junior high school education details',
         route: 'master-data.users.data.education-junior.edit',
         icon: GraduationCap,
+        permission: 'education_junior',
     },
     {
         name: 'Senior High Education',
         description: 'Senior high school education details',
         route: 'master-data.users.data.education-senior.edit',
         icon: GraduationCap,
+        permission: 'education_senior',
     },
     {
         name: 'College Education',
         description: 'College and university education details',
         route: 'master-data.users.data.education-college.edit',
         icon: GraduationCap,
+        permission: 'education_college',
     },
     {
         name: 'Job Data',
         description: 'Employment and occupation information',
         route: 'master-data.users.data.job.edit',
         icon: Briefcase,
+        permission: 'job',
     },
     {
         name: 'Marriage Data',
         description: 'Marital status and spouse information',
         route: 'master-data.users.data.marriage.edit',
         icon: Heart,
+        permission: 'marriage',
     },
 ];
 </script>
@@ -88,7 +96,7 @@ const subModules = [
                     v-for="module in subModules"
                     :key="module.route"
                     class="transition-all hover:shadow-md"
-                    :class="props.can && !props.can[module.route.split('.').slice(-2, -1)[0]] ? 'pointer-events-none opacity-60' : ''"
+                    :class="props.can && !props.can[module.permission] ? 'pointer-events-none opacity-60' : ''"
                 >
                     <CardHeader>
                         <div class="flex items-start justify-between">
@@ -98,12 +106,7 @@ const subModules = [
                         <CardDescription>{{ module.description }}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Button
-                            variant="outline"
-                            class="w-full"
-                            as-child
-                            :disabled="props.can && !props.can[module.route.split('.').slice(-2, -1)[0]]"
-                        >
+                        <Button variant="outline" class="w-full" as-child :disabled="props.can && !props.can[module.permission]">
                             <Link :href="route(module.route, user.id)"> Manage </Link>
                         </Button>
                     </CardContent>

@@ -49,6 +49,13 @@ class UsersController extends Controller
         $data = $request->validated();
         $user = new User($data);
         $user->save();
+
+        // Sync name and phone_number to bio data
+        $user->bioData()->create([
+            'full_name' => $data['name'],
+            'phone_number' => $data['phone_number'],
+        ]);
+
         return redirect()->route('master-data.users.index')->with('success', 'User created');
     }
 
@@ -70,6 +77,20 @@ class UsersController extends Controller
             unset($data['password']);
         }
         $user->update($data);
+
+        // Sync name and phone_number to bio data
+        if ($user->bioData) {
+            $user->bioData->update([
+                'full_name' => $data['name'],
+                'phone_number' => $data['phone_number'],
+            ]);
+        } else {
+            $user->bioData()->create([
+                'full_name' => $data['name'],
+                'phone_number' => $data['phone_number'],
+            ]);
+        }
+
         return redirect()->route('master-data.users.index')->with('success', 'User updated');
     }
 
