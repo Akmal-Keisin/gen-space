@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import NavUser from '@/components/layouts/nav/NavUser.vue';
-import { MapPinHouse, Shield, Users } from 'lucide-vue-next';
+import { MapPinHouse, Users } from 'lucide-vue-next';
 
-import NavUserManagement from '@/components/layouts/nav/NavUserManagement.vue';
+import NavUserManagement from '@/components/layouts/nav/NavSetting.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
 import { route } from 'ziggy-js';
-import NavMasterData from '../nav/NavMasterData.vue';
+import NavMain from '../nav/NavMain.vue';
+import NavUser from '../nav/NavUser.vue';
 
 const props = withDefaults(defineProps<SidebarProps>(), {
     collapsible: 'icon',
@@ -20,7 +20,7 @@ const data = {
         email: 'm@example.com',
         avatar: '/avatars/shadcn.jpg',
     },
-    navMasterData: [
+    navMain: [
         {
             title: 'Master Data',
             url: '#',
@@ -49,8 +49,6 @@ const data = {
                 },
             ],
         },
-    ],
-    navUserManagement: [
         {
             title: 'User Management',
             url: '#',
@@ -63,19 +61,25 @@ const data = {
                 },
             ],
         },
+    ],
+    navSetting: [
         {
-            title: 'Admin Settings',
+            title: 'Admin Management',
             url: '#',
-            icon: Shield,
+            icon: Users,
             isActive: true,
             items: [
                 {
+                    title: 'Admin',
+                    url: route('settings.admins.index'),
+                },
+                {
                     title: 'Role',
-                    url: '#',
+                    url: route('settings.roles.index'),
                 },
                 {
                     title: 'Permission',
-                    url: '#',
+                    url: route('settings.permissions.index'),
                 },
             ],
         },
@@ -89,8 +93,8 @@ const data = {
             <!-- <TeamSwitcher :teams="data.teams" /> -->
         </SidebarHeader>
         <SidebarContent>
-            <NavMasterData :items="data.navMasterData" />
-            <NavUserManagement :items="data.navUserManagement" />
+            <NavMain :items="data.navMain" />
+            <NavUserManagement :items="data.navSetting" />
         </SidebarContent>
         <SidebarFooter>
             <NavUser :user="data.user" />

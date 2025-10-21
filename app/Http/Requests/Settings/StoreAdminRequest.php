@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Requests\Settings;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreAdminRequest extends FormRequest
+{
+	public function authorize(): bool
+	{
+		return $this->user()?->can('admin-management:create') ?? false;
+	}
+
+	public function rules(): array
+	{
+		return [
+			'name' => ['required', 'string', 'max:255'],
+			'username' => ['required', 'string', 'max:255', 'unique:admins,username', 'regex:/^[a-zA-Z0-9_-]+$/'],
+			'password' => ['required', 'string', 'min:8', 'confirmed'],
+			'roles' => ['nullable', 'array'],
+			'roles.*' => ['integer', 'exists:roles,id'],
+		];
+	}
+
+	public function messages(): array
+	{
+		return [
+			'username.regex' => 'Username can only contain letters, numbers, underscores, and hyphens',
+			'username.unique' => 'This username is already taken',
+			'password.confirmed' => 'Password confirmation does not match',
+			'roles.*.exists' => 'One or more selected roles are invalid',
+		];
+	}
+}

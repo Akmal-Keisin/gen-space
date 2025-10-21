@@ -62,6 +62,27 @@ class MenuList
         ],
     ];
 
+    public const SETTINGS = [
+        [
+            'title' => 'Permissions',
+            'icon' => 'shield',
+            'route' => 'settings.permissions.index',
+            'permissions' => Permissions::SETTINGS_PERMISSIONS['permissions'],
+        ],
+        [
+            'title' => 'Roles',
+            'icon' => 'user-cog',
+            'route' => 'settings.roles.index',
+            'permissions' => Permissions::SETTINGS_ROLES['permissions'],
+        ],
+        [
+            'title' => 'Admin Management',
+            'icon' => 'users-cog',
+            'route' => 'settings.admins.index',
+            'permissions' => Permissions::ADMIN_MANAGEMENT['permissions'],
+        ],
+    ];
+
 
     /**
      * Return all contant value list as array

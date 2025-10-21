@@ -1,0 +1,180 @@
+<script setup lang="ts">
+import InputError from '@/components/custom-ui/typography/InputError.vue';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import AppLayout from '@/layouts/AppLayout.vue';
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from 'lucide-vue-next';
+
+interface PermissionGroup {
+    moduleName: string;
+    permissions: string[];
+}
+
+interface Role {
+    id: number;
+    name: string;
+    permissions: string[];
+}
+
+interface Props {
+    role: Role;
+    permissionGroups: PermissionGroup[];
+}
+
+const props = defineProps<Props>();
+
+const form = useForm({
+    name: props.role.name,
+    permissions: [...props.role.permissions] as string[],
+});
+
+function togglePermission(permission: string) {
+    const index = form.permissions.indexOf(permission);
+    if (index > -1) {
+        form.permissions.splice(index, 1);
+    } else {
+        form.permissions.push(permission);
+    }
+}
+
+function toggleGroupPermissions(permissions: string[]) {
+    const allSelected = permissions.every((p) => form.permissions.includes(p));
+    if (allSelected) {
+        // Deselect all
+        permissions.forEach((p) => {
+            const index = form.permissions.indexOf(p);
+            if (index > -1) {
+                form.permissions.splice(index, 1);
+            }
+        });
+    } else {
+        // Select all
+        permissions.forEach((p) => {
+            if (!form.permissions.includes(p)) {
+                form.permissions.push(p);
+            }
+        });
+    }
+}
+
+function isGroupSelected(permissions: string[]) {
+    return permissions.every((p) => form.permissions.includes(p));
+}
+
+function isGroupPartiallySelected(permissions: string[]) {
+    const selected = permissions.filter((p) => form.permissions.includes(p));
+    return selected.length > 0 && selected.length < permissions.length;
+}
+
+function submit() {
+    form.put(route('settings.roles.update', props.role.id), {
+        preserveScroll: true,
+    });
+}
+</script>
+
+<template>
+    <AppLayout title="Edit Role">
+        <div class="space-y-6 p-6">
+            <div class="flex items-center gap-4">
+                <Button variant="outline" size="icon" as-child>
+                    <Link :href="route('settings.roles.index')">
+                        <ArrowLeft class="h-4 w-4" />
+                    </Link>
+                </Button>
+                <div>
+                    <h1 class="text-2xl font-semibold">Edit Role</h1>
+                    <p class="text-sm text-muted-foreground">Update role details and permissions</p>
+                </div>
+            </div>
+
+            <form @submit.prevent="submit" class="space-y-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Role Information</CardTitle>
+                        <CardDescription>Basic role details</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div class="grid gap-4">
+                            <div class="grid gap-2">
+                                <Label for="name">Role Name</Label>
+                                <Input
+                                    id="name"
+                                    v-model="form.name"
+                                    type="text"
+                                    placeholder="Enter role name"
+                                    :aria-invalid="!!form.errors.name"
+                                    :disabled="role.name === 'Super Admin'"
+                                />
+                                <InputError :message="form.errors.name" />
+                                <p v-if="role.name === 'Super Admin'" class="text-sm text-muted-foreground">
+                                    Super Admin role name cannot be changed
+                                </p>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                <div class="space-y-4">
+                    <Card v-for="group in permissionGroups" :key="group.moduleName">
+                        <CardHeader>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <CardTitle>{{ group.moduleName }}</CardTitle>
+                                    <CardDescription>{{ group.permissions.length }} permission(s)</CardDescription>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <Checkbox
+                                        :id="`select-all-${group.moduleName}`"
+                                        :checked="isGroupSelected(group.permissions)"
+                                        :indeterminate="isGroupPartiallySelected(group.permissions)"
+                                        @update:checked="toggleGroupPermissions(group.permissions)"
+                                    />
+                                    <Label :for="`select-all-${group.moduleName}`" class="font-normal">Select All</Label>
+                                </div>
+                            </div>
+                        </CardHeader>
+                        <CardContent>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead class="w-12"></TableHead>
+                                        <TableHead>Permission</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    <TableRow v-for="permission in group.permissions" :key="permission">
+                                        <TableCell>
+                                            <Checkbox
+                                                :id="permission"
+                                                :checked="form.permissions.includes(permission)"
+                                                @update:checked="togglePermission(permission)"
+                                            />
+                                        </TableCell>
+                                        <TableCell>
+                                            <Label :for="permission" class="cursor-pointer font-mono text-sm font-normal">
+                                                {{ permission }}
+                                            </Label>
+                                        </TableCell>
+                                    </TableRow>
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <Button type="submit" :disabled="form.processing">Update Role</Button>
+                    <Button variant="outline" type="button" as-child>
+                        <Link :href="route('settings.roles.index')">Cancel</Link>
+                    </Button>
+                </div>
+            </form>
+        </div>
+    </AppLayout>
+</template>

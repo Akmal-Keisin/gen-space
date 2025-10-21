@@ -1,0 +1,168 @@
+<script setup lang="ts">
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import AppLayout from '@/layouts/AppLayout.vue';
+import { Link, router } from '@inertiajs/vue3';
+import { Edit, Eye, Plus, Search, Trash2 } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
+
+interface Admin {
+    id: number;
+    name: string;
+    username: string;
+    roles_names: string[];
+    created_at: string;
+}
+
+interface Props {
+    admins: {
+        data: Admin[];
+        links: any[];
+        meta: any;
+    };
+    can: {
+        create: boolean;
+        edit: boolean;
+        delete: boolean;
+        detail: boolean;
+    };
+}
+
+defineProps<Props>();
+
+const search = ref('');
+const debounceTimer = ref<number | null>(null);
+
+watch(search, (value) => {
+    if (debounceTimer.value) {
+        clearTimeout(debounceTimer.value);
+    }
+    debounceTimer.value = setTimeout(() => {
+        router.get(
+            route('settings.admins.index'),
+            { search: value },
+            { preserveState: true, replace: true }
+        );
+    }, 300);
+});
+
+function deleteAdmin(admin: Admin) {
+    if (confirm(`Are you sure you want to delete admin "${admin.name}"? This action cannot be undone.`)) {
+        router.delete(route('settings.admins.destroy', admin.id));
+    }
+}
+</script>
+
+<template>
+    <AppLayout title="Admins">
+        <div class="space-y-6 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold">Admin Management</h1>
+                    <p class="text-sm text-muted-foreground">Manage system administrators</p>
+                </div>
+                <Button v-if="can.create" as-child>
+                    <Link :href="route('settings.admins.create')">
+                        <Plus class="mr-2 h-4 w-4" />
+                        Create Admin
+                    </Link>
+                </Button>
+            </div>
+
+            <Card>
+                <CardHeader>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <CardTitle>All Admins</CardTitle>
+                            <CardDescription>A list of all system administrators</CardDescription>
+                        </div>
+                        <div class="w-64">
+                            <div class="relative">
+                                <Search class="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                                <Input v-model="search" placeholder="Search admins..." class="pl-8" />
+                            </div>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Name</TableHead>
+                                <TableHead>Username</TableHead>
+                                <TableHead>Roles</TableHead>
+                                <TableHead>Created</TableHead>
+                                <TableHead class="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow v-if="admins.data.length === 0">
+                                <TableCell colspan="5" class="text-center text-muted-foreground">No admins found</TableCell>
+                            </TableRow>
+                            <TableRow v-for="admin in admins.data" :key="admin.id">
+                                <TableCell class="font-medium">{{ admin.name }}</TableCell>
+                                <TableCell class="font-mono text-sm">{{ admin.username }}</TableCell>
+                                <TableCell>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span
+                                            v-for="role in admin.roles_names"
+                                            :key="role"
+                                            class="inline-flex items-center rounded-md bg-secondary px-2 py-1 text-xs font-medium text-secondary-foreground"
+                                        >
+                                            {{ role }}
+                                        </span>
+                                        <span v-if="admin.roles_names.length === 0" class="text-sm text-muted-foreground">No roles</span>
+                                    </div>
+                                </TableCell>
+                                <TableCell>{{ new Date(admin.created_at).toLocaleDateString() }}</TableCell>
+                                <TableCell class="text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <Button v-if="can.detail" variant="outline" size="icon" as-child>
+                                            <Link :href="route('settings.admins.show', admin.id)">
+                                                <Eye class="h-4 w-4" />
+                                            </Link>
+                                        </Button>
+                                        <Button v-if="can.edit" variant="outline" size="icon" as-child>
+                                            <Link :href="route('settings.admins.edit', admin.id)">
+                                                <Edit class="h-4 w-4" />
+                                            </Link>
+                                        </Button>
+                                        <Button
+                                            v-if="can.delete"
+                                            variant="outline"
+                                            size="icon"
+                                            @click="deleteAdmin(admin)"
+                                        >
+                                            <Trash2 class="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                </TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+
+                    <!-- Pagination -->
+                    <div v-if="admins.meta.last_page > 1" class="mt-4 flex items-center justify-between">
+                        <div class="text-sm text-muted-foreground">
+                            Showing {{ admins.meta.from }} to {{ admins.meta.to }} of {{ admins.meta.total }} results
+                        </div>
+                        <div class="flex gap-2">
+                            <Button
+                                v-for="link in admins.links"
+                                :key="link.label"
+                                :variant="link.active ? 'default' : 'outline'"
+                                size="sm"
+                                :disabled="!link.url"
+                                @click="link.url && router.visit(link.url)"
+                            >
+                                <span v-html="link.label"></span>
+                            </Button>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+    </AppLayout>
+</template>
