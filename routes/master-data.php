@@ -5,6 +5,7 @@ use App\Http\Controllers\Master\ProvinceController;
 use App\Http\Controllers\Master\RegencyController;
 use App\Http\Controllers\Master\RegionController;
 use App\Http\Controllers\Master\VillageController;
+use App\Http\Controllers\User\ImportUsersController;
 use App\Http\Controllers\User\UsersController;
 use App\Http\Controllers\UserData\BioController;
 use App\Http\Controllers\UserData\ForeignerController;
@@ -71,6 +72,10 @@ Route::group([
         Route::put('{user}', [UsersController::class, 'update'])->name('update')->middleware('permission:master-data.users:edit');
         Route::get('{user}', [UsersController::class, 'show'])->name('show')->middleware('permission:master-data.users:detail');
         Route::delete('{user}', [UsersController::class, 'destroy'])->name('destroy')->middleware('permission:master-data.users:delete');
+
+        // Import users
+        Route::get('import/template', [ImportUsersController::class, 'downloadTemplate'])->name('import.template')->middleware('permission:master-data.users:create');
+        Route::post('import', ImportUsersController::class)->name('import')->middleware('permission:master-data.users:create');
 
         // User sub-modules hub
         Route::get('{user}/data', [HubController::class, 'index'])->name('data')->middleware('permission:master-data.users:edit');

@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
+import ImportUsersDialog from '@/components/ImportUsersDialog.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Link, router } from '@inertiajs/vue3';
-import { Eye, Pencil, Plus, Trash2 } from 'lucide-vue-next';
-import { ref, watch } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Eye, Pencil, Plus, Trash2, Upload } from 'lucide-vue-next';
+import { ref, watch, computed } from 'vue';
 
 interface User {
     id: number;
@@ -31,6 +32,12 @@ const props = defineProps<{
 }>();
 
 const search = ref('');
+const showImportDialog = ref(false);
+
+// Check for flash messages from page props
+const page = usePage();
+const flash = computed(() => page.props.flash as any);
+const importErrors = computed(() => page.props.import_errors as string[] | undefined);
 
 watch(search, (value) => {
     router.get(
@@ -61,12 +68,37 @@ function deleteUser(id: number) {
                     <h1 class="text-2xl font-semibold">Users</h1>
                     <p class="text-sm text-muted-foreground">Manage users and their data</p>
                 </div>
-                <Button v-if="props.can?.create" as-child>
-                    <Link :href="route('master-data.users.create')">
-                        <Plus class="mr-2 h-4 w-4" />
-                        Create User
-                    </Link>
-                </Button>
+                <div class="flex gap-2">
+                    <Button v-if="props.can?.create" variant="outline" @click="showImportDialog = true">
+                        <Upload class="mr-2 h-4 w-4" />
+                        Import Users
+                    </Button>
+                    <Button v-if="props.can?.create" as-child>
+                        <Link :href="route('master-data.users.create')">
+                            <Plus class="mr-2 h-4 w-4" />
+                            Create User
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+
+            <!-- Flash Messages -->
+            <div v-if="flash?.success" class="rounded-lg border bg-green-50 dark:bg-green-950 p-4">
+                <p class="text-sm text-green-800 dark:text-green-200">{{ flash.success }}</p>
+            </div>
+            <div v-if="flash?.warning" class="rounded-lg border bg-amber-50 dark:bg-amber-950 p-4">
+                <p class="text-sm text-amber-800 dark:text-amber-200">{{ flash.warning }}</p>
+            </div>
+            <div v-if="flash?.error" class="rounded-lg border bg-red-50 dark:bg-red-950 p-4">
+                <p class="text-sm text-red-800 dark:text-red-200">{{ flash.error }}</p>
+            </div>
+
+            <!-- Import Errors -->
+            <div v-if="importErrors && importErrors.length > 0" class="rounded-lg border bg-red-50 dark:bg-red-950 p-4">
+                <h3 class="font-medium text-red-900 dark:text-red-100 mb-2">Import Errors:</h3>
+                <ul class="list-disc list-inside space-y-1 text-sm text-red-800 dark:text-red-200 max-h-64 overflow-y-auto">
+                    <li v-for="(error, index) in importErrors" :key="index">{{ error }}</li>
+                </ul>
             </div>
 
             <Card>
@@ -123,5 +155,8 @@ function deleteUser(id: number) {
                 </CardContent>
             </Card>
         </div>
+
+        <!-- Import Dialog -->
+        <ImportUsersDialog v-model:open="showImportDialog" />
     </AppLayout>
 </template>
