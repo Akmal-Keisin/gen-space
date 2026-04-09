@@ -23,25 +23,25 @@ Route::group([
     'prefix' => 'master-data',
     'as' => 'master-data.',
 ], function () {
-    // Provinces
-    Route::prefix('province')->name('province.')->group(function () {
-        Route::get('/', [ProvinceController::class, 'index'])->name('index')->middleware('permission:master-data.province:view');
-    });
+    // // Provinces
+    // Route::prefix('province')->name('province.')->group(function () {
+    //     Route::get('/', [ProvinceController::class, 'index'])->name('index')->middleware('permission:master-data.province:view');
+    // });
 
-    // Regencies
-    Route::prefix('regency')->name('regency.')->group(function () {
-        Route::get('/', [RegencyController::class, 'index'])->name('index')->middleware('permission:master-data.regency:view');
-    });
+    // // Regencies
+    // Route::prefix('regency')->name('regency.')->group(function () {
+    //     Route::get('/', [RegencyController::class, 'index'])->name('index')->middleware('permission:master-data.regency:view');
+    // });
 
-    // Regions
-    Route::prefix('region')->name('region.')->group(function () {
-        Route::get('/', [RegionController::class, 'index'])->name('index')->middleware('permission:master-data.region:view');
-        Route::get('create', [RegionController::class, 'create'])->name('create')->middleware('permission:master-data.region:create');
-        Route::post('/', [RegionController::class, 'store'])->name('store')->middleware('permission:master-data.region:create');
-        Route::get('{region}/edit', [RegionController::class, 'edit'])->name('edit')->middleware('permission:master-data.region:edit');
-        Route::put('{region}', [RegionController::class, 'update'])->name('update')->middleware('permission:master-data.region:edit');
-        Route::delete('{region}', [RegionController::class, 'destroy'])->name('destroy')->middleware('permission:master-data.region:delete');
-    });
+    // // Regions
+    // Route::prefix('region')->name('region.')->group(function () {
+    //     Route::get('/', [RegionController::class, 'index'])->name('index')->middleware('permission:master-data.region:view');
+    //     Route::get('create', [RegionController::class, 'create'])->name('create')->middleware('permission:master-data.region:create');
+    //     Route::post('/', [RegionController::class, 'store'])->name('store')->middleware('permission:master-data.region:create');
+    //     Route::get('{region}/edit', [RegionController::class, 'edit'])->name('edit')->middleware('permission:master-data.region:edit');
+    //     Route::put('{region}', [RegionController::class, 'update'])->name('update')->middleware('permission:master-data.region:edit');
+    //     Route::delete('{region}', [RegionController::class, 'destroy'])->name('destroy')->middleware('permission:master-data.region:delete');
+    // });
 
     // Villages
     Route::prefix('village')->name('village.')->group(function () {

@@ -94,8 +94,6 @@ function navigateToPage(page: number) {
         preserveScroll: props.preserveScroll,
     });
 }
-
-console.log(props.meta);
 </script>
 
 <template>

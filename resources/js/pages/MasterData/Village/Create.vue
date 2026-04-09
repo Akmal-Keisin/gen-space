@@ -7,64 +7,10 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
-import { computed, watch } from 'vue';
-
-interface Province {
-    id: number;
-    province: string;
-}
-interface Regency {
-    id: number;
-    regency: string;
-    province_id: number;
-}
-interface Region {
-    id: number;
-    name: string;
-    regency_id: number;
-}
-
-const props = defineProps<{
-    provinces?: Province[];
-    regencies?: Regency[];
-    regions?: Region[];
-}>();
 
 const form = useForm({
     name: '',
-    region_id: '',
-    province_id: '',
-    regency_id: '',
 });
-
-const filteredRegencies = computed(() => {
-    if (!props.regencies) return [] as Regency[];
-    if (!form.province_id) return props.regencies;
-    const pid = Number(form.province_id);
-    return props.regencies.filter((r) => r.province_id === pid);
-});
-
-const filteredRegions = computed(() => {
-    if (!props.regions) return [] as Region[];
-    if (!form.regency_id) return props.regions;
-    const rid = Number(form.regency_id);
-    return props.regions.filter((r) => r.regency_id === rid);
-});
-
-watch(
-    () => form.province_id,
-    () => {
-        form.regency_id = '' as any;
-        form.region_id = '' as any;
-    },
-);
-
-watch(
-    () => form.regency_id,
-    () => {
-        form.region_id = '' as any;
-    },
-);
 
 function submit() {
     form.post(route('master-data.village.store'), {
@@ -105,50 +51,6 @@ function submit() {
                                     :aria-invalid="!!form.errors.name"
                                 />
                                 <InputError :message="form.errors.name" />
-                            </div>
-
-                            <div class="grid gap-2">
-                                <Label for="province_id">Province</Label>
-                                <select
-                                    id="province_id"
-                                    v-model="form.province_id"
-                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
-                                    :aria-invalid="!!form.errors.province_id"
-                                >
-                                    <option value="">Select province</option>
-                                    <option v-for="p in provinces" :key="p.id" :value="p.id">{{ p.province }}</option>
-                                </select>
-                                <InputError :message="form.errors.province_id" />
-                            </div>
-
-                            <div class="grid gap-2">
-                                <Label for="regency_id">Regency</Label>
-                                <select
-                                    id="regency_id"
-                                    v-model="form.regency_id"
-                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
-                                    :aria-invalid="!!form.errors.regency_id"
-                                >
-                                    <option value="">Select regency</option>
-                                    <option v-for="r in filteredRegencies" :key="r.id" :value="r.id">{{ r.regency }}</option>
-                                </select>
-                                <InputError :message="form.errors.regency_id" />
-                            </div>
-
-                            <div class="grid gap-2">
-                                <Label for="region_id">Region</Label>
-                                <select
-                                    id="region_id"
-                                    v-model="form.region_id"
-                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
-                                    :aria-invalid="!!form.errors.region_id"
-                                >
-                                    <option value="">Select region</option>
-                                    <option v-for="region in filteredRegions" :key="region.id" :value="region.id">
-                                        {{ region.name }}
-                                    </option>
-                                </select>
-                                <InputError :message="form.errors.region_id" />
                             </div>
                         </div>
 

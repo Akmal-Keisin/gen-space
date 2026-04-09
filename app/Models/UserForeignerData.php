@@ -8,21 +8,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserForeignerData extends Model
 {
-	use HasFactory;
+    use HasFactory;
 
-	protected $table = 'user_foreigner_data';
+    protected $table = 'user_foreigner_data';
 
-	protected $fillable = [
-		'user_id',
-		'province_id',
-		'regency_id',
-		'region_id',
-		'village_id',
-		'group_id',
-	];
+    protected $fillable = [
+        'user',
+        'province',
+        'regency',
+        'region',
+        'village',
+        'group',
+    ];
 
-	public function user(): BelongsTo
-	{
-		return $this->belongsTo(User::class);
-	}
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

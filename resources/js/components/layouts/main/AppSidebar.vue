@@ -27,18 +27,18 @@ const data = {
             icon: MapPinHouse,
             isActive: true,
             items: [
-                {
-                    title: 'Province',
-                    url: route('master-data.province.index'),
-                },
-                {
-                    title: 'Regencies',
-                    url: route('master-data.regency.index'),
-                },
-                {
-                    title: 'Region',
-                    url: route('master-data.region.index'),
-                },
+                // {
+                //     title: 'Province',
+                //     url: route('master-data.province.index'),
+                // },
+                // {
+                //     title: 'Regencies',
+                //     url: route('master-data.regency.index'),
+                // },
+                // {
+                //     title: 'Region',
+                //     url: route('master-data.region.index'),
+                // },
                 {
                     title: 'Village',
                     url: route('master-data.village.index'),

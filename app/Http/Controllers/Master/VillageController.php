@@ -15,72 +15,59 @@ use Inertia\Response;
 
 class VillageController extends Controller
 {
-	public function index(Request $request): Response
-	{
-		$search = $request->input('search');
+    public function index(Request $request): Response
+    {
+        $search = $request->input('search');
 
-		$villages = Village::with('region')
-			->when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
-			->latest('id')
-			->paginate(15)
-			->withQueryString();
-		return Inertia::render('MasterData/Village/Index', [
-			'villages' => VillageResource::collection($villages),
-			'can' => [
-				'create' => Gate::allows('master-data.village:create'),
-				'edit' => Gate::allows('master-data.village:edit'),
-				'delete' => Gate::allows('master-data.village:delete'),
-			],
-		]);
-	}
+        $villages = Village::when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
 
-	public function create(): Response
-	{
-		$provinces = \App\Models\Province::orderBy('province')->get(['id', 'province']);
-		$regencies = \App\Models\Regency::orderBy('regency')->get(['id', 'regency', 'province_id']);
-		$regions = \App\Models\Region::orderBy('name')->get(['id', 'name', 'regency_id']);
-		return Inertia::render('MasterData/Village/Create', [
-			'provinces' => $provinces,
-			'regencies' => $regencies,
-			'regions' => $regions,
-			'can' => [
-				'create' => Gate::allows('master-data.village:create'),
-			],
-		]);
-	}
+        return Inertia::render('MasterData/Village/Index', [
+            'villages' => VillageResource::collection($villages),
+            'can' => [
+                'create' => Gate::allows('master-data.village:create'),
+                'edit' => Gate::allows('master-data.village:edit'),
+                'delete' => Gate::allows('master-data.village:delete'),
+            ],
+        ]);
+    }
 
-	public function store(StoreVillageRequest $request): RedirectResponse
-	{
-		Village::create($request->validated());
-		return redirect()->route('master-data.village.index')->with('success', 'Village created');
-	}
+    public function create(): Response
+    {
+        return Inertia::render('MasterData/Village/Create', [
+            'can' => [
+                'create' => Gate::allows('master-data.village:create'),
+            ],
+        ]);
+    }
 
-	public function edit(Village $village): Response
-	{
-		$village->load('region.regency.province');
-		$provinces = \App\Models\Province::orderBy('province')->get(['id', 'province']);
-		$regencies = \App\Models\Regency::orderBy('regency')->get(['id', 'regency', 'province_id']);
-		$regions = \App\Models\Region::orderBy('name')->get(['id', 'name', 'regency_id']);
-		return Inertia::render('MasterData/Village/Edit', [
-			'village' => new VillageResource($village),
-			'provinces' => $provinces,
-			'regencies' => $regencies,
-			'regions' => $regions,
-			'can' => [
-				'edit' => Gate::allows('master-data.village:edit'),
-			],
-		]);
-	}
+    public function store(StoreVillageRequest $request): RedirectResponse
+    {
+        Village::create($request->validated());
+        return redirect()->route('master-data.village.index')->with('success', 'Village created');
+    }
 
-	public function update(UpdateVillageRequest $request, Village $village): RedirectResponse
-	{
-		$village->update($request->validated());
-		return redirect()->route('master-data.village.index')->with('success', 'Village updated');
-	}
+    public function edit(Village $village): Response
+    {
+        return Inertia::render('MasterData/Village/Edit', [
+            'village' => new VillageResource($village),
+            'can' => [
+                'edit' => Gate::allows('master-data.village:edit'),
+            ],
+        ]);
+    }
 
-	public function destroy(Village $village): RedirectResponse
-	{
-		$village->delete();
-		return redirect()->route('master-data.village.index')->with('success', 'Village deleted');
-	}
+    public function update(UpdateVillageRequest $request, Village $village): RedirectResponse
+    {
+        $village->update($request->validated());
+        return redirect()->route('master-data.village.index')->with('success', 'Village updated');
+    }
+
+    public function destroy(Village $village): RedirectResponse
+    {
+        $village->delete();
+        return redirect()->route('master-data.village.index')->with('success', 'Village deleted');
+    }
 }

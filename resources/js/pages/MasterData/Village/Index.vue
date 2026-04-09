@@ -12,11 +12,6 @@ import { ref, watch } from 'vue';
 interface Village {
     id: number;
     name: string;
-    region_id: number;
-    region?: {
-        id: number;
-        name: string;
-    };
 }
 
 interface PaginatedVillages {
@@ -83,7 +78,6 @@ function deleteVillage(id: number) {
                             <TableRow>
                                 <TableHead>ID</TableHead>
                                 <TableHead>Name</TableHead>
-                                <TableHead>Region</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -94,7 +88,6 @@ function deleteVillage(id: number) {
                             <TableRow v-for="village in villages.data" :key="village.id">
                                 <TableCell>{{ village.id }}</TableCell>
                                 <TableCell class="font-medium">{{ village.name }}</TableCell>
-                                <TableCell>{{ village.region?.name || '-' }}</TableCell>
                                 <TableCell class="text-right">
                                     <div class="flex items-center justify-end gap-2">
                                         <Button v-if="props.can?.edit" variant="outline" size="sm" as-child>
