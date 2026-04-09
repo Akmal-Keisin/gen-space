@@ -8,6 +8,7 @@ use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Models\Group;
 use App\Models\User;
+use App\Models\Village;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -40,8 +41,12 @@ class UsersController extends Controller
 
     public function create(): Response
     {
-        $groups = Group::orderBy('name')->get(['id', 'name']);
-        return Inertia::render('Users/Create', compact('groups'));
+        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $groups = Group::orderBy('name')->get(['id', 'village_id', 'name']);
+        return Inertia::render('Users/Create', [
+            'groups' => $groups,
+            'villages' => $villages
+        ]);
     }
 
     public function store(StoreUserRequest $request): RedirectResponse
@@ -96,7 +101,7 @@ class UsersController extends Controller
 
     public function show(User $user): Response
     {
-        $user->load(['group', 'bioData', 'foreignerData', 'educationElementary', 'educationJuniorHigh', 'educationSeniorHigh', 'educationCollege', 'jobData', 'marriageData']);
+        $user->load(['group', 'group.village', 'bioData', 'foreignerData', 'educationElementary', 'educationJuniorHigh', 'educationSeniorHigh', 'educationCollege', 'jobData', 'marriageData']);
         return Inertia::render('Users/Show', [
             'user' => new UserResource($user),
             'can' => [

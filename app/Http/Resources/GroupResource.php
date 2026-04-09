@@ -14,10 +14,7 @@ class GroupResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'village_id' => $this->village_id,
-            'village' => $this->whenLoaded('village', fn() => [
-                'id' => $this->village->id,
-                'name' => $this->village->name,
-            ]),
+            'village' => new VillageResource($this->whenLoaded('village')),
         ];
     }
 }

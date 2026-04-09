@@ -7,13 +7,21 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+import { computed, watch } from 'vue';
 
-interface Group {
+interface Village {
     id: number;
     name: string;
 }
 
-defineProps<{
+interface Group {
+    id: number;
+    village_id: number;
+    name: string;
+}
+
+const props = defineProps<{
+    villages?: Village[];
     groups?: Group[];
 }>();
 
@@ -22,8 +30,25 @@ const form = useForm({
     phone_number: '',
     password: '',
     password_confirmation: '',
+    village_id: '',
     group_id: '',
 });
+
+const filteredGroups = computed(() => {
+    if (!props.groups) return [] as { id: number; name: string; village_id: number }[];
+    if (!form.village_id) return props.groups;
+    const villageId = Number(form.village_id);
+    return props.groups.filter((v) => v.village_id === villageId);
+});
+
+watch(
+    () => form.village_id,
+    () => {
+        if (!props.groups.find((v) => v.village_id === Number(form.village_id))) {
+            form.group_id = '' as any;
+        }
+    },
+);
 
 function submit() {
     form.post(route('master-data.users.store'), {
@@ -73,6 +98,22 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
+                                <Label for="village_id">Village</Label>
+                                <select
+                                    id="village_id"
+                                    v-model="form.village_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    :aria-invalid="!!form.errors.village_id"
+                                >
+                                    <option value="">Select village</option>
+                                    <option v-for="village in villages" :key="village.id" :value="village.id">
+                                        {{ village.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.village_id" />
+                            </div>
+
+                            <div class="grid gap-2">
                                 <Label for="group_id">Group</Label>
                                 <select
                                     id="group_id"
@@ -81,7 +122,7 @@ function submit() {
                                     :aria-invalid="!!form.errors.group_id"
                                 >
                                     <option value="">Select group</option>
-                                    <option v-for="group in groups" :key="group.id" :value="group.id">
+                                    <option v-for="group in filteredGroups" :key="group.id" :value="group.id">
                                         {{ group.name }}
                                     </option>
                                 </select>

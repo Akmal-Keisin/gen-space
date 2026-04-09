@@ -13,7 +13,12 @@ interface User {
         group_id: number | null;
         group?: {
             id: number;
+            village_id: number;
             name: string;
+            village?: {
+                id: number;
+                name: string;
+            };
         };
     };
 }
@@ -72,6 +77,10 @@ const props = defineProps<{
                         <div>
                             <p class="text-sm text-muted-foreground">Phone Number</p>
                             <p class="font-medium">{{ user.data.phone_number }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-muted-foreground">Village</p>
+                            <p class="font-medium">{{ user.data.group?.village?.name || 'No village assigned' }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Group</p>
