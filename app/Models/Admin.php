@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -20,6 +22,9 @@ class Admin extends Authenticatable
     protected $fillable = [
         'name',
         'username',
+        'is_region_admin',
+        'manageable_type',
+        'manageable_id',
         'password',
     ];
 
@@ -43,5 +48,15 @@ class Admin extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+
+    public function manageable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+
+    public function isRegionAdmin(): bool
+    {
+        return $this->is_region_admin === true;
     }
 }

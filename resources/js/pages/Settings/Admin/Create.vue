@@ -14,14 +14,14 @@ interface Role {
     name: string;
 }
 
-interface Level {
+interface DomainType {
     value: string;
     label: string;
 }
 
 interface Props {
     roles: Role[];
-    levels: Level[];
+    domain_types: DomainType[];
 }
 
 defineProps<Props>();
@@ -29,7 +29,7 @@ defineProps<Props>();
 const form = useForm({
     name: '',
     username: '',
-    level: '',
+    domain_type: '',
     password: '',
     password_confirmation: '',
     roles: [] as number[],
@@ -101,20 +101,20 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="level">Level <span class="text-destructive">*</span></Label>
+                                <Label for="domain_type">Domain Type <span class="text-destructive">*</span></Label>
                                 <select
-                                    id="level"
-                                    v-model="form.level"
+                                    id="domain_type"
+                                    v-model="form.domain_type"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
                                     required
-                                    :aria-invalid="!!form.errors.level"
+                                    :aria-invalid="!!form.errors.domain_type"
                                 >
-                                    <option value="">Select level</option>
-                                    <option v-for="level in levels" :key="level.value" :value="level.value">
-                                        {{ level.label }}
+                                    <option value="">Select domain type</option>
+                                    <option v-for="domain_type in domain_types" :key="domain_type.value" :value="domain_type.value">
+                                        {{ domain_type.label }}
                                     </option>
                                 </select>
-                                <InputError :message="form.errors.level" />
+                                <InputError :message="form.errors.domain_type" />
                             </div>
 
                             <div class="grid gap-2">

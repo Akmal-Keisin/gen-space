@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Settings;
 
-use App\Constant\AdminLevel;
+use App\Constant\DomainType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\StoreAdminRequest;
 use App\Http\Requests\Settings\UpdateAdminRequest;
 use App\Http\Resources\AdminResource;
 use App\Models\Admin;
+use App\Models\Group;
+use App\Models\Village;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -43,10 +45,15 @@ class AdminController extends Controller
     public function create(): Response
     {
         $roles = Role::orderBy('name')->get(['id', 'name']);
-        $levels = AdminLevel::list();
+        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
+        $domain_types = DomainType::list();
+
         return Inertia::render('Settings/Admin/Create', [
             'roles' => $roles,
-            'levels' => $levels,
+            'villages' => $villages,
+            'groups' => $groups,
+            'domain_types' => $domain_types,
         ]);
     }
 
@@ -68,11 +75,15 @@ class AdminController extends Controller
     {
         $admin->load('roles');
         $roles = Role::orderBy('name')->get(['id', 'name']);
-        $adminLevels = AdminLevel::list();
+        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
+        $DomainTypes = DomainType::list();
 
         return Inertia::render('Settings/Admin/Edit', [
             'admin' => new AdminResource($admin),
-            'levels' => $adminLevels,
+            'domain_types' => $DomainTypes,
+            'villages' => $villages,
+            'groups' => $groups,
             'roles' => $roles,
         ]);
     }
