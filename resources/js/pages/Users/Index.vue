@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import ImportUsersDialog from '@/components/ImportUsersDialog.vue';
+import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { Eye, Pencil, Plus, Trash2, Upload } from 'lucide-vue-next';
-import { ref, watch, computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 interface User {
     id: number;
@@ -18,6 +18,10 @@ interface User {
     group?: {
         id: number;
         name: string;
+        village?: {
+            id: number;
+            name: string;
+        };
     };
 }
 
@@ -83,20 +87,20 @@ function deleteUser(id: number) {
             </div>
 
             <!-- Flash Messages -->
-            <div v-if="flash?.success" class="rounded-lg border bg-green-50 dark:bg-green-950 p-4">
+            <div v-if="flash?.success" class="rounded-lg border bg-green-50 p-4 dark:bg-green-950">
                 <p class="text-sm text-green-800 dark:text-green-200">{{ flash.success }}</p>
             </div>
-            <div v-if="flash?.warning" class="rounded-lg border bg-amber-50 dark:bg-amber-950 p-4">
+            <div v-if="flash?.warning" class="rounded-lg border bg-amber-50 p-4 dark:bg-amber-950">
                 <p class="text-sm text-amber-800 dark:text-amber-200">{{ flash.warning }}</p>
             </div>
-            <div v-if="flash?.error" class="rounded-lg border bg-red-50 dark:bg-red-950 p-4">
+            <div v-if="flash?.error" class="rounded-lg border bg-red-50 p-4 dark:bg-red-950">
                 <p class="text-sm text-red-800 dark:text-red-200">{{ flash.error }}</p>
             </div>
 
             <!-- Import Errors -->
-            <div v-if="importErrors && importErrors.length > 0" class="rounded-lg border bg-red-50 dark:bg-red-950 p-4">
-                <h3 class="font-medium text-red-900 dark:text-red-100 mb-2">Import Errors:</h3>
-                <ul class="list-disc list-inside space-y-1 text-sm text-red-800 dark:text-red-200 max-h-64 overflow-y-auto">
+            <div v-if="importErrors && importErrors.length > 0" class="rounded-lg border bg-red-50 p-4 dark:bg-red-950">
+                <h3 class="mb-2 font-medium text-red-900 dark:text-red-100">Import Errors:</h3>
+                <ul class="max-h-64 list-inside list-disc space-y-1 overflow-y-auto text-sm text-red-800 dark:text-red-200">
                     <li v-for="(error, index) in importErrors" :key="index">{{ error }}</li>
                 </ul>
             </div>
@@ -118,6 +122,7 @@ function deleteUser(id: number) {
                                 <TableHead>Name</TableHead>
                                 <TableHead>Phone</TableHead>
                                 <TableHead>Group</TableHead>
+                                <TableHead>Village</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -130,6 +135,7 @@ function deleteUser(id: number) {
                                 <TableCell class="font-medium">{{ user.name }}</TableCell>
                                 <TableCell>{{ user.phone_number }}</TableCell>
                                 <TableCell>{{ user.group?.name || '-' }}</TableCell>
+                                <TableCell>{{ user.group?.village?.name || '-' }}</TableCell>
                                 <TableCell class="text-right">
                                     <div class="flex items-center justify-end gap-2">
                                         <Button v-if="props.can?.detail" variant="outline" size="sm" as-child>

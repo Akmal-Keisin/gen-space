@@ -21,8 +21,7 @@ class UsersController extends Controller
     {
         $search = $request->input('search');
 
-        // TODO: filters (group), sort
-        $users = User::with('group')
+        $users = User::with(['group', 'group.village'])
             ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%")
                 ->orWhere('phone_number', 'like', "%{$search}%"))
             ->latest('id')
@@ -52,13 +51,25 @@ class UsersController extends Controller
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data = [
+            'name' => trim($data['name']),
+            'phone_number' => trim($data['phone_number']),
+            'group_id' => trim($data['group_id']) ?? null,
+            'password' => trim($data['password'] ?? ''),
+        ];
+
+        // if password is empty, set default password to name in lowercase without space + last 4 digits of phone number
+        if (empty($data['password'])) {
+            $data['password'] = str_replace(' ', '', strtolower($data['name'])) . substr($data['phone_number'], -4);
+        }
+
         $user = new User($data);
         $user->save();
 
         // Sync name and phone_number to bio data
         $user->bioData()->create([
-            'full_name' => $data['name'],
-            'phone_number' => $data['phone_number'],
+            'full_name' => $user->name,
+            'phone_number' => $user->phone_number,
         ]);
 
         return redirect()->route('master-data.users.index')->with('success', 'User created');
@@ -77,10 +88,23 @@ class UsersController extends Controller
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $data = $request->validated();
+        $data = [
+            'name' => trim($data['name']),
+            'phone_number' => trim($data['phone_number']),
+            'group_id' => trim($data['group_id']) ?? null,
+            'password' => trim($data['password'] ?? ''),
+        ];
+
         // password is optional; if not present, don't override
-        if (empty($data['password'])) {
+        if (empty($data['password']) && ($user->password != null && $user->password != '')) {
             unset($data['password']);
         }
+
+        // if password is empty, set default password to name in lowercase without space + last 4 digits of phone number
+        if (empty($data['password']) && ($user->password == null || $user->password == '')) {
+            $data['password'] = str_replace(' ', '', strtolower($data['name'])) . substr($data['phone_number'], -4);
+        }
+
         $user->update($data);
 
         // Sync name and phone_number to bio data

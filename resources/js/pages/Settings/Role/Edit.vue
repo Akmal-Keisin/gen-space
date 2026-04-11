@@ -46,12 +46,7 @@ function toggleGroupPermissions(permissions: string[]) {
     const allSelected = permissions.every((p) => form.permissions.includes(p));
     if (allSelected) {
         // Deselect all
-        permissions.forEach((p) => {
-            const index = form.permissions.indexOf(p);
-            if (index > -1) {
-                form.permissions.splice(index, 1);
-            }
-        });
+        form.permissions = form.permissions.filter((p) => !permissions.includes(p));
     } else {
         // Select all
         permissions.forEach((p) => {
@@ -64,6 +59,10 @@ function toggleGroupPermissions(permissions: string[]) {
 
 function isGroupSelected(permissions: string[]) {
     return permissions.every((p) => form.permissions.includes(p));
+}
+
+function isPermissionSelected(permission: string) {
+    return form.permissions.includes(permission);
 }
 
 function isGroupPartiallySelected(permissions: string[]) {
@@ -131,9 +130,9 @@ function submit() {
                                 <div class="flex items-center space-x-2">
                                     <Checkbox
                                         :id="`select-all-${group.moduleName}`"
-                                        :checked="isGroupSelected(group.permissions)"
+                                        :model-value="isGroupSelected(group.permissions)"
                                         :indeterminate="isGroupPartiallySelected(group.permissions)"
-                                        @update:checked="toggleGroupPermissions(group.permissions)"
+                                        @update:model-value="toggleGroupPermissions(group.permissions)"
                                     />
                                     <Label :for="`select-all-${group.moduleName}`" class="font-normal">Select All</Label>
                                 </div>
@@ -152,8 +151,8 @@ function submit() {
                                         <TableCell>
                                             <Checkbox
                                                 :id="permission"
-                                                :checked="form.permissions.includes(permission)"
-                                                @update:checked="togglePermission(permission)"
+                                                :model-value="isPermissionSelected(permission)"
+                                                @update:model-value="togglePermission(permission)"
                                             />
                                         </TableCell>
                                         <TableCell>

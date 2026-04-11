@@ -40,11 +40,7 @@ watch(search, (value) => {
         clearTimeout(debounceTimer.value);
     }
     debounceTimer.value = setTimeout(() => {
-        router.get(
-            route('settings.admins.index'),
-            { search: value },
-            { preserveState: true, replace: true }
-        );
+        router.get(route('settings.admins.index'), { search: value }, { preserveState: true, replace: true });
     }, 300);
 });
 
@@ -80,7 +76,7 @@ function deleteAdmin(admin: Admin) {
                         </div>
                         <div class="w-64">
                             <div class="relative">
-                                <Search class="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                                <Search class="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
                                 <Input v-model="search" placeholder="Search admins..." class="pl-8" />
                             </div>
                         </div>
@@ -129,12 +125,7 @@ function deleteAdmin(admin: Admin) {
                                                 <Edit class="h-4 w-4" />
                                             </Link>
                                         </Button>
-                                        <Button
-                                            v-if="can.delete"
-                                            variant="outline"
-                                            size="icon"
-                                            @click="deleteAdmin(admin)"
-                                        >
+                                        <Button v-if="can.delete" variant="outline" size="icon" @click="deleteAdmin(admin)">
                                             <Trash2 class="h-4 w-4" />
                                         </Button>
                                     </div>

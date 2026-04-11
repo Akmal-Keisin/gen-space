@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import InputError from '@/components/custom-ui/typography/InputError.vue';
+import InputInfo from '@/components/custom-ui/typography/InputInfo.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -21,17 +22,17 @@ interface Group {
 }
 
 const props = defineProps<{
-    villages?: Village[];
-    groups?: Group[];
+    villages: Village[];
+    groups: Group[];
 }>();
 
 const form = useForm({
     name: '',
     phone_number: '',
-    password: '',
-    password_confirmation: '',
     village_id: '',
     group_id: '',
+    password: '',
+    password_confirmation: '',
 });
 
 const filteredGroups = computed(() => {
@@ -80,30 +81,39 @@ function submit() {
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4">
                             <div class="grid gap-2">
-                                <Label for="name">Full Name</Label>
-                                <Input id="name" v-model="form.name" type="text" placeholder="Enter full name" :aria-invalid="!!form.errors.name" />
+                                <Label for="name">Full Name <span class="text-destructive">*</span></Label>
+                                <Input
+                                    id="name"
+                                    v-model="form.name"
+                                    type="text"
+                                    placeholder="Enter full name"
+                                    required
+                                    :aria-invalid="!!form.errors.name"
+                                />
                                 <InputError :message="form.errors.name" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="phone_number">Phone Number</Label>
+                                <Label for="phone_number">Phone Number <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="phone_number"
                                     v-model="form.phone_number"
                                     type="text"
                                     placeholder="Enter phone number"
+                                    required
                                     :aria-invalid="!!form.errors.phone_number"
                                 />
                                 <InputError :message="form.errors.phone_number" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="village_id">Village</Label>
+                                <Label for="village_id">Village <span class="text-destructive">*</span></Label>
                                 <select
                                     id="village_id"
                                     v-model="form.village_id"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
                                     :aria-invalid="!!form.errors.village_id"
+                                    required
                                 >
                                     <option value="">Select village</option>
                                     <option v-for="village in villages" :key="village.id" :value="village.id">
@@ -114,12 +124,13 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="group_id">Group</Label>
+                                <Label for="group_id">Group <span class="text-destructive">*</span></Label>
                                 <select
                                     id="group_id"
                                     v-model="form.group_id"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
                                     :aria-invalid="!!form.errors.group_id"
+                                    required
                                 >
                                     <option value="">Select group</option>
                                     <option v-for="group in filteredGroups" :key="group.id" :value="group.id">
@@ -135,8 +146,11 @@ function submit() {
                                     id="password"
                                     v-model="form.password"
                                     type="password"
-                                    placeholder="Enter password"
+                                    placeholder="Enter password (optional)"
                                     :aria-invalid="!!form.errors.password"
+                                />
+                                <InputInfo
+                                    message="Leave blank to use default password (user's name in lowercase without space + last 4 digits of phone number)"
                                 />
                                 <InputError :message="form.errors.password" />
                             </div>

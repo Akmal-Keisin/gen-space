@@ -138,10 +138,10 @@ class ImportUsersController extends Controller
         $motherPhone = trim($row[13] ?? '');
 
         // Foreigner data
-        $provinceName = trim($row[14] ?? '');
-        $regencyName = trim($row[15] ?? '');
-        $regionName = trim($row[16] ?? '');
-        $villageName = trim($row[17] ?? '');
+        $originProvinceName = trim($row[14] ?? '');
+        $originRegencyName = trim($row[15] ?? '');
+        $originRegionName = trim($row[16] ?? '');
+        $originVillageName = trim($row[17] ?? '');
         $originGroupName = trim($row[18] ?? '');
 
         // Education - Elementary
@@ -249,32 +249,28 @@ class ImportUsersController extends Controller
         UserBioData::updateOrCreate(['user_id' => $user->id], $bioData);
 
         // Foreigner Data
-        if ($provinceName || $regencyName || $regionName || $villageName || $originGroupName) {
+        // TODO: We should ideally resolve province, regency, region, village, and group IDs based on the names. For now, we will just store the names in the UserForeignerData. This is because not all users may be from known villages/groups, and we don't want to fail the import if we can't find a match. In the future, we can add a feature to review and link these foreigner data entries to actual villages/groups in the system.
+        if ($originProvinceName || $originRegencyName || $originRegionName || $originVillageName || $originGroupName) {
             $foreignerData = [];
 
-            if ($provinceName) {
-                $province = Province::where('province', 'LIKE', "%{$provinceName}%")->first();
-                if ($province) $foreignerData['province_id'] = $province->id;
+            if ($originProvinceName) {
+                $foreignerData['province'] = $originProvinceName;
             }
 
-            if ($regencyName) {
-                $regency = Regency::where('regency', 'LIKE', "%{$regencyName}%")->first();
-                if ($regency) $foreignerData['regency_id'] = $regency->id;
+            if ($originRegencyName) {
+                $foreignerData['regency'] = $originRegencyName;
             }
 
-            if ($regionName) {
-                $region = Region::where('name', 'LIKE', "%{$regionName}%")->first();
-                if ($region) $foreignerData['region_id'] = $region->id;
+            if ($originRegionName) {
+                $foreignerData['region'] = $originRegionName;
             }
 
-            if ($villageName) {
-                $village = Village::where('name', 'LIKE', "%{$villageName}%")->first();
-                if ($village) $foreignerData['village_id'] = $village->id;
+            if ($originVillageName) {
+                $foreignerData['village'] = $originVillageName;
             }
 
             if ($originGroupName) {
-                $originGroup = Group::where('name', $originGroupName)->first();
-                if ($originGroup) $foreignerData['group_id'] = $originGroup->id;
+                $foreignerData['group'] = $originGroupName;
             }
 
             if (!empty($foreignerData)) {

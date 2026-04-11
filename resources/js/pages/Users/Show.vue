@@ -6,19 +6,17 @@ import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Database, Pencil } from 'lucide-vue-next';
 
 interface User {
-    data: {
+    id: number;
+    name: string;
+    phone_number: string;
+    group_id: number | null;
+    group?: {
         id: number;
+        village_id: number;
         name: string;
-        phone_number: string;
-        group_id: number | null;
-        group?: {
+        village?: {
             id: number;
-            village_id: number;
             name: string;
-            village?: {
-                id: number;
-                name: string;
-            };
         };
     };
 }
@@ -46,13 +44,13 @@ const props = defineProps<{
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.data" variant="outline" as-child>
-                        <Link :href="route('master-data.users.data', user.data.id)">
+                        <Link :href="route('master-data.users.data', user.id)">
                             <Database class="mr-2 h-4 w-4" />
                             Additional Data
                         </Link>
                     </Button>
                     <Button v-if="props.can?.edit" as-child>
-                        <Link :href="route('master-data.users.edit', user.data.id)">
+                        <Link :href="route('master-data.users.edit', user.id)">
                             <Pencil class="mr-2 h-4 w-4" />
                             Edit User
                         </Link>
@@ -68,23 +66,23 @@ const props = defineProps<{
                     <CardContent class="space-y-4">
                         <div>
                             <p class="text-sm text-muted-foreground">ID</p>
-                            <p class="font-medium">{{ user.data.id }}</p>
+                            <p class="font-medium">{{ user.id }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Full Name</p>
-                            <p class="font-medium">{{ user.data.name }}</p>
+                            <p class="font-medium">{{ user.name }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Phone Number</p>
-                            <p class="font-medium">{{ user.data.phone_number }}</p>
+                            <p class="font-medium">{{ user.phone_number }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Village</p>
-                            <p class="font-medium">{{ user.data.group?.village?.name || 'No village assigned' }}</p>
+                            <p class="font-medium">{{ user.group?.village?.name || 'No village assigned' }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Group</p>
-                            <p class="font-medium">{{ user.data.group?.name || 'No group assigned' }}</p>
+                            <p class="font-medium">{{ user.group?.name || 'No group assigned' }}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -95,13 +93,13 @@ const props = defineProps<{
                     </CardHeader>
                     <CardContent class="space-y-3">
                         <Button variant="outline" class="w-full justify-start" as-child>
-                            <Link :href="route('master-data.users.data', user.data.id)">
+                            <Link :href="route('master-data.users.data', user.id)">
                                 <Database class="mr-2 h-4 w-4" />
                                 Manage Additional Data
                             </Link>
                         </Button>
                         <Button variant="outline" class="w-full justify-start" as-child>
-                            <Link :href="route('master-data.users.edit', user.data.id)">
+                            <Link :href="route('master-data.users.edit', user.id)">
                                 <Pencil class="mr-2 h-4 w-4" />
                                 Edit Basic Information
                             </Link>

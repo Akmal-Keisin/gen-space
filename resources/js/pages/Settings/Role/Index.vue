@@ -39,11 +39,7 @@ watch(search, (value) => {
         clearTimeout(debounceTimer.value);
     }
     debounceTimer.value = setTimeout(() => {
-        router.get(
-            route('settings.roles.index'),
-            { search: value },
-            { preserveState: true, replace: true }
-        );
+        router.get(route('settings.roles.index'), { search: value }, { preserveState: true, replace: true });
     }, 300);
 });
 
@@ -79,7 +75,7 @@ function deleteRole(role: Role) {
                         </div>
                         <div class="w-64">
                             <div class="relative">
-                                <Search class="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                                <Search class="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
                                 <Input v-model="search" placeholder="Search roles..." class="pl-8" />
                             </div>
                         </div>
@@ -105,7 +101,7 @@ function deleteRole(role: Role) {
                                 <TableCell>{{ new Date(role.created_at).toLocaleDateString() }}</TableCell>
                                 <TableCell class="text-right">
                                     <div class="flex justify-end gap-2">
-                                        <Button v-if="can.edit" variant="outline" size="icon" as-child>
+                                        <Button v-if="can.edit && role.name !== 'Super Admin'" variant="outline" size="icon" as-child>
                                             <Link :href="route('settings.roles.edit', role.id)">
                                                 <Edit class="h-4 w-4" />
                                             </Link>
@@ -137,8 +133,8 @@ function deleteRole(role: Role) {
                                 size="sm"
                                 :disabled="!link.url"
                                 @click="link.url && router.visit(link.url)"
-                                v-html="link.label"
-                            />
+                                >{{ link.label }}</Button
+                            >
                         </div>
                     </div>
                 </CardContent>

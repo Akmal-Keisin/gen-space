@@ -24,12 +24,12 @@ const props = defineProps<{
 }>();
 
 const form = useForm({
-    name: props.group.data.name,
-    village_id: props.group.data.village_id,
+    name: props.group.name,
+    village_id: props.group.village_id,
 });
 
 function submit() {
-    form.put(route('master-data.group.update', props.group.data.id), {
+    form.put(route('master-data.group.update', props.group.id), {
         preserveScroll: true,
     });
 }

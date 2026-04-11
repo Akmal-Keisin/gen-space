@@ -19,7 +19,7 @@ class StoreUserRequest extends FormRequest
             'group_id' => ['nullable', 'integer', 'exists:groups,id'],
             'name' => ['required', 'string', 'max:255'],
             'phone_number' => ['required', 'string', 'max:255', 'unique:users,phone_number'],
-            'password' => ['required', 'string', 'confirmed'],
+            'password' => ['nullable', 'string', 'confirmed'],
         ];
     }
 }

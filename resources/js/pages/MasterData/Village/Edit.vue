@@ -18,11 +18,11 @@ const props = defineProps<{
 }>();
 
 const form = useForm({
-    name: props.village.data.name,
+    name: props.village.name,
 });
 
 function submit() {
-    form.put(route('master-data.village.update', props.village.data.id), {
+    form.put(route('master-data.village.update', props.village.id), {
         preserveScroll: true,
     });
 }
