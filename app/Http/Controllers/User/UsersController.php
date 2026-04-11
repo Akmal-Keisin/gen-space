@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\User;
 
+use App\Constant\UserCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Http\Requests\User\StoreUserRequest;
@@ -42,9 +43,11 @@ class UsersController extends Controller
     {
         $villages = Village::orderBy('name')->get(['id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'village_id', 'name']);
+        $userCategories = UserCategory::list();
         return Inertia::render('Users/Create', [
+            'userCategories' => $userCategories,
             'groups' => $groups,
-            'villages' => $villages
+            'villages' => $villages,
         ]);
     }
 
@@ -54,6 +57,7 @@ class UsersController extends Controller
         $data = [
             'name' => trim($data['name']),
             'phone_number' => trim($data['phone_number']),
+            'category' => trim($data['category']),
             'group_id' => trim($data['group_id']) ?? null,
             'password' => trim($data['password'] ?? ''),
         ];
@@ -77,10 +81,14 @@ class UsersController extends Controller
 
     public function edit(User $user): Response
     {
-        $user->load('group');
-        $groups = Group::orderBy('name')->get(['id', 'name']);
+        $user->load('group', 'group.village');
+        $userCategories = UserCategory::list();
+        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $groups = Group::orderBy('name')->get(['id', 'village_id', 'name']);
         return Inertia::render('Users/Edit', [
             'user' => new UserResource($user),
+            'userCategories' => $userCategories,
+            'villages' => $villages,
             'groups' => $groups,
         ]);
     }
@@ -91,6 +99,7 @@ class UsersController extends Controller
         $data = [
             'name' => trim($data['name']),
             'phone_number' => trim($data['phone_number']),
+            'category' => trim($data['category']),
             'group_id' => trim($data['group_id']) ?? null,
             'password' => trim($data['password'] ?? ''),
         ];
@@ -126,8 +135,10 @@ class UsersController extends Controller
     public function show(User $user): Response
     {
         $user->load(['group', 'group.village', 'bioData', 'foreignerData', 'educationElementary', 'educationJuniorHigh', 'educationSeniorHigh', 'educationCollege', 'jobData', 'marriageData']);
+        $userCategories = UserCategory::list();
         return Inertia::render('Users/Show', [
             'user' => new UserResource($user),
+            'userCategories' => $userCategories,
             'can' => [
                 'edit' => Gate::allows('master-data.users:edit'),
                 'data' => Gate::allows('master-data.users:edit'),

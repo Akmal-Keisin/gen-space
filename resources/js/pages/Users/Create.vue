@@ -21,14 +21,21 @@ interface Group {
     name: string;
 }
 
+interface UserCategory {
+    value: string;
+    label: string;
+}
+
 const props = defineProps<{
     villages: Village[];
     groups: Group[];
+    userCategories: UserCategory[];
 }>();
 
 const form = useForm({
     name: '',
     phone_number: '',
+    category: '',
     village_id: '',
     group_id: '',
     password: '',
@@ -104,6 +111,23 @@ function submit() {
                                     :aria-invalid="!!form.errors.phone_number"
                                 />
                                 <InputError :message="form.errors.phone_number" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="category">User Category <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="category"
+                                    v-model="form.category"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    :aria-invalid="!!form.errors.category"
+                                    required
+                                >
+                                    <option value="">Select user category</option>
+                                    <option v-for="category in userCategories" :key="category.value" :value="category.value">
+                                        {{ category.label }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.category" />
                             </div>
 
                             <div class="grid gap-2">

@@ -26,7 +26,7 @@ const subModules = [
     },
     {
         name: 'Foreigner Data',
-        description: 'Foreign national information',
+        description: 'Foreign user information',
         route: 'master-data.users.data.foreigner.edit',
         icon: Globe,
         permission: 'foreigner',

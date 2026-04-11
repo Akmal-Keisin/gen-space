@@ -9,6 +9,7 @@ interface User {
     id: number;
     name: string;
     phone_number: string;
+    category?: string;
     group_id: number | null;
     group?: {
         id: number;
@@ -21,8 +22,14 @@ interface User {
     };
 }
 
+interface UserCategory {
+    value: string;
+    label: string;
+}
+
 const props = defineProps<{
     user: User;
+    userCategories: UserCategory[];
     can?: { edit?: boolean; data?: boolean };
 }>();
 </script>
@@ -75,6 +82,12 @@ const props = defineProps<{
                         <div>
                             <p class="text-sm text-muted-foreground">Phone Number</p>
                             <p class="font-medium">{{ user.phone_number }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-muted-foreground">Category</p>
+                            <p class="font-medium">
+                                {{ userCategories.find((c) => c.value === user.category)?.label || 'No category assigned' }}
+                            </p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Village</p>

@@ -27,18 +27,6 @@ const data = {
             icon: MapPinHouse,
             isActive: true,
             items: [
-                // {
-                //     title: 'Province',
-                //     url: route('master-data.province.index'),
-                // },
-                // {
-                //     title: 'Regencies',
-                //     url: route('master-data.regency.index'),
-                // },
-                // {
-                //     title: 'Region',
-                //     url: route('master-data.region.index'),
-                // },
                 {
                     title: 'Village',
                     url: route('master-data.village.index'),
@@ -47,14 +35,6 @@ const data = {
                     title: 'Group',
                     url: route('master-data.group.index'),
                 },
-            ],
-        },
-        {
-            title: 'User Management',
-            url: '#',
-            icon: Users,
-            isActive: true,
-            items: [
                 {
                     title: 'User',
                     url: route('master-data.users.index'),

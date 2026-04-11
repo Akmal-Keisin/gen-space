@@ -24,14 +24,12 @@ const props = defineProps<{
     user: User;
 }>();
 
-console.log(props.user);
-
 const form = useForm({
-    province: props.user.foreigner_data?.province ?? null,
-    regency: props.user.foreigner_data?.regency ?? null,
-    region: props.user.foreigner_data?.region ?? null,
-    village: props.user.foreigner_data?.village ?? null,
-    group: props.user.foreigner_data?.group ?? null,
+    province: props.user.foreigner_data?.province ?? '',
+    regency: props.user.foreigner_data?.regency ?? '',
+    region: props.user.foreigner_data?.region ?? '',
+    village: props.user.foreigner_data?.village ?? '',
+    group: props.user.foreigner_data?.group ?? '',
 });
 
 function submit() {
