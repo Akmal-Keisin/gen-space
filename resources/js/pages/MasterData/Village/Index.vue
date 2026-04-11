@@ -76,7 +76,6 @@ function deleteVillage(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>ID</TableHead>
                                 <TableHead>Name</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
@@ -86,7 +85,6 @@ function deleteVillage(id: number) {
                                 <TableCell colspan="4" class="text-center text-muted-foreground"> No villages found </TableCell>
                             </TableRow>
                             <TableRow v-for="village in villages.data" :key="village.id">
-                                <TableCell>{{ village.id }}</TableCell>
                                 <TableCell class="font-medium">{{ village.name }}</TableCell>
                                 <TableCell class="text-right">
                                     <div class="flex items-center justify-end gap-2">

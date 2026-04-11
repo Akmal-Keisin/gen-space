@@ -18,7 +18,8 @@ class AdminResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'username' => $this->username,
-            'level' => $this->level,
+            'manageable_type' => $this->manageable_type,
+            'manageable_id' => $this->manageable_id,
             'roles' => $this->whenLoaded('roles', function () {
                 return RoleResource::collection($this->roles);
             }),

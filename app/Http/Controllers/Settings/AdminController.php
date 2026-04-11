@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Settings;
 
-use App\Constant\DomainType;
+use App\Constant\ManageableType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\StoreAdminRequest;
 use App\Http\Requests\Settings\UpdateAdminRequest;
@@ -47,19 +47,45 @@ class AdminController extends Controller
         $roles = Role::orderBy('name')->get(['id', 'name']);
         $villages = Village::orderBy('name')->get(['id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
-        $domain_types = DomainType::list();
+        $manageable_types = ManageableType::list();
 
         return Inertia::render('Settings/Admin/Create', [
             'roles' => $roles,
             'villages' => $villages,
             'groups' => $groups,
-            'domain_types' => $domain_types,
+            'manageable_types' => $manageable_types,
         ]);
     }
 
     public function store(StoreAdminRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data = [
+            'name' => trim($data['name']),
+            'username' => trim($data['username']),
+            'is_region_admin' => false,
+            'manageable_type' => trim($data['manageable_type']),
+            'manageable_id' => null,
+            'village_id' => $data['village_id'] ?? null,
+            'group_id' => $data['group_id'] ?? null,
+            'roles' => $data['roles'] ?? [],
+            'password' => trim($data['password']),
+        ];
+
+        if ($data['manageable_type'] == ManageableType::REGION['value']) {
+            $data['is_region_admin'] = true;
+            $data['manageable_id'] = null;
+        } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
+            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_id'] = $data['village_id'];
+        } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
+            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_id'] = $data['group_id'];
+        }
+
+        unset($data['village_id']);
+        unset($data['group_id']);
+
         $admin = new Admin($data);
         $admin->save();
 
@@ -77,11 +103,11 @@ class AdminController extends Controller
         $roles = Role::orderBy('name')->get(['id', 'name']);
         $villages = Village::orderBy('name')->get(['id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
-        $DomainTypes = DomainType::list();
+        $ManageableTypes = ManageableType::list();
 
         return Inertia::render('Settings/Admin/Edit', [
             'admin' => new AdminResource($admin),
-            'domain_types' => $DomainTypes,
+            'manageable_types' => $ManageableTypes,
             'villages' => $villages,
             'groups' => $groups,
             'roles' => $roles,
@@ -96,9 +122,37 @@ class AdminController extends Controller
         }
 
         $data = $request->validated();
+        $data = [
+            'name' => trim($data['name']),
+            'username' => trim($data['username']),
+            'is_region_admin' => false,
+            'manageable_type' => trim($data['manageable_type']),
+            'manageable_id' => null,
+            'village_id' => $data['village_id'] ?? null,
+            'group_id' => $data['group_id'] ?? null,
+            'roles' => $data['roles'] ?? [],
+            'password' => trim($data['password']),
+        ];
 
-        // Password is optional; if not present, don't override
-        if (empty($data['password'])) {
+        if ($data['manageable_type'] == ManageableType::REGION['value']) {
+            $data['is_region_admin'] = true;
+            $data['manageable_id'] = null;
+        } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
+            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_id'] = $data['village_id'];
+        } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
+            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_id'] = $data['group_id'];
+        }
+
+        unset($data['village_id']);
+        unset($data['group_id']);
+
+
+        $data = $request->validated();
+
+        // password is optional; if not present, don't override
+        if (empty($data['password']) && ($admin->password != null && $admin->password != '')) {
             unset($data['password']);
         }
 
@@ -116,6 +170,8 @@ class AdminController extends Controller
 
     public function show(Admin $admin): Response
     {
+        // TODO: Fix manageable not working, showing group/village not found. Try check how to store polymorphic relation properly
+        // dd($admin->manageable);
         $admin->load('roles');
         return Inertia::render('Settings/Admin/Show', [
             'admin' => new AdminResource($admin),

@@ -81,7 +81,6 @@ function deleteGroup(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>ID</TableHead>
                                 <TableHead>Name</TableHead>
                                 <TableHead>Village</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
@@ -92,7 +91,6 @@ function deleteGroup(id: number) {
                                 <TableCell colspan="4" class="text-center text-muted-foreground"> No groups found </TableCell>
                             </TableRow>
                             <TableRow v-for="group in groups.data" :key="group.id">
-                                <TableCell>{{ group.id }}</TableCell>
                                 <TableCell class="font-medium">{{ group.name }}</TableCell>
                                 <TableCell>{{ group.village?.name || '-' }}</TableCell>
                                 <TableCell class="text-right">

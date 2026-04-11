@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import InputError from '@/components/custom-ui/typography/InputError.vue';
+import InputInfo from '@/components/custom-ui/typography/InputInfo.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -178,6 +179,9 @@ function submit() {
                                     :aria-invalid="!!form.errors.password"
                                 />
                                 <InputError :message="form.errors.password" />
+                                <InputInfo
+                                    message="Leave blank to keep the password. If the user didn't have password yet, the default password will be applied (user's name in lowercase without space + last 4 digits of phone number)"
+                                />
                             </div>
 
                             <div class="grid gap-2">

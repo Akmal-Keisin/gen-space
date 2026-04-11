@@ -11,15 +11,13 @@ interface Role {
 }
 
 interface Admin {
-    data: {
-        id: number;
-        name: string;
-        username: string;
-        roles: Role[];
-        roles_names: string[];
-        created_at: string;
-        updated_at: string;
-    };
+    id: number;
+    name: string;
+    username: string;
+    roles: Role[];
+    roles_names: string[];
+    created_at: string;
+    updated_at: string;
 }
 
 const props = defineProps<{
@@ -33,7 +31,7 @@ function formatDate(dateString: string) {
         month: 'long',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
     });
 }
 </script>
@@ -55,7 +53,7 @@ function formatDate(dateString: string) {
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.edit" as-child>
-                        <Link :href="route('settings.admins.edit', admin.data.id)">
+                        <Link :href="route('settings.admins.edit', admin.id)">
                             <Pencil class="mr-2 h-4 w-4" />
                             Edit Admin
                         </Link>
@@ -74,23 +72,23 @@ function formatDate(dateString: string) {
                     <CardContent class="space-y-4">
                         <div>
                             <p class="text-sm text-muted-foreground">Admin ID</p>
-                            <p class="font-medium">{{ admin.data.id }}</p>
+                            <p class="font-medium">{{ admin.id }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Full Name</p>
-                            <p class="font-medium">{{ admin.data.name }}</p>
+                            <p class="font-medium">{{ admin.name }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Username</p>
-                            <p class="font-medium font-mono text-sm">{{ admin.data.username }}</p>
+                            <p class="font-mono text-sm font-medium">{{ admin.username }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Created At</p>
-                            <p class="font-medium">{{ formatDate(admin.data.created_at) }}</p>
+                            <p class="font-medium">{{ formatDate(admin.created_at) }}</p>
                         </div>
                         <div>
                             <p class="text-sm text-muted-foreground">Last Updated</p>
-                            <p class="font-medium">{{ formatDate(admin.data.updated_at) }}</p>
+                            <p class="font-medium">{{ formatDate(admin.updated_at) }}</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -104,10 +102,10 @@ function formatDate(dateString: string) {
                     </CardHeader>
                     <CardContent class="space-y-4">
                         <div>
-                            <p class="text-sm text-muted-foreground mb-2">Assigned Roles</p>
-                            <div v-if="admin.data.roles_names.length > 0" class="flex flex-wrap gap-2">
+                            <p class="mb-2 text-sm text-muted-foreground">Assigned Roles</p>
+                            <div v-if="admin.roles_names.length > 0" class="flex flex-wrap gap-2">
                                 <span
-                                    v-for="role in admin.data.roles_names"
+                                    v-for="role in admin.roles_names"
                                     :key="role"
                                     class="inline-flex items-center rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground"
                                 >
@@ -117,9 +115,7 @@ function formatDate(dateString: string) {
                             <p v-else class="text-sm text-muted-foreground">No roles assigned</p>
                         </div>
                         <div class="pt-4">
-                            <p class="text-xs text-muted-foreground">
-                                Roles determine what actions this administrator can perform in the system.
-                            </p>
+                            <p class="text-xs text-muted-foreground">Roles determine what actions this administrator can perform in the system.</p>
                         </div>
                     </CardContent>
                 </Card>
@@ -131,7 +127,7 @@ function formatDate(dateString: string) {
                 </CardHeader>
                 <CardContent class="space-y-3">
                     <Button v-if="props.can?.edit" variant="outline" class="w-full justify-start" as-child>
-                        <Link :href="route('settings.admins.edit', admin.data.id)">
+                        <Link :href="route('settings.admins.edit', admin.id)">
                             <Pencil class="mr-2 h-4 w-4" />
                             Edit Administrator Information
                         </Link>

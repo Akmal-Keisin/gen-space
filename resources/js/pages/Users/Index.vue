@@ -118,7 +118,6 @@ function deleteUser(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>ID</TableHead>
                                 <TableHead>Name</TableHead>
                                 <TableHead>Phone</TableHead>
                                 <TableHead>Group</TableHead>
@@ -131,7 +130,6 @@ function deleteUser(id: number) {
                                 <TableCell colspan="5" class="text-center text-muted-foreground"> No users found </TableCell>
                             </TableRow>
                             <TableRow v-for="user in users.data" :key="user.id">
-                                <TableCell>{{ user.id }}</TableCell>
                                 <TableCell class="font-medium">{{ user.name }}</TableCell>
                                 <TableCell>{{ user.phone_number }}</TableCell>
                                 <TableCell>{{ user.group?.name || '-' }}</TableCell>

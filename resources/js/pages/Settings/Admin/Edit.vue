@@ -8,13 +8,25 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+import { computed, watch } from 'vue';
 
 interface Role {
     id: number;
     name: string;
 }
 
-interface DomainType {
+interface Village {
+    id: number;
+    name: string;
+}
+
+interface Group {
+    id: number;
+    name: string;
+    village_id: number;
+}
+
+interface ManageableType {
     value: string;
     label: string;
 }
@@ -23,7 +35,8 @@ interface Admin {
     id: number;
     name: string;
     username: string;
-    domain_type?: string;
+    manageable_type?: string;
+    manageable_id?: number;
     roles: Role[];
     roles_names: string[];
     created_at: string;
@@ -31,7 +44,9 @@ interface Admin {
 
 interface Props {
     roles: Role[];
-    domain_types: DomainType[];
+    manageable_types: ManageableType[];
+    villages: Village[];
+    groups: Group[];
     admin: Admin;
 }
 
@@ -40,7 +55,9 @@ const props = defineProps<Props>();
 const form = useForm({
     name: props.admin.name,
     username: props.admin.username,
-    domain_type: props.admin?.domain_type ?? '',
+    manageable_type: props.admin?.manageable_type ?? '',
+    village_id: props.admin?.manageable_type == 'village' ? (props.admin.manageable_id ?? '') : '',
+    group_id: props.admin?.manageable_type == 'group' ? (props.admin.manageable_id ?? '') : '',
     password: '',
     password_confirmation: '',
     roles: props.admin.roles.map((role) => role.id) ?? [],
@@ -54,6 +71,30 @@ function toggleRole(roleId: number) {
         form.roles.push(roleId);
     }
 }
+
+const filteredGroups = computed(() => {
+    if (!props.groups) return [] as { id: number; name: string; village_id: number }[];
+    if (!form.village_id) return props.groups;
+    const villageId = Number(form.village_id);
+    return props.groups.filter((v) => v.village_id === villageId);
+});
+
+watch(
+    () => form.manageable_type,
+    () => {
+        form.village_id = '' as any;
+        form.group_id = '' as any;
+    },
+);
+
+watch(
+    () => form.village_id,
+    () => {
+        if (!props.groups.find((v) => v.village_id === Number(form.village_id))) {
+            form.group_id = '' as any;
+        }
+    },
+);
 
 function submit() {
     form.put(route('settings.admins.update', props.admin.id), {
@@ -112,29 +153,63 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2" v-if="!admin.roles_names.includes('Super Admin')">
-                                <Label for="domain_type">Domain Type <span class="text-destructive">*</span></Label>
+                                <Label for="manageable_type">Domain Type <span class="text-destructive">*</span></Label>
                                 <select
-                                    id="domain_type"
-                                    v-model="form.domain_type"
+                                    id="manageable_type"
+                                    v-model="form.manageable_type"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
                                     required
-                                    :aria-invalid="!!form.errors.domain_type"
+                                    :aria-invalid="!!form.errors.manageable_type"
                                 >
                                     <option value="">Select domain type</option>
-                                    <option v-for="domain_type in domain_types" :key="domain_type.value" :value="domain_type.value">
-                                        {{ domain_type.label }}
+                                    <option v-for="manageable_type in manageable_types" :key="manageable_type.value" :value="manageable_type.value">
+                                        {{ manageable_type.label }}
                                     </option>
                                 </select>
-                                <InputError :message="form.errors.domain_type" />
+                                <InputError :message="form.errors.manageable_type" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type == 'village' || form.manageable_type == 'group'">
+                                <Label for="village_id">Village <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="village_id"
+                                    v-model="form.village_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.village_id"
+                                >
+                                    <option value="">Select village domain</option>
+                                    <option v-for="village in villages" :key="village.id" :value="village.id">
+                                        {{ village.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.village_id" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type == 'group'">
+                                <Label for="group_id">Group <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="group_id"
+                                    v-model="form.group_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.group_id"
+                                >
+                                    <option value="">Select group domain</option>
+                                    <option v-for="group in filteredGroups" :key="group.id" :value="group.id">
+                                        {{ group.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.group_id" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password">Password</Label>
+                                <Label for="password">New Password (Optional)</Label>
                                 <Input
                                     id="password"
                                     v-model="form.password"
                                     type="password"
-                                    placeholder="Enter password"
+                                    placeholder="Leave blank to keep the password"
                                     :aria-invalid="!!form.errors.password"
                                 />
                                 <InputError :message="form.errors.password" />
