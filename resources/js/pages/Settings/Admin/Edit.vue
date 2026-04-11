@@ -14,15 +14,31 @@ interface Role {
     name: string;
 }
 
-interface Props {
+interface Level {
+    value: string;
+    label: string;
+}
+
+interface Admin {
+    id: number;
+    name: string;
+    username: string;
+    level?: string;
     roles: Role[];
 }
 
-defineProps<Props>();
+interface Props {
+    roles: Role[];
+    levels: Level[];
+    admin: Admin;
+}
+
+const props = defineProps<Props>();
 
 const form = useForm({
-    name: '',
-    username: '',
+    name: props.admin.name,
+    username: props.admin.username,
+    level: props.admin?.level ?? '',
     password: '',
     password_confirmation: '',
     roles: [] as number[],
@@ -38,14 +54,14 @@ function toggleRole(roleId: number) {
 }
 
 function submit() {
-    form.post(route('settings.admins.store'), {
+    form.put(route('settings.admins.update', props.admin.id), {
         preserveScroll: true,
     });
 }
 </script>
 
 <template>
-    <AppLayout title="Create Admin">
+    <AppLayout title="Edit Admin">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -54,8 +70,8 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Admin</h1>
-                    <p class="text-sm text-muted-foreground">Create a new system administrator</p>
+                    <h1 class="text-2xl font-semibold">Edit Admin</h1>
+                    <p class="text-sm text-muted-foreground">Update admin details and credentials</p>
                 </div>
             </div>
 
@@ -68,27 +84,46 @@ function submit() {
                     <CardContent>
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="name">Full Name</Label>
+                                <Label for="name">Full Name <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
                                     placeholder="Enter full name"
+                                    required
                                     :aria-invalid="!!form.errors.name"
                                 />
                                 <InputError :message="form.errors.name" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="username">Username</Label>
+                                <Label for="username">Username <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="username"
                                     v-model="form.username"
                                     type="text"
                                     placeholder="Enter username"
+                                    required
                                     :aria-invalid="!!form.errors.username"
                                 />
                                 <InputError :message="form.errors.username" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="level">Level <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="level"
+                                    v-model="form.level"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.level"
+                                >
+                                    <option value="">Select level</option>
+                                    <option v-for="level in levels" :key="level.value" :value="level.value">
+                                        {{ level.label }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.level" />
                             </div>
 
                             <div class="grid gap-2">
@@ -125,11 +160,7 @@ function submit() {
                     <CardContent>
                         <div class="space-y-3">
                             <div v-for="role in roles" :key="role.id" class="flex items-center space-x-2">
-                                <Checkbox
-                                    :id="`role-${role.id}`"
-                                    :checked="form.roles.includes(role.id)"
-                                    @update:checked="toggleRole(role.id)"
-                                />
+                                <Checkbox :id="`role-${role.id}`" :checked="form.roles.includes(role.id)" @update:model-value="toggleRole(role.id)" />
                                 <Label :for="`role-${role.id}`" class="cursor-pointer font-normal">
                                     {{ role.name }}
                                 </Label>
@@ -140,7 +171,7 @@ function submit() {
                 </Card>
 
                 <div class="flex items-center gap-4">
-                    <Button type="submit" :disabled="form.processing">Create Admin</Button>
+                    <Button type="submit" :disabled="form.processing">Update Admin</Button>
                     <Button variant="outline" type="button" as-child>
                         <Link :href="route('settings.admins.index')">Cancel</Link>
                     </Button>

@@ -14,8 +14,14 @@ interface Role {
     name: string;
 }
 
+interface Level {
+    value: string;
+    label: string;
+}
+
 interface Props {
     roles: Role[];
+    levels: Level[];
 }
 
 defineProps<Props>();
@@ -23,6 +29,7 @@ defineProps<Props>();
 const form = useForm({
     name: '',
     username: '',
+    level: '',
     password: '',
     password_confirmation: '',
     roles: [] as number[],
@@ -68,48 +75,69 @@ function submit() {
                     <CardContent>
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="name">Full Name</Label>
+                                <Label for="name">Full Name <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
                                     placeholder="Enter full name"
+                                    required
                                     :aria-invalid="!!form.errors.name"
                                 />
                                 <InputError :message="form.errors.name" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="username">Username</Label>
+                                <Label for="username">Username <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="username"
                                     v-model="form.username"
                                     type="text"
                                     placeholder="Enter username"
+                                    required
                                     :aria-invalid="!!form.errors.username"
                                 />
                                 <InputError :message="form.errors.username" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password">Password</Label>
+                                <Label for="level">Level <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="level"
+                                    v-model="form.level"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.level"
+                                >
+                                    <option value="">Select level</option>
+                                    <option v-for="level in levels" :key="level.value" :value="level.value">
+                                        {{ level.label }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.level" />
+                            </div>
+
+                            <div class="grid gap-2">
+                                <Label for="password">Password <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="password"
                                     v-model="form.password"
                                     type="password"
                                     placeholder="Enter password"
+                                    required
                                     :aria-invalid="!!form.errors.password"
                                 />
                                 <InputError :message="form.errors.password" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password_confirmation">Confirm Password</Label>
+                                <Label for="password_confirmation">Confirm Password <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="password_confirmation"
                                     v-model="form.password_confirmation"
                                     type="password"
                                     placeholder="Confirm password"
+                                    required
                                     :aria-invalid="!!form.errors.password"
                                 />
                             </div>
@@ -125,11 +153,7 @@ function submit() {
                     <CardContent>
                         <div class="space-y-3">
                             <div v-for="role in roles" :key="role.id" class="flex items-center space-x-2">
-                                <Checkbox
-                                    :id="`role-${role.id}`"
-                                    :checked="form.roles.includes(role.id)"
-                                    @update:checked="toggleRole(role.id)"
-                                />
+                                <Checkbox :id="`role-${role.id}`" :checked="form.roles.includes(role.id)" @update:model-value="toggleRole(role.id)" />
                                 <Label :for="`role-${role.id}`" class="cursor-pointer font-normal">
                                     {{ role.name }}
                                 </Label>

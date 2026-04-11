@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\User;
+namespace App\Http\Requests\Master;
 
 use App\Constant\UserCategory;
 use Illuminate\Foundation\Http\FormRequest;
