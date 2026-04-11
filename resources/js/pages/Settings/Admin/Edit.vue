@@ -25,6 +25,8 @@ interface Admin {
     username: string;
     level?: string;
     roles: Role[];
+    roles_names: string[];
+    created_at: string;
 }
 
 interface Props {
@@ -109,7 +111,7 @@ function submit() {
                                 <InputError :message="form.errors.username" />
                             </div>
 
-                            <div class="grid gap-2">
+                            <div class="grid gap-2" v-if="!admin.roles_names.includes('Super Admin')">
                                 <Label for="level">Level <span class="text-destructive">*</span></Label>
                                 <select
                                     id="level"
@@ -152,7 +154,7 @@ function submit() {
                     </CardContent>
                 </Card>
 
-                <Card>
+                <Card v-if="!admin.roles_names.includes('Super Admin')">
                     <CardHeader>
                         <CardTitle>Roles</CardTitle>
                         <CardDescription>Assign roles to this admin</CardDescription>

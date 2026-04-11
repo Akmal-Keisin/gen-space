@@ -125,7 +125,12 @@ function deleteAdmin(admin: Admin) {
                                                 <Edit class="h-4 w-4" />
                                             </Link>
                                         </Button>
-                                        <Button v-if="can.delete" variant="outline" size="icon" @click="deleteAdmin(admin)">
+                                        <Button
+                                            v-if="can.delete && !admin.roles_names.includes('Super Admin')"
+                                            variant="outline"
+                                            size="icon"
+                                            @click="deleteAdmin(admin)"
+                                        >
                                             <Trash2 class="h-4 w-4" />
                                         </Button>
                                     </div>

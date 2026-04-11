@@ -19,7 +19,7 @@ class UpdateAdminRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z0-9_-]+$/', Rule::unique('admins', 'username')->ignore($adminId)],
-            'level' => ['required', 'string', 'in:' . implode(',', AdminLevel::values())],
+            'level' => ['nullable', 'string', 'in:' . implode(',', AdminLevel::values())],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'roles' => ['nullable', 'array'],
             'roles.*' => ['integer', 'exists:roles,id'],

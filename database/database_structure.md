@@ -7,9 +7,6 @@
 - [jobs](#jobs)
 - [job\_batches](#job_batches)
 - [failed\_jobs](#failed_jobs)
-- [provinces](#provinces)
-- [regencies](#regencies)
-- [regions](#regions)
 - [villages](#villages)
 - [groups](#groups)
 - [user\_bio\_data](#user_bio_data)
@@ -23,30 +20,32 @@
 
 
 ## users
-| Column Name    | Data Type                | Attributes                                          | Comment              |
-| -------------- | ------------------------ | --------------------------------------------------- | -------------------- |
-| id             | big serial               | PRIMARY KEY                                         |                      |
-| name           | varchar(255)             | NOT NULL                                            |                      |
-| phone_number   | varchar(255)             | NOT NULL, UNIQUE                                    |                      |
-| password       | varchar(255)             | NOT NULL                                            |                      |
-| remember_token | varchar(100)             | NULLABLE                                            |                      |
-| group_id       | bigint                   | NULLABLE, INDEX, FK -> groups(id) ON DELETE CASCADE | User's current group |
-| created_at     | timestamp with time zone | NULLABLE                                            |                      |
-| updated_at     | timestamp with time zone | NULLABLE                                            |                      |
+| Column Name    | Data Type                                                         | Attributes                                          | Comment              |
+| -------------- | ----------------------------------------------------------------- | --------------------------------------------------- | -------------------- |
+| id             | big serial                                                        | PRIMARY KEY                                         |                      |
+| name           | varchar(255)                                                      | NOT NULL                                            |                      |
+| phone_number   | varchar(255)                                                      | NOT NULL, UNIQUE                                    |                      |
+| category       | enum(pre-schooler, grade-schooler, pre-teenager, teenager, adult) | NULLABLE                                            |                      |
+| password       | varchar(255)                                                      | NOT NULL                                            |                      |
+| remember_token | varchar(100)                                                      | NULLABLE                                            |                      |
+| group_id       | bigint                                                            | NULLABLE, INDEX, FK -> groups(id) ON DELETE CASCADE | User's current group |
+| created_at     | timestamp with time zone                                          | NULLABLE                                            |                      |
+| updated_at     | timestamp with time zone                                          | NULLABLE                                            |                      |
 
 ## admins
 Note: Planned table (not yet present in migrations); mirrors `users` but uses phone number as the primary identifier instead of email.
 
-| Column Name       | Data Type                | Attributes       | Comment                     |
-| ----------------- | ------------------------ | ---------------- | --------------------------- |
-| id                | big serial               | PRIMARY KEY      |                             |
-| name              | varchar(255)             | NOT NULL         |                             |
-| phone_number      | varchar(255)             | NOT NULL, UNIQUE | Primary login identifier    |
-| phone_verified_at | timestamp with time zone | NULLABLE         | Mirror of email_verified_at |
-| password          | varchar(255)             | NOT NULL         |                             |
-| remember_token    | varchar(100)             | NULLABLE         |                             |
-| created_at        | timestamp with time zone | NULLABLE         |                             |
-| updated_at        | timestamp with time zone | NULLABLE         |                             |
+| Column Name       | Data Type                    | Attributes       | Comment                     |
+| ----------------- | ---------------------------- | ---------------- | --------------------------- |
+| id                | big serial                   | PRIMARY KEY      |                             |
+| name              | varchar(255)                 | NOT NULL         |                             |
+| phone_number      | varchar(255)                 | NOT NULL, UNIQUE | Primary login identifier    |
+| level             | enum(region, village, group) | NULLABLE         |                             |
+| phone_verified_at | timestamp with time zone     | NULLABLE         | Mirror of email_verified_at |
+| password          | varchar(255)                 | NOT NULL         |                             |
+| remember_token    | varchar(100)                 | NULLABLE         |                             |
+| created_at        | timestamp with time zone     | NULLABLE         |                             |
+| updated_at        | timestamp with time zone     | NULLABLE         |                             |
 
 ## password_reset_tokens
 | Column Name | Data Type                | Attributes  | Comment |
@@ -116,45 +115,14 @@ Note: Planned table (not yet present in migrations); mirrors `users` but uses ph
 | exception   | longtext     | NOT NULL                  |         |
 | failed_at   | timestamp    | DEFAULT CURRENT_TIMESTAMP |         |
 
-## provinces
+## villages
 | Column Name | Data Type                | Attributes  | Comment |
 | ----------- | ------------------------ | ----------- | ------- |
 | id          | big serial               | PRIMARY KEY |         |
-| province    | varchar(255)             | NOT NULL    |         |
+| name        | varchar(255)             | NOT NULL    |         |
 | created_at  | timestamp with time zone | NULLABLE    |         |
 | updated_at  | timestamp with time zone | NULLABLE    |         |
 | deleted_at  | timestamp with time zone | NULLABLE    |         |
-
-## regencies
-| Column Name | Data Type                | Attributes                                      | Comment |
-| ----------- | ------------------------ | ----------------------------------------------- | ------- |
-| id          | big serial               | PRIMARY KEY                                     |         |
-| province_id | bigint                   | NOT NULL, FK -> provinces(id) ON DELETE CASCADE |         |
-| regency     | varchar(255)             | NOT NULL                                        |         |
-| type        | enum('Kota','Kabupaten') | NOT NULL                                        |         |
-| created_at  | timestamp with time zone | NULLABLE                                        |         |
-| updated_at  | timestamp with time zone | NULLABLE                                        |         |
-| deleted_at  | timestamp with time zone | NULLABLE                                        |         |
-
-## regions
-| Column Name | Data Type                | Attributes                                      | Comment |
-| ----------- | ------------------------ | ----------------------------------------------- | ------- |
-| id          | big serial               | PRIMARY KEY                                     |         |
-| regency_id  | bigint                   | NOT NULL, FK -> regencies(id) ON DELETE CASCADE |         |
-| name        | varchar(255)             | NOT NULL                                        |         |
-| created_at  | timestamp with time zone | NULLABLE                                        |         |
-| updated_at  | timestamp with time zone | NULLABLE                                        |         |
-| deleted_at  | timestamp with time zone | NULLABLE                                        |         |
-
-## villages
-| Column Name | Data Type                | Attributes                                    | Comment |
-| ----------- | ------------------------ | --------------------------------------------- | ------- |
-| id          | big serial               | PRIMARY KEY                                   |         |
-| region_id   | bigint                   | NOT NULL, FK -> regions(id) ON DELETE CASCADE |         |
-| name        | varchar(255)             | NOT NULL                                      |         |
-| created_at  | timestamp with time zone | NULLABLE                                      |         |
-| updated_at  | timestamp with time zone | NULLABLE                                      |         |
-| deleted_at  | timestamp with time zone | NULLABLE                                      |         |
 
 ## groups
 | Column Name | Data Type                | Attributes                                     | Comment |
@@ -192,11 +160,11 @@ Note: Planned table (not yet present in migrations); mirrors `users` but uses ph
 | ----------- | ------------------------ | --------------------------------------------------- | ------- |
 | id          | big serial               | PRIMARY KEY                                         |         |
 | user_id     | bigint                   | NOT NULL, UNIQUE, FK -> users(id) ON DELETE CASCADE |         |
-| province_id | bigint                   | NULLABLE, FK -> provinces(id) ON DELETE SET NULL    | Origin  |
-| regency_id  | bigint                   | NULLABLE, FK -> regencies(id) ON DELETE SET NULL    | Origin  |
-| region_id   | bigint                   | NULLABLE, FK -> regions(id) ON DELETE SET NULL      | Origin  |
-| village_id  | bigint                   | NULLABLE, FK -> villages(id) ON DELETE SET NULL     | Origin  |
-| group_id    | bigint                   | NULLABLE, FK -> groups(id) ON DELETE SET NULL       | Origin  |
+| province    | string                   | NULLABLE                                            |         |
+| regency     | string                   | NULLABLE                                            |         |
+| region      | string                   | NULLABLE                                            |         |
+| village     | string                   | NULLABLE                                            |         |
+| group       | string                   | NULLABLE                                            |         |
 | created_at  | timestamp with time zone | NULLABLE                                            |         |
 | updated_at  | timestamp with time zone | NULLABLE                                            |         |
 
