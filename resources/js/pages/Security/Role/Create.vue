@@ -15,22 +15,15 @@ interface PermissionGroup {
     permissions: string[];
 }
 
-interface Role {
-    id: number;
-    name: string;
-    permissions: string[];
-}
-
 interface Props {
-    role: Role;
     permissionGroups: PermissionGroup[];
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 
 const form = useForm({
-    name: props.role.name,
-    permissions: [...props.role.permissions] as string[],
+    name: '',
+    permissions: [] as string[],
 });
 
 function togglePermission(permission: string) {
@@ -71,24 +64,24 @@ function isGroupPartiallySelected(permissions: string[]) {
 }
 
 function submit() {
-    form.put(route('settings.roles.update', props.role.id), {
+    form.post(route('security.roles.store'), {
         preserveScroll: true,
     });
 }
 </script>
 
 <template>
-    <AppLayout title="Edit Role">
+    <AppLayout title="Create Role">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
-                    <Link :href="route('settings.roles.index')">
+                    <Link :href="route('security.roles.index')">
                         <ArrowLeft class="h-4 w-4" />
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Edit Role</h1>
-                    <p class="text-sm text-muted-foreground">Update role details and permissions</p>
+                    <h1 class="text-2xl font-semibold">Create Role</h1>
+                    <p class="text-sm text-muted-foreground">Create a new role and assign permissions</p>
                 </div>
             </div>
 
@@ -102,18 +95,8 @@ function submit() {
                         <div class="grid gap-4">
                             <div class="grid gap-2">
                                 <Label for="name">Role Name</Label>
-                                <Input
-                                    id="name"
-                                    v-model="form.name"
-                                    type="text"
-                                    placeholder="Enter role name"
-                                    :aria-invalid="!!form.errors.name"
-                                    :disabled="role.name === 'Super Admin'"
-                                />
+                                <Input id="name" v-model="form.name" type="text" placeholder="Enter role name" :aria-invalid="!!form.errors.name" />
                                 <InputError :message="form.errors.name" />
-                                <p v-if="role.name === 'Super Admin'" class="text-sm text-muted-foreground">
-                                    Super Admin role name cannot be changed
-                                </p>
                             </div>
                         </div>
                     </CardContent>
@@ -168,9 +151,9 @@ function submit() {
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <Button type="submit" :disabled="form.processing">Update Role</Button>
+                    <Button type="submit" :disabled="form.processing">Create Role</Button>
                     <Button variant="outline" type="button" as-child>
-                        <Link :href="route('settings.roles.index')">Cancel</Link>
+                        <Link :href="route('security.roles.index')">Cancel</Link>
                     </Button>
                 </div>
             </form>

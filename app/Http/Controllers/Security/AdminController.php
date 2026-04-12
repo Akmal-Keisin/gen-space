@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Settings;
+namespace App\Http\Controllers\Security;
 
 use App\Constant\ManageableType;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Settings\StoreAdminRequest;
-use App\Http\Requests\Settings\UpdateAdminRequest;
+use App\Http\Requests\Security\StoreAdminRequest;
+use App\Http\Requests\Security\UpdateAdminRequest;
 use App\Http\Resources\AdminResource;
 use App\Models\Admin;
 use App\Models\Group;
@@ -31,13 +31,13 @@ class AdminController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return Inertia::render('Settings/Admin/Index', [
+        return Inertia::render('Security/Admin/Index', [
             'admins' => AdminResource::collection($admins),
             'can' => [
-                'create' => Gate::allows('admin-management:create'),
-                'edit' => Gate::allows('admin-management:edit'),
-                'delete' => Gate::allows('admin-management:delete'),
-                'detail' => Gate::allows('admin-management:detail'),
+                'create' => Gate::allows('security.admin:create'),
+                'edit' => Gate::allows('security.admin:edit'),
+                'delete' => Gate::allows('security.admin:delete'),
+                'detail' => Gate::allows('security.admin:detail'),
             ],
         ]);
     }
@@ -49,7 +49,7 @@ class AdminController extends Controller
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $manageable_types = ManageableType::list();
 
-        return Inertia::render('Settings/Admin/Create', [
+        return Inertia::render('Security/Admin/Create', [
             'roles' => $roles,
             'villages' => $villages,
             'groups' => $groups,
@@ -94,7 +94,7 @@ class AdminController extends Controller
             $admin->syncRoles($data['roles']);
         }
 
-        return redirect()->route('settings.admins.index')->with('success', 'Admin created successfully');
+        return redirect()->route('security.admins.index')->with('success', 'Admin created successfully');
     }
 
     public function edit(Admin $admin): Response
@@ -105,7 +105,7 @@ class AdminController extends Controller
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $ManageableTypes = ManageableType::list();
 
-        return Inertia::render('Settings/Admin/Edit', [
+        return Inertia::render('Security/Admin/Edit', [
             'admin' => new AdminResource($admin),
             'manageable_types' => $ManageableTypes,
             'villages' => $villages,
@@ -165,7 +165,7 @@ class AdminController extends Controller
 
         $admin->syncRoles($data['roles'] ?? []);
 
-        return redirect()->route('settings.admins.index')->with('success', 'Admin updated successfully');
+        return redirect()->route('security.admins.index')->with('success', 'Admin updated successfully');
     }
 
     public function show(Admin $admin): Response
@@ -173,10 +173,10 @@ class AdminController extends Controller
         // TODO: Fix manageable not working, showing group/village not found. Try check how to store polymorphic relation properly
         // dd($admin->manageable);
         $admin->load('roles');
-        return Inertia::render('Settings/Admin/Show', [
+        return Inertia::render('Security/Admin/Show', [
             'admin' => new AdminResource($admin),
             'can' => [
-                'edit' => Gate::allows('admin-management:edit'),
+                'edit' => Gate::allows('security.admin:edit'),
             ],
         ]);
     }
@@ -200,6 +200,6 @@ class AdminController extends Controller
             return redirect()->route('login')->with('success', 'Your account has been deleted');
         }
 
-        return redirect()->route('settings.admins.index')->with('success', 'Admin deleted successfully');
+        return redirect()->route('security.admins.index')->with('success', 'Admin deleted successfully');
     }
 }

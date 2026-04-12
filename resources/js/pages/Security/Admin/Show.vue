@@ -42,7 +42,7 @@ function formatDate(dateString: string) {
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <Button variant="outline" size="icon" as-child>
-                        <Link :href="route('settings.admins.index')">
+                        <Link :href="route('security.admins.index')">
                             <ArrowLeft class="h-4 w-4" />
                         </Link>
                     </Button>
@@ -53,7 +53,7 @@ function formatDate(dateString: string) {
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.edit" as-child>
-                        <Link :href="route('settings.admins.edit', admin.id)">
+                        <Link :href="route('security.admins.edit', admin.id)">
                             <Pencil class="mr-2 h-4 w-4" />
                             Edit Admin
                         </Link>
@@ -127,7 +127,7 @@ function formatDate(dateString: string) {
                 </CardHeader>
                 <CardContent class="space-y-3">
                     <Button v-if="props.can?.edit" variant="outline" class="w-full justify-start" as-child>
-                        <Link :href="route('settings.admins.edit', admin.id)">
+                        <Link :href="route('security.admins.edit', admin.id)">
                             <Pencil class="mr-2 h-4 w-4" />
                             Edit Administrator Information
                         </Link>

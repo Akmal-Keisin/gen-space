@@ -1,28 +1,26 @@
 <?php
 
-namespace App\Http\Requests\Settings;
+namespace App\Http\Requests\Security;
 
 use App\Constant\ManageableType;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
-class UpdateAdminRequest extends FormRequest
+class StoreAdminRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('admin-management:edit') ?? false;
+        return $this->user()?->can('security.admin:create') ?? false;
     }
 
     public function rules(): array
     {
-        $adminId = $this->route('admin')?->id ?? null;
         return [
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z0-9_-]+$/', Rule::unique('admins', 'username')->ignore($adminId)],
+            'username' => ['required', 'string', 'max:255', 'unique:admins,username', 'regex:/^[a-zA-Z0-9_-]+$/'],
             'manageable_type' => ['required', 'string', 'in:' . implode(',', ManageableType::values())],
             'village_id' => ['nullable', 'integer', 'exists:villages,id'],
             'group_id' => ['nullable', 'integer', 'exists:groups,id'],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
             'roles' => ['nullable', 'array'],
             'roles.*' => ['integer', 'exists:roles,id'],
         ];

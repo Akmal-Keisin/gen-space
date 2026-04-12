@@ -50,36 +50,36 @@ class Permissions
     ];
 
     // Settings: Roles
-    const SETTINGS_ROLES = [
+    const SECURITY_ROLES = [
         'moduleName' => 'Settings Roles',
         'permissions' => [
-            'settings.roles:view',
-            'settings.roles:create',
-            'settings.roles:edit',
-            'settings.roles:delete',
+            'security.roles:view',
+            'security.roles:create',
+            'security.roles:edit',
+            'security.roles:delete',
         ],
     ];
 
     // Settings: Permissions
-    const SETTINGS_PERMISSIONS = [
+    const SECURITY_PERMISSIONS = [
         'moduleName' => 'Settings Permissions',
         'permissions' => [
-            'settings.permissions:view',
-            'settings.permissions:create',
-            'settings.permissions:edit',
-            'settings.permissions:delete',
+            'security.permissions:view',
+            'security.permissions:create',
+            'security.permissions:edit',
+            'security.permissions:delete',
         ],
     ];
 
     // Admin Management
-    const ADMIN_MANAGEMENT = [
+    const SECURITY_ADMINS = [
         'moduleName' => 'Admin Management',
         'permissions' => [
-            'admin-management:view',
-            'admin-management:create',
-            'admin-management:edit',
-            'admin-management:delete',
-            'admin-management:detail',
+            'security.admins:view',
+            'security.admins:create',
+            'security.admins:edit',
+            'security.admins:delete',
+            'security.admins:detail',
         ],
     ];
 

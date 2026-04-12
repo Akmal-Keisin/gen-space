@@ -31,24 +31,36 @@ interface ManageableType {
     label: string;
 }
 
+interface Admin {
+    id: number;
+    name: string;
+    username: string;
+    manageable_type?: string;
+    manageable_id?: number;
+    roles: Role[];
+    roles_names: string[];
+    created_at: string;
+}
+
 interface Props {
     roles: Role[];
+    manageable_types: ManageableType[];
     villages: Village[];
     groups: Group[];
-    manageable_types: ManageableType[];
+    admin: Admin;
 }
 
 const props = defineProps<Props>();
 
 const form = useForm({
-    name: '',
-    username: '',
-    manageable_type: '',
-    village_id: '',
-    group_id: '',
+    name: props.admin.name,
+    username: props.admin.username,
+    manageable_type: props.admin?.manageable_type ?? '',
+    village_id: props.admin?.manageable_type == 'village' ? (props.admin.manageable_id ?? '') : '',
+    group_id: props.admin?.manageable_type == 'group' ? (props.admin.manageable_id ?? '') : '',
     password: '',
     password_confirmation: '',
-    roles: [] as number[],
+    roles: props.admin.roles.map((role) => role.id) ?? [],
 });
 
 function toggleRole(roleId: number) {
@@ -85,24 +97,24 @@ watch(
 );
 
 function submit() {
-    form.post(route('settings.admins.store'), {
+    form.put(route('security.admins.update', props.admin.id), {
         preserveScroll: true,
     });
 }
 </script>
 
 <template>
-    <AppLayout title="Create Admin">
+    <AppLayout title="Edit Admin">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
-                    <Link :href="route('settings.admins.index')">
+                    <Link :href="route('security.admins.index')">
                         <ArrowLeft class="h-4 w-4" />
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Admin</h1>
-                    <p class="text-sm text-muted-foreground">Create a new system administrator</p>
+                    <h1 class="text-2xl font-semibold">Edit Admin</h1>
+                    <p class="text-sm text-muted-foreground">Update admin details and credentials</p>
                 </div>
             </div>
 
@@ -140,7 +152,7 @@ function submit() {
                                 <InputError :message="form.errors.username" />
                             </div>
 
-                            <div class="grid gap-2">
+                            <div class="grid gap-2" v-if="!admin.roles_names.includes('Super Admin')">
                                 <Label for="manageable_type">Domain Type <span class="text-destructive">*</span></Label>
                                 <select
                                     id="manageable_type"
@@ -192,26 +204,24 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password">Password <span class="text-destructive">*</span></Label>
+                                <Label for="password">New Password (Optional)</Label>
                                 <Input
                                     id="password"
                                     v-model="form.password"
                                     type="password"
-                                    placeholder="Enter password"
-                                    required
+                                    placeholder="Leave blank to keep the password"
                                     :aria-invalid="!!form.errors.password"
                                 />
                                 <InputError :message="form.errors.password" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password_confirmation">Confirm Password <span class="text-destructive">*</span></Label>
+                                <Label for="password_confirmation">Confirm Password</Label>
                                 <Input
                                     id="password_confirmation"
                                     v-model="form.password_confirmation"
                                     type="password"
                                     placeholder="Confirm password"
-                                    required
                                     :aria-invalid="!!form.errors.password"
                                 />
                             </div>
@@ -219,7 +229,7 @@ function submit() {
                     </CardContent>
                 </Card>
 
-                <Card>
+                <Card v-if="!admin.roles_names.includes('Super Admin')">
                     <CardHeader>
                         <CardTitle>Roles</CardTitle>
                         <CardDescription>Assign roles to this admin</CardDescription>
@@ -227,7 +237,11 @@ function submit() {
                     <CardContent>
                         <div class="space-y-3">
                             <div v-for="role in roles" :key="role.id" class="flex items-center space-x-2">
-                                <Checkbox :id="`role-${role.id}`" :checked="form.roles.includes(role.id)" @update:model-value="toggleRole(role.id)" />
+                                <Checkbox
+                                    :id="`role-${role.id}`"
+                                    :model-value="form.roles.includes(role.id)"
+                                    @update:model-value="toggleRole(role.id)"
+                                />
                                 <Label :for="`role-${role.id}`" class="cursor-pointer font-normal">
                                     {{ role.name }}
                                 </Label>
@@ -238,9 +252,9 @@ function submit() {
                 </Card>
 
                 <div class="flex items-center gap-4">
-                    <Button type="submit" :disabled="form.processing">Create Admin</Button>
+                    <Button type="submit" :disabled="form.processing">Update Admin</Button>
                     <Button variant="outline" type="button" as-child>
-                        <Link :href="route('settings.admins.index')">Cancel</Link>
+                        <Link :href="route('security.admins.index')">Cancel</Link>
                     </Button>
                 </div>
             </form>

@@ -40,13 +40,13 @@ watch(search, (value) => {
         clearTimeout(debounceTimer.value);
     }
     debounceTimer.value = setTimeout(() => {
-        router.get(route('settings.admins.index'), { search: value }, { preserveState: true, replace: true });
+        router.get(route('security.admins.index'), { search: value }, { preserveState: true, replace: true });
     }, 300);
 });
 
 function deleteAdmin(admin: Admin) {
     if (confirm(`Are you sure you want to delete admin "${admin.name}"? This action cannot be undone.`)) {
-        router.delete(route('settings.admins.destroy', admin.id));
+        router.delete(route('security.admins.destroy', admin.id));
     }
 }
 </script>
@@ -60,7 +60,7 @@ function deleteAdmin(admin: Admin) {
                     <p class="text-sm text-muted-foreground">Manage system administrators</p>
                 </div>
                 <Button v-if="can.create" as-child>
-                    <Link :href="route('settings.admins.create')">
+                    <Link :href="route('security.admins.create')">
                         <Plus class="mr-2 h-4 w-4" />
                         Create Admin
                     </Link>
@@ -116,12 +116,12 @@ function deleteAdmin(admin: Admin) {
                                 <TableCell class="text-right">
                                     <div class="flex justify-end gap-2">
                                         <Button v-if="can.detail" variant="outline" size="icon" as-child>
-                                            <Link :href="route('settings.admins.show', admin.id)">
+                                            <Link :href="route('security.admins.show', admin.id)">
                                                 <Eye class="h-4 w-4" />
                                             </Link>
                                         </Button>
                                         <Button v-if="can.edit" variant="outline" size="icon" as-child>
-                                            <Link :href="route('settings.admins.edit', admin.id)">
+                                            <Link :href="route('security.admins.edit', admin.id)">
                                                 <Edit class="h-4 w-4" />
                                             </Link>
                                         </Button>

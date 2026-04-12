@@ -39,13 +39,13 @@ watch(search, (value) => {
         clearTimeout(debounceTimer.value);
     }
     debounceTimer.value = setTimeout(() => {
-        router.get(route('settings.roles.index'), { search: value }, { preserveState: true, replace: true });
+        router.get(route('security.roles.index'), { search: value }, { preserveState: true, replace: true });
     }, 300);
 });
 
 function deleteRole(role: Role) {
     if (confirm(`Are you sure you want to delete the role "${role.name}"? All admins with this role will lose it.`)) {
-        router.delete(route('settings.roles.destroy', role.id));
+        router.delete(route('security.roles.destroy', role.id));
     }
 }
 </script>
@@ -59,7 +59,7 @@ function deleteRole(role: Role) {
                     <p class="text-sm text-muted-foreground">Manage roles and their permissions</p>
                 </div>
                 <Button v-if="can.create" as-child>
-                    <Link :href="route('settings.roles.create')">
+                    <Link :href="route('security.roles.create')">
                         <Plus class="mr-2 h-4 w-4" />
                         Create Role
                     </Link>
@@ -102,7 +102,7 @@ function deleteRole(role: Role) {
                                 <TableCell class="text-right">
                                     <div class="flex justify-end gap-2">
                                         <Button v-if="can.edit && role.name !== 'Super Admin'" variant="outline" size="icon" as-child>
-                                            <Link :href="route('settings.roles.edit', role.id)">
+                                            <Link :href="route('security.roles.edit', role.id)">
                                                 <Edit class="h-4 w-4" />
                                             </Link>
                                         </Button>

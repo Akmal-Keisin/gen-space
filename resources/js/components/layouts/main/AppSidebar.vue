@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import { MapPinHouse, Users } from 'lucide-vue-next';
+import { KeyRound, MapPinHouse, Shield, UserCog } from 'lucide-vue-next';
 
-import NavUserManagement from '@/components/layouts/nav/NavSetting.vue';
+import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
 import { route } from 'ziggy-js';
 import NavMain from '../nav/NavMain.vue';
@@ -42,26 +42,24 @@ const data = {
             ],
         },
     ],
-    navSetting: [
+    navSecurity: [
         {
-            title: 'Admin Management',
-            url: '#',
-            icon: Users,
+            title: 'Admin',
+            url: route('security.admins.index'),
+            icon: UserCog,
             isActive: true,
-            items: [
-                {
-                    title: 'Admin',
-                    url: route('settings.admins.index'),
-                },
-                {
-                    title: 'Role',
-                    url: route('settings.roles.index'),
-                },
-                {
-                    title: 'Permission',
-                    url: route('settings.permissions.index'),
-                },
-            ],
+        },
+        {
+            title: 'Role',
+            url: route('security.roles.index'),
+            icon: Shield,
+            isActive: true,
+        },
+        {
+            title: 'Permission',
+            url: route('security.permissions.index'),
+            icon: KeyRound,
+            isActive: true,
         },
     ],
 };
@@ -74,7 +72,7 @@ const data = {
         </SidebarHeader>
         <SidebarContent>
             <NavMain :items="data.navMain" />
-            <NavUserManagement :items="data.navSetting" />
+            <NavSecurity :items="data.navSecurity" />
         </SidebarContent>
         <SidebarFooter>
             <NavUser :user="data.user" />
