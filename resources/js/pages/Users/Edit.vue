@@ -99,7 +99,7 @@ function submit() {
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
-                        <div class="grid gap-4">
+                        <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
                                 <Label for="name">Full Name</Label>
                                 <Input id="name" v-model="form.name" type="text" placeholder="Enter full name" :aria-invalid="!!form.errors.name" />
