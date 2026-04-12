@@ -77,7 +77,7 @@ class CreateSuperAdmin extends Command
             'password_confirmation' => $passwordConfirmation,
         ], [
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'username', 'max:255', 'unique:admins,username'],
+            'username' => ['required', 'string', 'max:255', 'unique:admins,username'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'password_confirmation' => ['required', 'string', 'min:8', 'same:password'],
         ]);
