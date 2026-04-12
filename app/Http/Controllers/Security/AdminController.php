@@ -76,10 +76,10 @@ class AdminController extends Controller
             $data['is_region_admin'] = true;
             $data['manageable_id'] = null;
         } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
-            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_type'] = $data['manageable_type'];
             $data['manageable_id'] = $data['village_id'];
         } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
-            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_type'] = $data['manageable_type'];
             $data['manageable_id'] = $data['group_id'];
         }
 
@@ -138,10 +138,10 @@ class AdminController extends Controller
             $data['is_region_admin'] = true;
             $data['manageable_id'] = null;
         } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
-            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_type'] = $data['manageable_type'];
             $data['manageable_id'] = $data['village_id'];
         } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
-            $data['manageable_type'] = ucwords($data['manageable_type']);
+            $data['manageable_type'] = $data['manageable_type'];
             $data['manageable_id'] = $data['group_id'];
         }
 
@@ -170,9 +170,7 @@ class AdminController extends Controller
 
     public function show(Admin $admin): Response
     {
-        // TODO: Fix manageable not working, showing group/village not found. Try check how to store polymorphic relation properly
-        // dd($admin->manageable);
-        $admin->load('roles');
+        $admin->load(['roles', 'manageable']);
         return Inertia::render('Security/Admin/Show', [
             'admin' => new AdminResource($admin),
             'can' => [

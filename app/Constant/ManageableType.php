@@ -8,15 +8,18 @@ class ManageableType
 {
     public const REGION = [
         'label' => 'Region',
-        'value' => 'region'
+        'value' => 'region',
+        'model' => 'App\Models\Region'
     ];
     public const VILLAGE = [
         'label' => 'Village',
-        'value' => 'village'
+        'value' => 'village',
+        'model' => 'App\Models\Village'
     ];
     public const GROUP = [
         'label' => 'Group',
-        'value' => 'group'
+        'value' => 'group',
+        'model' => 'App\Models\Group'
     ];
 
     /**

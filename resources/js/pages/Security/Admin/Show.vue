@@ -2,23 +2,9 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { Admin } from '@/types/models/admin';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Pencil, Shield, User } from 'lucide-vue-next';
-
-interface Role {
-    id: number;
-    name: string;
-}
-
-interface Admin {
-    id: number;
-    name: string;
-    username: string;
-    roles: Role[];
-    roles_names: string[];
-    created_at: string;
-    updated_at: string;
-}
 
 const props = defineProps<{
     admin: Admin;
@@ -114,26 +100,17 @@ function formatDate(dateString: string) {
                             </div>
                             <p v-else class="text-sm text-muted-foreground">No roles assigned</p>
                         </div>
-                        <div class="pt-4">
-                            <p class="text-xs text-muted-foreground">Roles determine what actions this administrator can perform in the system.</p>
+                        <div>
+                            <p class="text-sm text-muted-foreground">Domain Type</p>
+                            <p class="font-medium">{{ admin.manageable_type }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-muted-foreground">Assigned Domain</p>
+                            <p class="font-medium">{{ admin.manageable?.name || 'N/A' }}</p>
                         </div>
                     </CardContent>
                 </Card>
             </div>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle>Quick Actions</CardTitle>
-                </CardHeader>
-                <CardContent class="space-y-3">
-                    <Button v-if="props.can?.edit" variant="outline" class="w-full justify-start" as-child>
-                        <Link :href="route('security.admins.edit', admin.id)">
-                            <Pencil class="mr-2 h-4 w-4" />
-                            Edit Administrator Information
-                        </Link>
-                    </Button>
-                </CardContent>
-            </Card>
         </div>
     </AppLayout>
 </template>

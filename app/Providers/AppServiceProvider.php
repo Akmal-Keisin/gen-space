@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
@@ -22,6 +23,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         JsonResource::withoutWrapping();
+
+        // Define morph map for polymorphic relations
+        Relation::morphMap([
+            'group' => 'App\Models\Group',
+            'village' => 'App\Models\Village',
+        ]);
 
         // Grant all permissions to admins with the "Super Admin" role
         Gate::before(function ($user, string $ability = null) {

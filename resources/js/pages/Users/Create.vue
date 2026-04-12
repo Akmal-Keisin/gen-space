@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import InputError from '@/components/custom-ui/typography/InputError.vue';
-import InputInfo from '@/components/custom-ui/typography/InputInfo.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -86,7 +85,7 @@ function submit() {
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
-                        <div class="grid gap-4">
+                        <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
                                 <Label for="name">Full Name <span class="text-destructive">*</span></Label>
                                 <Input
@@ -172,9 +171,6 @@ function submit() {
                                     type="password"
                                     placeholder="Enter password (optional)"
                                     :aria-invalid="!!form.errors.password"
-                                />
-                                <InputInfo
-                                    message="Leave blank to use default password (user's name in lowercase without space + last 4 digits of phone number)"
                                 />
                                 <InputError :message="form.errors.password" />
                             </div>

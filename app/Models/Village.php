@@ -15,13 +15,13 @@ class Village extends Model
         'name',
     ];
 
-    public function groups()
-    {
-        return $this->hasMany(Group::class);
-    }
-
     public function admins(): MorphMany
     {
         return $this->morphMany(Admin::class, 'manageable');
+    }
+
+    public function groups()
+    {
+        return $this->hasMany(Group::class);
     }
 }

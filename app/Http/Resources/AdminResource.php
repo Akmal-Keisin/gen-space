@@ -26,6 +26,13 @@ class AdminResource extends JsonResource
             'roles_names' => $this->whenLoaded('roles', function () {
                 return $this->roles->pluck('name');
             }),
+            'manageable' => $this->whenLoaded('manageable', function () {
+                if ($this->manageable instanceof \App\Models\Village) {
+                    return new VillageResource($this->manageable);
+                } elseif ($this->manageable instanceof \App\Models\Group) {
+                    return new GroupResource($this->manageable);
+                }
+            }),
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];
