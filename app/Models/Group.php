@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scope\GroupScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -15,6 +16,11 @@ class Group extends Model
         'village_id',
         'name',
     ];
+
+    public static function booted(): void
+    {
+        static::addGlobalScope(new GroupScope());
+    }
 
     public function admins(): MorphMany
     {

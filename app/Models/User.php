@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Scope\UserScope;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -49,6 +51,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public static function booted(): void
+    {
+        static::addGlobalScope(new UserScope());
+    }
+
 
     // Relations
     public function group(): BelongsTo

@@ -23,11 +23,11 @@ Route::prefix('security/roles')->name('security.roles.')->group(function () {
 
 // Admin Management
 Route::prefix('security/admins')->name('security.admins.')->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('index')->middleware('permission:security.admin:view');
-    Route::get('create', [AdminController::class, 'create'])->name('create')->middleware('permission:security.admin:create');
-    Route::post('/', [AdminController::class, 'store'])->name('store')->middleware('permission:security.admin:create');
-    Route::get('{admin}/edit', [AdminController::class, 'edit'])->name('edit')->middleware('permission:security.admin:edit');
-    Route::put('{admin}', [AdminController::class, 'update'])->name('update')->middleware('permission:security.admin:edit');
-    Route::get('{admin}', [AdminController::class, 'show'])->name('show')->middleware('permission:security.admin:detail');
-    Route::delete('{admin}', [AdminController::class, 'destroy'])->name('destroy')->middleware('permission:security.admin:delete');
+    Route::get('/', [AdminController::class, 'index'])->name('index')->middleware('permission:security.admins:view');
+    Route::get('create', [AdminController::class, 'create'])->name('create')->middleware('permission:security.admins:create');
+    Route::post('/', [AdminController::class, 'store'])->name('store')->middleware('permission:security.admins:create');
+    Route::get('{admin}/edit', [AdminController::class, 'edit'])->name('edit')->middleware('permission:security.admins:edit');
+    Route::put('{admin}', [AdminController::class, 'update'])->name('update')->middleware('permission:security.admins:edit');
+    Route::get('{admin}', [AdminController::class, 'show'])->name('show')->middleware('permission:security.admins:detail');
+    Route::delete('{admin}', [AdminController::class, 'destroy'])->name('destroy')->middleware('permission:security.admins:delete');
 });
