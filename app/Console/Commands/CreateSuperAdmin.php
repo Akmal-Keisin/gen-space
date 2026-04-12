@@ -33,13 +33,13 @@ class CreateSuperAdmin extends Command
         $this->newLine();
 
         $useDefault = $this->option('default');
-        $autoConfirmUseDefault = $this->option('force-default');
+        $useForceDefault = $this->option('force-default');
         $name = '';
         $username = '';
         $password = '';
         $passwordConfirmation = '';
 
-        if ($useDefault) {
+        if ($useDefault || $useForceDefault) {
             $defaultName = config('app.default_super_admin.name', 'Super Admin');
             $defaultUsername = config('app.default_super_admin.username', 'superadmin');
             $defaultPassword = config('app.default_super_admin.password', 'password');
@@ -50,7 +50,11 @@ class CreateSuperAdmin extends Command
             $this->line('Password: ' . $defaultPassword);
             $this->newLine();
 
-            if (!$this->confirm('Do you want to proceed with this credentials?', true) && !$autoConfirmUseDefault) {
+            if (!$useForceDefault) {
+                if (!$this->confirm('Are you sure you want to use the default credentials? It is recommended to change the password immediately after logging in.')) {
+                    $this->info('Operation cancelled.');
+                    return;
+                }
                 $this->info('Operation cancelled.');
                 return;
             }
@@ -73,7 +77,7 @@ class CreateSuperAdmin extends Command
             'password_confirmation' => $passwordConfirmation,
         ], [
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'username', 'max:255', 'unique:users,username'],
+            'username' => ['required', 'string', 'username', 'max:255', 'unique:admins,username'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'password_confirmation' => ['required', 'string', 'min:8', 'same:password'],
         ]);
