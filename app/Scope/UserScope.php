@@ -39,7 +39,7 @@ class UserScope implements Scope
 
         // Group Admin can only see their parent village
         if ($admin->manageable_type === ManageableType::GROUP['value']) {
-            $builder->whereHas('groups', function ($query) use ($admin) {
+            $builder->whereHas('group', function ($query) use ($admin) {
                 $query->where('id', $admin->manageable_id);
             });
             return;
