@@ -15,7 +15,7 @@ class CreateSuperAdmin extends Command
      *
      * @var string
      */
-    protected $signature = 'make:super-admin {--default : Create a super admin with default credentials}';
+    protected $signature = 'make:super-admin {--default : Create a super admin with default credentials} {--force-default : Force the use of default credentials without confirmation}';
 
     /**
      * The console command description.
@@ -33,6 +33,7 @@ class CreateSuperAdmin extends Command
         $this->newLine();
 
         $useDefault = $this->option('default');
+        $autoConfirmUseDefault = $this->option('force-default');
         $name = '';
         $username = '';
         $password = '';
@@ -49,7 +50,7 @@ class CreateSuperAdmin extends Command
             $this->line('Password: ' . $defaultPassword);
             $this->newLine();
 
-            if (!$this->confirm('Do you want to proceed with this credentials?', true)) {
+            if (!$this->confirm('Do you want to proceed with this credentials?', true) && !$autoConfirmUseDefault) {
                 $this->info('Operation cancelled.');
                 return;
             }
