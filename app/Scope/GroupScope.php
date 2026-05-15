@@ -22,7 +22,13 @@ class GroupScope implements Scope
         }
 
         if ($admin->hasRole('Super Admin')) {
-            // Super Admin can see all gorups
+            // Super Admin can see all groups
+            return;
+        }
+
+        // Region Admin can see groups in villages of their region
+        if ($admin->manageable_type === ManageableType::REGION['value']) {
+            $builder->whereHas('village', fn($query) => $query->where('region_id', $admin->manageable_id));
             return;
         }
 

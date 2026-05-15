@@ -28,6 +28,10 @@ const data = {
             isActive: true,
             items: [
                 {
+                    title: 'Daerah',
+                    url: route('master-data.region.index'),
+                },
+                {
                     title: 'Desa',
                     url: route('master-data.village.index'),
                 },

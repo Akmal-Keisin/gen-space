@@ -27,6 +27,17 @@ class Permissions
         ],
     ];
 
+    // Master Data: Region
+    const MASTER_DATA_REGION = [
+        'moduleName' => 'Master Data Region',
+        'permissions' => [
+            'master-data.region:view',
+            'master-data.region:create',
+            'master-data.region:edit',
+            'master-data.region:delete',
+        ],
+    ];
+
     // Master Data: Village
     const MASTER_DATA_VILLAGE = [
         'moduleName' => 'Master Data Village',

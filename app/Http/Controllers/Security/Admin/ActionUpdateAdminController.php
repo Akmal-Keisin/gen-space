@@ -26,28 +26,20 @@ class ActionUpdateAdminController extends Controller
             'is_region_admin' => false,
             'manageable_type' => trim($data['manageable_type']),
             'manageable_id' => null,
-            'village_id' => $data['village_id'] ?? null,
-            'group_id' => $data['group_id'] ?? null,
-            'roles' => $data['roles'] ?? [],
             'password' => trim($data['password'] ?? ''),
         ];
 
         if ($transformedData['manageable_type'] == ManageableType::REGION['value']) {
             $transformedData['is_region_admin'] = true;
-            $transformedData['manageable_id'] = null;
+            $transformedData['manageable_id'] = $data['region_id'] ?? null;
         } elseif ($transformedData['manageable_type'] == ManageableType::VILLAGE['value']) {
-            $transformedData['manageable_type'] = $transformedData['manageable_type'];
-            $transformedData['manageable_id'] = $transformedData['village_id'];
+            $transformedData['manageable_id'] = $data['village_id'] ?? null;
         } elseif ($transformedData['manageable_type'] == ManageableType::GROUP['value']) {
-            $transformedData['manageable_type'] = $transformedData['manageable_type'];
-            $transformedData['manageable_id'] = $transformedData['group_id'];
+            $transformedData['manageable_id'] = $data['group_id'] ?? null;
         }
 
-        unset($transformedData['village_id']);
-        unset($transformedData['group_id']);
-
         // password is optional; if not present, don't override
-        if (empty($transformedData['password']) && ($admin->password != null && $admin->password != '')) {
+        if (empty($transformedData['password'])) {
             unset($transformedData['password']);
         }
 

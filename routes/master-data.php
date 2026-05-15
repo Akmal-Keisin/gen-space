@@ -1,12 +1,16 @@
 <?php
 
 use App\Http\Controllers\Main\Master\Group\ActionDeleteGroupController;
+use App\Http\Controllers\Main\Master\Region\ActionDeleteRegionController;
 use App\Http\Controllers\Main\Master\Village\ActionDeleteVillageController;
 use App\Http\Controllers\Main\Master\Group\ActionStoreGroupController;
+use App\Http\Controllers\Main\Master\Region\ActionStoreRegionController;
 use App\Http\Controllers\Main\Master\Village\ActionStoreVillageController;
 use App\Http\Controllers\Main\Master\Group\ActionUpdateGroupController;
+use App\Http\Controllers\Main\Master\Region\ActionUpdateRegionController;
 use App\Http\Controllers\Main\Master\Village\ActionUpdateVillageController;
 use App\Http\Controllers\Main\Master\Group\ViewGroupController;
+use App\Http\Controllers\Main\Master\Region\ViewRegionController;
 use App\Http\Controllers\Main\Master\Village\ViewVillageController;
 use App\Http\Controllers\Main\UserManagement\User\ActionDestroyUsersController;
 use App\Http\Controllers\Main\UserManagement\User\ActionImportUsersController;
@@ -29,6 +33,16 @@ Route::group([
     'prefix' => 'master-data',
     'as' => 'master-data.',
 ], function () {
+    // Regions
+    Route::prefix('region')->name('region.')->group(function () {
+        Route::get('/', [ViewRegionController::class, 'index'])->name('index')->middleware('permission:master-data.region:view');
+        Route::get('create', [ViewRegionController::class, 'create'])->name('create')->middleware('permission:master-data.region:create');
+        Route::post('/', ActionStoreRegionController::class)->name('store')->middleware('permission:master-data.region:create');
+        Route::get('{region}/edit', [ViewRegionController::class, 'edit'])->name('edit')->middleware('permission:master-data.region:edit');
+        Route::put('{region}', ActionUpdateRegionController::class)->name('update')->middleware('permission:master-data.region:edit');
+        Route::delete('{region}', ActionDeleteRegionController::class)->name('destroy')->middleware('permission:master-data.region:delete');
+    });
+
     // Villages
     Route::prefix('village')->name('village.')->group(function () {
         Route::get('/', [ViewVillageController::class, 'index'])->name('index')->middleware('permission:master-data.village:view');

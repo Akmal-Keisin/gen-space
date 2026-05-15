@@ -13,33 +13,25 @@ class ActionStoreAdminController extends Controller
     public function __invoke(StoreAdminRequest $request): RedirectResponse
     {
         $data = $request->validated();
-        $data = [
+        $transformedData = [
             'name' => trim($data['name']),
             'username' => trim($data['username']),
             'is_region_admin' => false,
             'manageable_type' => trim($data['manageable_type']),
             'manageable_id' => null,
-            'village_id' => $data['village_id'] ?? null,
-            'group_id' => $data['group_id'] ?? null,
-            'roles' => $data['roles'] ?? [],
             'password' => trim($data['password']),
         ];
 
-        if ($data['manageable_type'] == ManageableType::REGION['value']) {
-            $data['is_region_admin'] = true;
-            $data['manageable_id'] = null;
-        } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
-            $data['manageable_type'] = $data['manageable_type'];
-            $data['manageable_id'] = $data['village_id'];
-        } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
-            $data['manageable_type'] = $data['manageable_type'];
-            $data['manageable_id'] = $data['group_id'];
+        if ($transformedData['manageable_type'] == ManageableType::REGION['value']) {
+            $transformedData['is_region_admin'] = true;
+            $transformedData['manageable_id'] = $data['region_id'];
+        } elseif ($transformedData['manageable_type'] == ManageableType::VILLAGE['value']) {
+            $transformedData['manageable_id'] = $data['village_id'];
+        } elseif ($transformedData['manageable_type'] == ManageableType::GROUP['value']) {
+            $transformedData['manageable_id'] = $data['group_id'];
         }
 
-        unset($data['village_id']);
-        unset($data['group_id']);
-
-        $admin = new Admin($data);
+        $admin = new Admin($transformedData);
         $admin->save();
 
         // Sync roles

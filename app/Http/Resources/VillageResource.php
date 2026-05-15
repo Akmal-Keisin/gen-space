@@ -12,7 +12,9 @@ class VillageResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'region_id' => $this->region_id,
             'name' => $this->name,
+            'region' => new RegionResource($this->whenLoaded('region')),
         ];
     }
 }

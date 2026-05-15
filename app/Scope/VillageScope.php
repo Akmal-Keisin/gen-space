@@ -22,7 +22,13 @@ class VillageScope implements Scope
         }
 
         if ($admin->hasRole('Super Admin')) {
-            // Super Admin can see all gorups
+            // Super Admin can see all villages
+            return;
+        }
+
+        // Region Admin can see all villages in their region
+        if ($admin->manageable_type === ManageableType::REGION['value']) {
+            $builder->where('region_id', $admin->manageable_id);
             return;
         }
 

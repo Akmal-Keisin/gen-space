@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminResource;
 use App\Models\Admin;
 use App\Models\Group;
+use App\Models\Region;
 use App\Models\Village;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -41,12 +42,14 @@ class ViewAdminController extends Controller
     public function create(): Response
     {
         $roles = Role::orderBy('name')->get(['id', 'name']);
+        $regions = Region::orderBy('name')->get(['id', 'name']);
         $villages = Village::orderBy('name')->get(['id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $manageable_types = ManageableType::list();
 
         return Inertia::render('Security/Admin/Create', [
             'roles' => $roles,
+            'regions' => $regions,
             'villages' => $villages,
             'groups' => $groups,
             'manageable_types' => $manageable_types,
@@ -57,6 +60,7 @@ class ViewAdminController extends Controller
     {
         $admin->load('roles');
         $roles = Role::orderBy('name')->get(['id', 'name']);
+        $regions = Region::orderBy('name')->get(['id', 'name']);
         $villages = Village::orderBy('name')->get(['id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $ManageableTypes = ManageableType::list();
@@ -64,6 +68,7 @@ class ViewAdminController extends Controller
         return Inertia::render('Security/Admin/Edit', [
             'admin' => new AdminResource($admin),
             'manageable_types' => $ManageableTypes,
+            'regions' => $regions,
             'villages' => $villages,
             'groups' => $groups,
             'roles' => $roles,

@@ -9,9 +9,15 @@ import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 
+interface Region {
+    id: number;
+    name: string;
+}
+
 interface Village {
     id: number;
     name: string;
+    region?: Region;
 }
 
 interface PaginatedVillages {
@@ -76,15 +82,17 @@ function deleteVillage(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
+                                <TableHead>Region</TableHead>
                                 <TableHead>Name</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="villages.data.length === 0">
-                                <TableCell colspan="4" class="text-center text-muted-foreground"> No villages found </TableCell>
+                                <TableCell colspan="3" class="text-center text-muted-foreground"> No villages found </TableCell>
                             </TableRow>
                             <TableRow v-for="village in villages.data" :key="village.id">
+                                <TableCell>{{ village.region?.name || '-' }}</TableCell>
                                 <TableCell class="font-medium">{{ village.name }}</TableCell>
                                 <TableCell class="text-right">
                                     <div class="flex items-center justify-end gap-2">

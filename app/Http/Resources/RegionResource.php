@@ -13,16 +13,6 @@ class RegionResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'regency_id' => $this->regency_id,
-            'regency' => $this->whenLoaded('regency', fn() => [
-                'id' => $this->regency->id,
-                'regency' => $this->regency->regency,
-                'type' => $this->regency->type,
-                'province' => $this->whenLoaded('regency', fn() => [
-                    'id' => $this->regency->province->id ?? null,
-                    'province' => $this->regency->province->province ?? null,
-                ]),
-            ]),
         ];
     }
 }

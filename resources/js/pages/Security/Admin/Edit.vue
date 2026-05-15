@@ -15,6 +15,11 @@ interface Role {
     name: string;
 }
 
+interface Region {
+    id: number;
+    name: string;
+}
+
 interface Village {
     id: number;
     name: string;
@@ -45,6 +50,7 @@ interface Admin {
 interface Props {
     roles: Role[];
     manageable_types: ManageableType[];
+    regions: Region[];
     villages: Village[];
     groups: Group[];
     admin: Admin;
@@ -56,7 +62,8 @@ const form = useForm({
     name: props.admin.name,
     username: props.admin.username,
     manageable_type: props.admin?.manageable_type ?? '',
-    village_id: props.admin?.manageable_type == 'village' ? (props.admin.manageable_id ?? '') : '',
+    region_id: props.admin?.manageable_type == 'region' ? (props.admin.manageable_id ?? '') : '',
+    village_id: props.admin?.manageable_type == 'village' || props.admin?.manageable_type == 'group' ? (props.admin.manageable_id ?? '') : '',
     group_id: props.admin?.manageable_type == 'group' ? (props.admin.manageable_id ?? '') : '',
     password: '',
     password_confirmation: '',
@@ -82,6 +89,7 @@ const filteredGroups = computed(() => {
 watch(
     () => form.manageable_type,
     () => {
+        form.region_id = '' as any;
         form.village_id = '' as any;
         form.group_id = '' as any;
     },
@@ -167,6 +175,23 @@ function submit() {
                                     </option>
                                 </select>
                                 <InputError :message="form.errors.manageable_type" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type == 'region'">
+                                <Label for="region_id">Region <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="region_id"
+                                    v-model="form.region_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.region_id"
+                                >
+                                    <option value="">Select region domain</option>
+                                    <option v-for="region in regions" :key="region.id" :value="region.id">
+                                        {{ region.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.region_id" />
                             </div>
 
                             <div class="grid gap-2" v-if="form.manageable_type == 'village' || form.manageable_type == 'group'">

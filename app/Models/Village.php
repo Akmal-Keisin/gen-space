@@ -12,6 +12,7 @@ class Village extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'region_id',
         'name',
     ];
 
@@ -20,6 +21,10 @@ class Village extends Model
         static::addGlobalScope(new VillageScope());
     }
 
+    public function region()
+    {
+        return $this->belongsTo(Region::class);
+    }
 
     public function admins(): MorphMany
     {
