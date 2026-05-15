@@ -1,56 +1,57 @@
 <?php
 
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Auth\ConfirmablePasswordController;
-use App\Http\Controllers\Auth\EmailVerificationNotificationController;
-use App\Http\Controllers\Auth\EmailVerificationPromptController;
-use App\Http\Controllers\Auth\NewPasswordController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\Auth\ActionConfirmPasswordController;
+use App\Http\Controllers\Auth\ActionLoginController;
+use App\Http\Controllers\Auth\ActionLogoutController;
+use App\Http\Controllers\Auth\ActionRegisterController;
+use App\Http\Controllers\Auth\ActionSendEmailVerificationNotificationController;
+use App\Http\Controllers\Auth\ActionSendPasswordResetLinkController;
+use App\Http\Controllers\Auth\ActionUpdatePasswordWithResetTokenController;
+use App\Http\Controllers\Auth\ActionVerifyEmailController;
+use App\Http\Controllers\Auth\ViewAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
+    Route::get('register', [ViewAuthController::class, 'register'])
         ->name('register');
 
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('register', ActionRegisterController::class);
 
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+    Route::get('login', [ViewAuthController::class, 'login'])
         ->name('login');
 
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('login', ActionLoginController::class);
 
-    Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
+    Route::get('forgot-password', [ViewAuthController::class, 'forgotPassword'])
         ->name('password.request');
 
-    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+    Route::post('forgot-password', ActionSendPasswordResetLinkController::class)
         ->name('password.email');
 
-    Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
+    Route::get('reset-password/{token}', [ViewAuthController::class, 'resetPassword'])
         ->name('password.reset');
 
-    Route::post('reset-password', [NewPasswordController::class, 'store'])
+    Route::post('reset-password', ActionUpdatePasswordWithResetTokenController::class)
         ->name('password.store');
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('verify-email', EmailVerificationPromptController::class)
+    Route::get('verify-email', [ViewAuthController::class, 'verifyEmailPrompt'])
         ->name('verification.notice');
 
-    Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
+    Route::get('verify-email/{id}/{hash}', ActionVerifyEmailController::class)
         ->middleware(['signed', 'throttle:6,1'])
         ->name('verification.verify');
 
-    Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+    Route::post('email/verification-notification', ActionSendEmailVerificationNotificationController::class)
         ->middleware('throttle:6,1')
         ->name('verification.send');
 
-    Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
+    Route::get('confirm-password', [ViewAuthController::class, 'confirmPassword'])
         ->name('password.confirm');
 
-    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
+    Route::post('confirm-password', ActionConfirmPasswordController::class);
 
-    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+    Route::post('logout', ActionLogoutController::class)
         ->name('logout');
 });

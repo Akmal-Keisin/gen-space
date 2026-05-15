@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import { KeyRound, MapPinHouse, Shield, UserCog } from 'lucide-vue-next';
+import { KeyRound, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
 
 import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
@@ -22,24 +22,26 @@ const data = {
     },
     navMain: [
         {
-            title: 'Master Data',
+            title: 'Data Regional',
             url: '#',
             icon: MapPinHouse,
             isActive: true,
             items: [
                 {
-                    title: 'Village',
+                    title: 'Desa',
                     url: route('master-data.village.index'),
                 },
                 {
-                    title: 'Group',
+                    title: 'Kelompok',
                     url: route('master-data.group.index'),
                 },
-                {
-                    title: 'User',
-                    url: route('master-data.users.index'),
-                },
             ],
+        },
+        {
+            title: 'Manajemen User',
+            icon: Users2,
+            url: route('master-data.users.index'),
+            isActive: true,
         },
     ],
     navSecurity: [
