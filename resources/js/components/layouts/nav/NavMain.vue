@@ -32,7 +32,7 @@ defineProps<{
         <SidebarGroupLabel>Main</SidebarGroupLabel>
         <SidebarMenu>
             <Collapsible v-for="item in items" :key="item.title" as-child :default-open="item.isActive" class="group/collapsible">
-                <SidebarMenuItem>
+                <SidebarMenuItem v-if="item.items">
                     <CollapsibleTrigger as-child>
                         <SidebarMenuButton :tooltip="item.title">
                             <component :is="item.icon" v-if="item.icon" />
@@ -51,6 +51,14 @@ defineProps<{
                             </SidebarMenuSubItem>
                         </SidebarMenuSub>
                     </CollapsibleContent>
+                </SidebarMenuItem>
+                <SidebarMenuItem v-else>
+                    <SidebarMenuButton as-child>
+                        <Link class="flex h-8 text-sm" :href="item.url">
+                            <component :is="item.icon" v-if="item.icon" />
+                            <span>{{ item.title }}</span>
+                        </Link>
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
             </Collapsible>
         </SidebarMenu>
