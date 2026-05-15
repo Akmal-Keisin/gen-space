@@ -37,5 +37,5 @@ return [
             'name' => 'Data Pernikahan',
             'desc' => 'Status pernikahan dan informasi terkait',
         ],
-    ]
+    ],
 ];

@@ -22,7 +22,7 @@ class PermissionService
                     foreach ($module['permissions'] as $permission) {
                         Permission::firstOrCreate([
                             'name' => $permission,
-                            'guard_name' => 'web'
+                            'guard_name' => 'web',
                         ]);
                     }
                 }
@@ -37,7 +37,7 @@ class PermissionService
     {
         $role = Role::firstOrCreate([
             'name' => 'Super Admin',
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
         // Give Super Admin all permissions

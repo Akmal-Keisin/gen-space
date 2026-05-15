@@ -34,7 +34,7 @@ return [
     'placeholder_new_password' => 'Kosongkan jika tidak ingin mengubah',
     'label_new_password_confirmation' => 'Konfirmasi Kata Sandi Baru',
     'placeholder_new_password_confirmation' => 'Konfirmasi kata sandi baru',
-    
+
     // Region Management
     'label_manageable_type' => 'Tingkat Wilayah',
     'placeholder_manageable_type' => 'Pilih tingkat wilayah untuk ditugaskan',
@@ -43,7 +43,7 @@ return [
     'label_layer_regency' => 'Tingkat Kabupaten/Kota',
     'label_layer_region' => 'Tingkat Kecamatan',
     'label_layer_village' => 'Tingkat Desa/Kelurahan',
-    
+
     'label_assign_provinces' => 'Tugaskan Provinsi',
     'placeholder_assign_provinces' => 'Pilih provinsi',
     'label_assign_regencies' => 'Tugaskan Kabupaten/Kota',
@@ -52,7 +52,7 @@ return [
     'placeholder_assign_regions' => 'Pilih kecamatan',
     'label_assign_villages' => 'Tugaskan Desa/Kelurahan',
     'placeholder_assign_villages' => 'Pilih desa/kelurahan',
-    
+
     'no_region_assigned' => 'Tidak ada wilayah yang ditugaskan',
     'global_access' => 'Akses Global',
 

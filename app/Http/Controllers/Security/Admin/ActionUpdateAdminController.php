@@ -46,7 +46,7 @@ class ActionUpdateAdminController extends Controller
         $admin->update($transformedData);
 
         // Sync roles - prevent removing Super Admin role from Super Admin
-        if ($admin->hasRole('Super Admin') && !in_array(Role::where('name', 'Super Admin')->first()?->id, $data['roles'] ?? [])) {
+        if ($admin->hasRole('Super Admin') && ! in_array(Role::where('name', 'Super Admin')->first()?->id, $data['roles'] ?? [])) {
             return back()->withErrors(['error' => 'Cannot remove Super Admin role from Super Admin']);
         }
 

@@ -44,48 +44,56 @@ class ViewUserDataController extends Controller
     public function bio(User $user): Response
     {
         $user->load('bioData');
+
         return Inertia::render('Main/UserManagement/User/UserData/Bio', ['user' => $user]);
     }
 
     public function foreigner(User $user): Response
     {
         $user->load('foreignerData');
+
         return Inertia::render('Main/UserManagement/User/UserData/Foreigner', ['user' => $user]);
     }
 
     public function educationElementary(User $user): Response
     {
         $user->load('educationElementary');
+
         return Inertia::render('Main/UserManagement/User/UserData/EducationElementary', ['user' => $user]);
     }
 
     public function educationJuniorHigh(User $user): Response
     {
         $user->load('educationJuniorHigh');
+
         return Inertia::render('Main/UserManagement/User/UserData/EducationJuniorHigh', ['user' => $user]);
     }
 
     public function educationSeniorHigh(User $user): Response
     {
         $user->load('educationSeniorHigh');
+
         return Inertia::render('Main/UserManagement/User/UserData/EducationSeniorHigh', ['user' => $user]);
     }
 
     public function educationCollege(User $user): Response
     {
         $user->load('educationCollege');
+
         return Inertia::render('Main/UserManagement/User/UserData/EducationCollege', ['user' => $user]);
     }
 
     public function job(User $user): Response
     {
         $user->load('jobData');
+
         return Inertia::render('Main/UserManagement/User/UserData/Job', ['user' => $user]);
     }
 
     public function marriage(User $user): Response
     {
         $user->load('marriageData');
+
         return Inertia::render('Main/UserManagement/User/UserData/Marriage', ['user' => $user]);
     }
 }

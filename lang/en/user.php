@@ -20,6 +20,8 @@ return [
     'placeholder_phone' => 'Enter phone number',
     'label_category' => 'User Category',
     'placeholder_category' => 'Select user category',
+    'label_region' => 'Region',
+    'placeholder_region' => 'Select region',
     'label_village' => 'Village',
     'placeholder_village' => 'Select village',
     'label_group' => 'Group',
@@ -78,5 +80,5 @@ return [
         'updated_count' => ':count user(s) updated. ',
         'failed_count' => ':count row(s) failed.',
         'failed' => 'Import failed: :error',
-    ]
+    ],
 ];

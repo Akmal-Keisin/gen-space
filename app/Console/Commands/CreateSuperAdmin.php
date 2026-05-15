@@ -45,21 +45,23 @@ class CreateSuperAdmin extends Command
             $defaultPassword = config('app.default_super_admin.password', 'password');
 
             $this->warn('Creating super admin using default credentials!');
-            $this->line('Name: ' . $defaultName);
-            $this->line('Username: ' . $defaultUsername);
-            $this->line('Password: ' . $defaultPassword);
+            $this->line('Name: '.$defaultName);
+            $this->line('Username: '.$defaultUsername);
+            $this->line('Password: '.$defaultPassword);
             $this->newLine();
 
-            if (!$useForceDefault) {
-                if (!$this->confirm('Are you sure you want to use the default credentials? It is recommended to change the password immediately after logging in.')) {
+            if (! $useForceDefault) {
+                if (! $this->confirm('Are you sure you want to use the default credentials? It is recommended to change the password immediately after logging in.')) {
                     $this->info('Operation cancelled.');
+
                     return;
                 }
                 $this->info('Operation cancelled.');
+
                 return;
             }
 
-            $name = $defaultName;;
+            $name = $defaultName;
             $username = $defaultUsername;
             $password = $defaultPassword;
             $passwordConfirmation = $defaultPassword;
@@ -85,8 +87,9 @@ class CreateSuperAdmin extends Command
         if ($validator->fails()) {
             $this->error('Validation failed:');
             foreach ($validator->errors()->all() as $error) {
-                $this->line('- ' . $error);
+                $this->line('- '.$error);
             }
+
             return;
         }
 
@@ -104,7 +107,7 @@ class CreateSuperAdmin extends Command
             );
 
             // Assign role if not already assigned
-            if (!$admin->hasRole($role->name)) {
+            if (! $admin->hasRole($role->name)) {
                 $admin->assignRole($role);
             }
 
@@ -117,12 +120,13 @@ class CreateSuperAdmin extends Command
                 $this->warn('Please change the password after logging in.');
             }
 
-            $this->line('Name: ' . $admin->name);
-            $this->line('Username: ' . $admin->username);
+            $this->line('Name: '.$admin->name);
+            $this->line('Username: '.$admin->username);
 
             return;
         } catch (\Exception $e) {
-            $this->error('An error occurred while creating the super admin: ' . $e->getMessage());
+            $this->error('An error occurred while creating the super admin: '.$e->getMessage());
+
             return;
         }
     }

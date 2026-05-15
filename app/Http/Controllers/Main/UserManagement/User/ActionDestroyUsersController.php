@@ -11,6 +11,7 @@ class ActionDestroyUsersController extends Controller
     public function __invoke(User $user): RedirectResponse
     {
         $user->delete();
+
         return back()->with('success', __('user.messages.deleted'));
     }
 }

@@ -11,12 +11,12 @@ class SetLocale
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $locale = $request->cookie('locale') ?? config('app.locale');
-        
+
         if (in_array($locale, ['en', 'id'])) {
             app()->setLocale($locale);
         }

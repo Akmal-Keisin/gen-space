@@ -1,22 +1,21 @@
 <?php
 
 use App\Http\Controllers\Main\Master\Group\ActionDeleteGroupController;
-use App\Http\Controllers\Main\Master\Region\ActionDeleteRegionController;
-use App\Http\Controllers\Main\Master\Village\ActionDeleteVillageController;
 use App\Http\Controllers\Main\Master\Group\ActionStoreGroupController;
-use App\Http\Controllers\Main\Master\Region\ActionStoreRegionController;
-use App\Http\Controllers\Main\Master\Village\ActionStoreVillageController;
 use App\Http\Controllers\Main\Master\Group\ActionUpdateGroupController;
-use App\Http\Controllers\Main\Master\Region\ActionUpdateRegionController;
-use App\Http\Controllers\Main\Master\Village\ActionUpdateVillageController;
 use App\Http\Controllers\Main\Master\Group\ViewGroupController;
+use App\Http\Controllers\Main\Master\Region\ActionDeleteRegionController;
+use App\Http\Controllers\Main\Master\Region\ActionStoreRegionController;
+use App\Http\Controllers\Main\Master\Region\ActionUpdateRegionController;
 use App\Http\Controllers\Main\Master\Region\ViewRegionController;
+use App\Http\Controllers\Main\Master\Village\ActionDeleteVillageController;
+use App\Http\Controllers\Main\Master\Village\ActionStoreVillageController;
+use App\Http\Controllers\Main\Master\Village\ActionUpdateVillageController;
 use App\Http\Controllers\Main\Master\Village\ViewVillageController;
 use App\Http\Controllers\Main\UserManagement\User\ActionDestroyUsersController;
 use App\Http\Controllers\Main\UserManagement\User\ActionImportUsersController;
 use App\Http\Controllers\Main\UserManagement\User\ActionStoreUsersController;
 use App\Http\Controllers\Main\UserManagement\User\ActionUpdateUsersController;
-use App\Http\Controllers\Main\UserManagement\User\ViewUsersController;
 use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertBioController;
 use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertEducationCollegeController;
 use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertEducationElementaryController;
@@ -26,6 +25,7 @@ use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertForeigner
 use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertJobController;
 use App\Http\Controllers\Main\UserManagement\User\UserData\ActionUpsertMarriageController;
 use App\Http\Controllers\Main\UserManagement\User\UserData\ViewUserDataController;
+use App\Http\Controllers\Main\UserManagement\User\ViewUsersController;
 use Illuminate\Support\Facades\Route;
 
 Route::group([

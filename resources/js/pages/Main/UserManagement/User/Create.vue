@@ -10,8 +10,14 @@ import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
 
+interface Region {
+    id: number;
+    name: string;
+}
+
 interface Village {
     id: number;
+    region_id: number;
     name: string;
 }
 
@@ -27,6 +33,7 @@ interface UserCategory {
 }
 
 const props = defineProps<{
+    regions: Region[];
     villages: Village[];
     groups: Group[];
     userCategories: UserCategory[];
@@ -37,10 +44,17 @@ const form = useForm({
     name: '',
     phone_number: '',
     category: '',
+    region_id: '',
     village_id: '',
     group_id: '',
     password: '',
     password_confirmation: '',
+});
+
+const filteredVillages = computed(() => {
+    if (!form.region_id) return props.villages;
+    const regionId = Number(form.region_id);
+    return props.villages.filter((v) => v.region_id === regionId);
 });
 
 const filteredGroups = computed(() => {
@@ -51,9 +65,18 @@ const filteredGroups = computed(() => {
 });
 
 watch(
+    () => form.region_id,
+    () => {
+        if (form.region_id && !filteredVillages.value.find((v) => v.id === Number(form.village_id))) {
+            form.village_id = '' as any;
+        }
+    },
+);
+
+watch(
     () => form.village_id,
     () => {
-        if (!props.groups.find((v) => v.village_id === Number(form.village_id))) {
+        if (form.village_id && !filteredGroups.value.find((v) => v.village_id === Number(form.village_id))) {
             form.group_id = '' as any;
         }
     },
@@ -132,6 +155,23 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
+                                <Label for="region_id">{{ __('user.label_region') }} <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="region_id"
+                                    v-model="form.region_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    :aria-invalid="!!form.errors.region_id"
+                                    required
+                                >
+                                    <option value="">{{ __('user.placeholder_region') }}</option>
+                                    <option v-for="region in regions" :key="region.id" :value="region.id">
+                                        {{ region.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.region_id" />
+                            </div>
+
+                            <div class="grid gap-2">
                                 <Label for="village_id">{{ __('user.label_village') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="village_id"
@@ -141,7 +181,7 @@ function submit() {
                                     required
                                 >
                                     <option value="">{{ __('user.placeholder_village') }}</option>
-                                    <option v-for="village in villages" :key="village.id" :value="village.id">
+                                    <option v-for="village in filteredVillages" :key="village.id" :value="village.id">
                                         {{ village.name }}
                                     </option>
                                 </select>

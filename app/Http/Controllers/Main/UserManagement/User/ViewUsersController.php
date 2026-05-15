@@ -6,13 +6,16 @@ use App\Constant\UserCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\Group;
+use App\Models\Region;
 use App\Models\User;
 use App\Models\Village;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -23,11 +26,12 @@ class ViewUsersController extends Controller
         $search = $request->input('search');
 
         $users = User::with(['group', 'group.village'])
-            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%")
+            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%")
                 ->orWhere('phone_number', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
             ->withQueryString();
+
         return Inertia::render('Main/UserManagement/User/Index', [
             'users' => UserResource::collection($users),
             'can' => [
@@ -41,13 +45,16 @@ class ViewUsersController extends Controller
 
     public function create(): Response
     {
-        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $regions = Region::orderBy('name')->get(['id', 'name']);
+        $villages = Village::orderBy('name')->get(['id', 'region_id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'village_id', 'name']);
         $userCategories = UserCategory::list();
+
         return Inertia::render('Main/UserManagement/User/Create', [
             'userCategories' => $userCategories,
             'groups' => $groups,
             'villages' => $villages,
+            'regions' => $regions,
         ]);
     }
 
@@ -55,11 +62,14 @@ class ViewUsersController extends Controller
     {
         $user->load('group', 'group.village');
         $userCategories = UserCategory::list();
-        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $regions = Region::orderBy('name')->get(['id', 'name']);
+        $villages = Village::orderBy('name')->get(['id', 'region_id', 'name']);
         $groups = Group::orderBy('name')->get(['id', 'village_id', 'name']);
+
         return Inertia::render('Main/UserManagement/User/Edit', [
             'user' => new UserResource($user),
             'userCategories' => $userCategories,
+            'regions' => $regions,
             'villages' => $villages,
             'groups' => $groups,
         ]);
@@ -69,6 +79,7 @@ class ViewUsersController extends Controller
     {
         $user->load(['group', 'group.village', 'bioData', 'foreignerData', 'educationElementary', 'educationJuniorHigh', 'educationSeniorHigh', 'educationCollege', 'jobData', 'marriageData']);
         $userCategories = UserCategory::list();
+
         return Inertia::render('Main/UserManagement/User/Show', [
             'user' => new UserResource($user),
             'userCategories' => $userCategories,
@@ -84,7 +95,7 @@ class ViewUsersController extends Controller
      */
     public function downloadTemplate(): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
 
         // Set headers
@@ -205,7 +216,7 @@ class ViewUsersController extends Controller
             ['Field Validations:'],
             ['- Gender: male or female'],
             ['- Date of Birth: Format YYYY-MM-DD (e.g., 2000-01-15)'],
-            ['- Year Fields: Between 1950 and ' . (date('Y') + 1)],
+            ['- Year Fields: Between 1950 and '.(date('Y') + 1)],
             ['- Is SMK: yes/no or true/false'],
             ['- Senior High Status: enrolled, graduated, or dropped'],
             ['- College Status: enrolled, leave, graduated, or dropped'],
@@ -232,7 +243,7 @@ class ViewUsersController extends Controller
         $headerStyle = [
             'font' => ['bold' => true],
             'fill' => [
-                'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                'fillType' => Fill::FILL_SOLID,
                 'startColor' => ['rgb' => 'E2E8F0'],
             ],
         ];
@@ -240,15 +251,15 @@ class ViewUsersController extends Controller
 
         // Auto-size columns (44 columns from A to AS)
         $highestColumn = $sheet->getHighestColumn();
-        $highestColumnIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestColumn);
+        $highestColumnIndex = Coordinate::columnIndexFromString($highestColumn);
         for ($col = 1; $col <= $highestColumnIndex; $col++) {
-            $columnLetter = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col);
+            $columnLetter = Coordinate::stringFromColumnIndex($col);
             $sheet->getColumnDimension($columnLetter)->setAutoSize(true);
         }
 
         // Create response
         $writer = new Xlsx($spreadsheet);
-        $fileName = 'users_import_template_' . date('Y-m-d') . '.xlsx';
+        $fileName = 'users_import_template_'.date('Y-m-d').'.xlsx';
 
         return response()->streamDownload(function () use ($writer) {
             $writer->save('php://output');

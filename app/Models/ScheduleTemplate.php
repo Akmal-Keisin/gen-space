@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\ScheduleTemplateFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ScheduleTemplate extends Model
 {
-    /** @use HasFactory<\Database\Factories\ScheduleTemplateFactory> */
+    /** @use HasFactory<ScheduleTemplateFactory> */
     use HasFactory, SoftDeletes;
 
     protected $fillable = [

@@ -19,6 +19,7 @@ class ActionUpsertJobController extends Controller
             'address' => ['nullable', 'string', 'max:255'],
         ]);
         UserJobData::updateOrCreate(['user_id' => $user->id], $data);
+
         return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', __('user_job.messages.upserted'));
     }
 }

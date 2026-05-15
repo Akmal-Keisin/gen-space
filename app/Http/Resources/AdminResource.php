@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Group;
+use App\Models\Village;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -27,9 +29,9 @@ class AdminResource extends JsonResource
                 return $this->roles->pluck('name');
             }),
             'manageable' => $this->whenLoaded('manageable', function () {
-                if ($this->manageable instanceof \App\Models\Village) {
+                if ($this->manageable instanceof Village) {
                     return new VillageResource($this->manageable);
-                } elseif ($this->manageable instanceof \App\Models\Group) {
+                } elseif ($this->manageable instanceof Group) {
                     return new GroupResource($this->manageable);
                 }
             }),

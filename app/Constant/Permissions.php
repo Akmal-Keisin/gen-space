@@ -100,6 +100,7 @@ class Permissions
     public static function list()
     {
         $reflectionClass = new ReflectionClass(__CLASS__);
+
         return array_values($reflectionClass->getConstants());
     }
 }

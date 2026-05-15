@@ -18,7 +18,7 @@ class ActionStoreRoleController extends Controller
         ]);
 
         // Sync permissions
-        if (!empty($data['permissions'])) {
+        if (! empty($data['permissions'])) {
             $role->syncPermissions($data['permissions']);
         }
 

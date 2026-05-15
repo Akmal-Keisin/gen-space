@@ -21,7 +21,7 @@ class ViewScheduleTemplateController extends Controller
         $search = $request->input('search');
 
         $templates = ScheduleTemplate::with('manageable')
-            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
+            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
             ->withQueryString();
@@ -91,6 +91,7 @@ class ViewScheduleTemplateController extends Controller
     public function show(ScheduleTemplate $scheduleTemplate): Response
     {
         $scheduleTemplate->load('manageable');
+
         return Inertia::render('Main/Schedule/Template/Show', [
             'template' => new ScheduleTemplateResource($scheduleTemplate),
             'can' => [

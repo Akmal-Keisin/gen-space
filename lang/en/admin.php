@@ -34,7 +34,7 @@ return [
     'placeholder_new_password' => 'Leave blank to keep current',
     'label_new_password_confirmation' => 'Confirm New Password',
     'placeholder_new_password_confirmation' => 'Confirm new password',
-    
+
     // Region Management
     'label_manageable_type' => 'Region Layer',
     'placeholder_manageable_type' => 'Select layer to assign',
@@ -43,7 +43,7 @@ return [
     'label_layer_regency' => 'Regency Level',
     'label_layer_region' => 'Region (Kecamatan) Level',
     'label_layer_village' => 'Village (Desa) Level',
-    
+
     'label_assign_provinces' => 'Assign Provinces',
     'placeholder_assign_provinces' => 'Select provinces',
     'label_assign_regencies' => 'Assign Regencies',
@@ -52,7 +52,7 @@ return [
     'placeholder_assign_regions' => 'Select regions',
     'label_assign_villages' => 'Assign Villages',
     'placeholder_assign_villages' => 'Select villages',
-    
+
     'no_region_assigned' => 'No regions assigned',
     'global_access' => 'Global Access',
 

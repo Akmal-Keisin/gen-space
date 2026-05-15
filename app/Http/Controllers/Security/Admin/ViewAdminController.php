@@ -22,7 +22,7 @@ class ViewAdminController extends Controller
         $search = $request->input('search');
 
         $admins = Admin::with('roles')
-            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%")
+            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%")
                 ->orWhere('username', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
@@ -78,6 +78,7 @@ class ViewAdminController extends Controller
     public function show(Admin $admin): Response
     {
         $admin->load(['roles', 'manageable']);
+
         return Inertia::render('Security/Admin/Show', [
             'admin' => new AdminResource($admin),
             'can' => [

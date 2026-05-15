@@ -20,6 +20,8 @@ return [
     'placeholder_phone' => 'Masukkan nomor telepon',
     'label_category' => 'Kategori Pengguna',
     'placeholder_category' => 'Pilih kategori pengguna',
+    'label_region' => 'Wilayah',
+    'placeholder_region' => 'Pilih wilayah',
     'label_village' => 'Desa',
     'placeholder_village' => 'Pilih desa',
     'label_group' => 'Kelompok',
@@ -78,5 +80,5 @@ return [
         'updated_count' => ':count pengguna diperbarui. ',
         'failed_count' => ':count baris gagal.',
         'failed' => 'Impor gagal: :error',
-    ]
+    ],
 ];

@@ -18,7 +18,7 @@ class Region extends Model
 
     public static function booted(): void
     {
-        static::addGlobalScope(new RegionScope());
+        static::addGlobalScope(new RegionScope);
     }
 
     public function admins(): MorphMany

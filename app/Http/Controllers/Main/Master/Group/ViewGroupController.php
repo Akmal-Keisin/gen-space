@@ -18,7 +18,7 @@ class ViewGroupController extends Controller
         $search = $request->input('search');
 
         $groups = Group::with('village')
-            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
+            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
             ->withQueryString();
@@ -36,6 +36,7 @@ class ViewGroupController extends Controller
     public function create(): Response
     {
         $villages = Village::orderBy('name')->get(['id', 'name']);
+
         return Inertia::render('Main/Master/Group/Create', [
             'villages' => $villages,
         ]);
@@ -45,6 +46,7 @@ class ViewGroupController extends Controller
     {
         $group->load('village');
         $villages = Village::orderBy('name')->get(['id', 'name']);
+
         return Inertia::render('Main/Master/Group/Edit', [
             'group' => new GroupResource($group),
             'villages' => $villages,

@@ -37,5 +37,5 @@ return [
             'name' => 'Marriage Data',
             'desc' => 'Marital status and spouse information',
         ],
-    ]
+    ],
 ];

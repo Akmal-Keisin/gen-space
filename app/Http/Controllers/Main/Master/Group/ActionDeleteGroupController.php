@@ -11,6 +11,7 @@ class ActionDeleteGroupController extends Controller
     public function __invoke(Group $group): RedirectResponse
     {
         $group->delete();
+
         return redirect()->route('master-data.group.index')->with('success', __('group.messages.deleted'));
     }
 }

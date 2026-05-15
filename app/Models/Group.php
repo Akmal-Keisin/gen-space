@@ -19,7 +19,7 @@ class Group extends Model
 
     public static function booted(): void
     {
-        static::addGlobalScope(new GroupScope());
+        static::addGlobalScope(new GroupScope);
     }
 
     public function admins(): MorphMany

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             // Ensure the column exists and add foreign key constraint to groups with cascade on delete
-            if (!Schema::hasColumn('users', 'group_id')) {
+            if (! Schema::hasColumn('users', 'group_id')) {
                 $table->foreignId('group_id')->nullable()->index();
             }
             $table->foreign('group_id')->references('id')->on('groups')->cascadeOnDelete();
@@ -29,7 +29,7 @@ return new class extends Migration
             // Drop the foreign key if exists
             try {
                 $table->dropForeign(['group_id']);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 // ignore if it doesn't exist
             }
         });

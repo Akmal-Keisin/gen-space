@@ -22,7 +22,7 @@ class ActionStoreUsersController extends Controller
 
         // if password is empty, set default password to name in lowercase without space + last 4 digits of phone number
         if (empty($data['password'])) {
-            $data['password'] = str_replace(' ', '', strtolower($data['name'])) . substr($data['phone_number'], -4);
+            $data['password'] = str_replace(' ', '', strtolower($data['name'])).substr($data['phone_number'], -4);
         }
 
         $user = new User($data);

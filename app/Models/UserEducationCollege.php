@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserEducationCollege extends Model
 {
-	use HasFactory;
+    use HasFactory;
 
-	protected $table = 'user_education_college';
+    protected $table = 'user_education_college';
 
-	protected $fillable = ['user_id', 'name', 'faculty', 'study_program', 'year_entered', 'semester', 'status'];
+    protected $fillable = ['user_id', 'name', 'faculty', 'study_program', 'year_entered', 'semester', 'status'];
 
-	public function user(): BelongsTo
-	{
-		return $this->belongsTo(User::class);
-	}
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

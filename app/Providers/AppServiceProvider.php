@@ -4,8 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         // Grant all permissions to admins with the "Super Admin" role
-        Gate::before(function ($user, string $ability = null) {
+        Gate::before(function ($user, ?string $ability = null) {
             try {
                 if (method_exists($user, 'hasRole') && $user->hasRole('Super Admin')) {
                     return true;
@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
                 // If spatie isn't ready (eg: migrations pending), don't break the app
                 return null;
             }
+
             return null;
         });
     }

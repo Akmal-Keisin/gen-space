@@ -35,7 +35,7 @@ class ActionStoreAdminController extends Controller
         $admin->save();
 
         // Sync roles
-        if (!empty($data['roles'])) {
+        if (! empty($data['roles'])) {
             $admin->syncRoles($data['roles']);
         }
 

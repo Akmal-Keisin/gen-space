@@ -17,7 +17,7 @@ class ActionUpdatePasswordWithResetTokenController extends Controller
     /**
      * Handle an incoming new password request.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function __invoke(Request $request): RedirectResponse
     {

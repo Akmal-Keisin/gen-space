@@ -16,7 +16,7 @@ class ViewRegionController extends Controller
     {
         $search = $request->input('search');
 
-        $regions = Region::when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
+        $regions = Region::when($search, fn ($query) => $query->where('name', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
             ->withQueryString();

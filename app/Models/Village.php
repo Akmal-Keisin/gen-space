@@ -18,7 +18,7 @@ class Village extends Model
 
     public static function booted(): void
     {
-        static::addGlobalScope(new VillageScope());
+        static::addGlobalScope(new VillageScope);
     }
 
     public function region()

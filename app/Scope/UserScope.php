@@ -3,6 +3,7 @@
 namespace App\Scope;
 
 use App\Constant\ManageableType;
+use App\Models\Admin;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
@@ -12,12 +13,13 @@ class UserScope implements Scope
 {
     public function apply(Builder $builder, Model $model)
     {
-        /** @var \App\Models\Admin $admin */
+        /** @var Admin $admin */
         $admin = Auth::user();
 
-        if (!$admin) {
+        if (! $admin) {
             // No authenticated admin — return nothing
             $builder->whereRaw('1 = 0');
+
             return;
         }
 
@@ -42,11 +44,12 @@ class UserScope implements Scope
             $builder->whereHas('group', function ($query) use ($admin) {
                 $query->where('id', $admin->manageable_id);
             });
+
             return;
         }
 
         // Other roles cannot see any village
         $builder->whereRaw('1 = 0');
-        return;
+
     }
 }

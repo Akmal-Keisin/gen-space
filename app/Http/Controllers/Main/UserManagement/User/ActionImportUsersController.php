@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 class ActionImportUsersController extends Controller
 {
@@ -68,7 +69,7 @@ class ActionImportUsersController extends Controller
                         $successCount++;
                     }
                 } catch (\Exception $e) {
-                    $errors[] = "Row {$rowNumber}: " . $e->getMessage();
+                    $errors[] = "Row {$rowNumber}: ".$e->getMessage();
                     Log::error("Import error on row {$rowNumber}", [
                         'error' => $e->getMessage(),
                         'row' => $row,
@@ -101,6 +102,7 @@ class ActionImportUsersController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Import failed', ['error' => $e->getMessage()]);
+
             return redirect()->route('master-data.users.index')
                 ->with('error', __('user.import.failed', ['error' => $e->getMessage()]));
         }
@@ -227,18 +229,36 @@ class ActionImportUsersController extends Controller
             'phone_number' => $phoneNumber,
         ];
 
-        if ($nickname) $bioData['nickname'] = $nickname;
-        if ($birthCity) $bioData['birth_city'] = $birthCity;
-        if ($dateOfBirth) $bioData['date_of_birth'] = $dateOfBirth;
+        if ($nickname) {
+            $bioData['nickname'] = $nickname;
+        }
+        if ($birthCity) {
+            $bioData['birth_city'] = $birthCity;
+        }
+        if ($dateOfBirth) {
+            $bioData['date_of_birth'] = $dateOfBirth;
+        }
         if ($gender && in_array($gender, ['male', 'female'])) {
             $bioData['gender'] = $gender;
         }
-        if ($talent) $bioData['talent'] = $talent;
-        if ($interests) $bioData['interests'] = $interests;
-        if ($fatherName) $bioData['father_name'] = $fatherName;
-        if ($fatherPhone) $bioData['father_phone'] = $fatherPhone;
-        if ($motherName) $bioData['mother_name'] = $motherName;
-        if ($motherPhone) $bioData['mother_phone'] = $motherPhone;
+        if ($talent) {
+            $bioData['talent'] = $talent;
+        }
+        if ($interests) {
+            $bioData['interests'] = $interests;
+        }
+        if ($fatherName) {
+            $bioData['father_name'] = $fatherName;
+        }
+        if ($fatherPhone) {
+            $bioData['father_phone'] = $fatherPhone;
+        }
+        if ($motherName) {
+            $bioData['mother_name'] = $motherName;
+        }
+        if ($motherPhone) {
+            $bioData['mother_phone'] = $motherPhone;
+        }
 
         UserBioData::updateOrCreate(['user_id' => $user->id], $bioData);
 
@@ -256,13 +276,17 @@ class ActionImportUsersController extends Controller
         // Education - Elementary
         if ($elementaryName || $elementaryAddress || $elementaryYear) {
             $elementaryData = [];
-            if ($elementaryName) $elementaryData['name'] = $elementaryName;
-            if ($elementaryAddress) $elementaryData['address'] = $elementaryAddress;
+            if ($elementaryName) {
+                $elementaryData['name'] = $elementaryName;
+            }
+            if ($elementaryAddress) {
+                $elementaryData['address'] = $elementaryAddress;
+            }
             if ($elementaryYear) {
                 $this->validateYear($elementaryYear, $rowNumber, 'Elementary year');
                 $elementaryData['year_entered'] = $elementaryYear;
             }
-            if (!empty($elementaryData)) {
+            if (! empty($elementaryData)) {
                 UserEducationElementary::updateOrCreate(['user_id' => $user->id], $elementaryData);
             }
         }
@@ -270,13 +294,17 @@ class ActionImportUsersController extends Controller
         // Education - Junior High
         if ($juniorName || $juniorAddress || $juniorYear) {
             $juniorData = [];
-            if ($juniorName) $juniorData['name'] = $juniorName;
-            if ($juniorAddress) $juniorData['address'] = $juniorAddress;
+            if ($juniorName) {
+                $juniorData['name'] = $juniorName;
+            }
+            if ($juniorAddress) {
+                $juniorData['address'] = $juniorAddress;
+            }
             if ($juniorYear) {
                 $this->validateYear($juniorYear, $rowNumber, 'Junior high year');
                 $juniorData['year_entered'] = $juniorYear;
             }
-            if (!empty($juniorData)) {
+            if (! empty($juniorData)) {
                 UserEducationJuniorHigh::updateOrCreate(['user_id' => $user->id], $juniorData);
             }
         }
@@ -284,10 +312,18 @@ class ActionImportUsersController extends Controller
         // Education - Senior High
         if ($seniorName || $seniorAddress || $isSmk !== null || $smkMajor || $seniorYear || $seniorStatus) {
             $seniorData = [];
-            if ($seniorName) $seniorData['name'] = $seniorName;
-            if ($seniorAddress) $seniorData['address'] = $seniorAddress;
-            if ($isSmk !== null) $seniorData['is_smk'] = $isSmk;
-            if ($smkMajor) $seniorData['smk_major'] = $smkMajor;
+            if ($seniorName) {
+                $seniorData['name'] = $seniorName;
+            }
+            if ($seniorAddress) {
+                $seniorData['address'] = $seniorAddress;
+            }
+            if ($isSmk !== null) {
+                $seniorData['is_smk'] = $isSmk;
+            }
+            if ($smkMajor) {
+                $seniorData['smk_major'] = $smkMajor;
+            }
             if ($seniorYear) {
                 $this->validateYear($seniorYear, $rowNumber, 'Senior high year');
                 $seniorData['year_entered'] = $seniorYear;
@@ -297,11 +333,11 @@ class ActionImportUsersController extends Controller
             }
 
             // If is_smk is false, remove smk_major
-            if (isset($seniorData['is_smk']) && !$seniorData['is_smk']) {
+            if (isset($seniorData['is_smk']) && ! $seniorData['is_smk']) {
                 $seniorData['smk_major'] = null;
             }
 
-            if (!empty($seniorData)) {
+            if (! empty($seniorData)) {
                 UserEducationSeniorHigh::updateOrCreate(['user_id' => $user->id], $seniorData);
             }
         }
@@ -309,18 +345,26 @@ class ActionImportUsersController extends Controller
         // Education - College
         if ($collegeName || $faculty || $studyProgram || $collegeYear || $semester || $collegeStatus) {
             $collegeData = [];
-            if ($collegeName) $collegeData['name'] = $collegeName;
-            if ($faculty) $collegeData['faculty'] = $faculty;
-            if ($studyProgram) $collegeData['study_program'] = $studyProgram;
+            if ($collegeName) {
+                $collegeData['name'] = $collegeName;
+            }
+            if ($faculty) {
+                $collegeData['faculty'] = $faculty;
+            }
+            if ($studyProgram) {
+                $collegeData['study_program'] = $studyProgram;
+            }
             if ($collegeYear) {
                 $this->validateYear($collegeYear, $rowNumber, 'College year');
                 $collegeData['year_entered'] = $collegeYear;
             }
-            if ($semester && $semester >= 1) $collegeData['semester'] = $semester;
+            if ($semester && $semester >= 1) {
+                $collegeData['semester'] = $semester;
+            }
             if ($collegeStatus && in_array($collegeStatus, ['enrolled', 'leave', 'graduated', 'dropped'])) {
                 $collegeData['status'] = $collegeStatus;
             }
-            if (!empty($collegeData)) {
+            if (! empty($collegeData)) {
                 UserEducationCollege::updateOrCreate(['user_id' => $user->id], $collegeData);
             }
         }
@@ -334,9 +378,13 @@ class ActionImportUsersController extends Controller
             if ($employmentType && in_array($employmentType, ['full_time', 'freelance', 'part_time', 'contract', 'volunteer', 'internship'])) {
                 $jobData['employment_type'] = $employmentType;
             }
-            if ($jobTitle) $jobData['job_title'] = $jobTitle;
-            if ($jobAddress) $jobData['address'] = $jobAddress;
-            if (!empty($jobData)) {
+            if ($jobTitle) {
+                $jobData['job_title'] = $jobTitle;
+            }
+            if ($jobAddress) {
+                $jobData['address'] = $jobAddress;
+            }
+            if (! empty($jobData)) {
                 UserJobData::updateOrCreate(['user_id' => $user->id], $jobData);
             }
         }
@@ -347,11 +395,13 @@ class ActionImportUsersController extends Controller
             if ($marriageStatus && in_array($marriageStatus, ['ready_to_marry', 'not_ready', 'open_to_guidance'])) {
                 $marriageData['status'] = $marriageStatus;
             }
-            if ($candidateCriteria) $marriageData['candidate_criteria'] = $candidateCriteria;
+            if ($candidateCriteria) {
+                $marriageData['candidate_criteria'] = $candidateCriteria;
+            }
             if ($targetMarriageAge && $targetMarriageAge >= 15 && $targetMarriageAge <= 80) {
                 $marriageData['target_marriage_age'] = $targetMarriageAge;
             }
-            if (!empty($marriageData)) {
+            if (! empty($marriageData)) {
                 UserMarriageData::updateOrCreate(['user_id' => $user->id], $marriageData);
             }
         }
@@ -370,6 +420,7 @@ class ActionImportUsersController extends Controller
         if (is_string($value)) {
             try {
                 $date = new \DateTime($value);
+
                 return $date->format('Y-m-d');
             } catch (\Exception $e) {
                 return null;
@@ -379,7 +430,8 @@ class ActionImportUsersController extends Controller
         // If it's an Excel date number
         if (is_numeric($value)) {
             try {
-                $date = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($value);
+                $date = Date::excelToDateTimeObject($value);
+
                 return $date->format('Y-m-d');
             } catch (\Exception $e) {
                 return null;
@@ -438,7 +490,7 @@ class ActionImportUsersController extends Controller
 
         $currentYear = (int) date('Y');
         if ($year < 1950 || $year > ($currentYear + 1)) {
-            throw new \Exception("{$fieldName} must be between 1950 and " . ($currentYear + 1));
+            throw new \Exception("{$fieldName} must be between 1950 and ".($currentYear + 1));
         }
     }
 }

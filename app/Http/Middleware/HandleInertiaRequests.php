@@ -61,7 +61,7 @@ class HandleInertiaRequests extends Middleware
         $locale = app()->getLocale();
         $path = lang_path($locale);
 
-        if (!is_dir($path)) {
+        if (! is_dir($path)) {
             return [];
         }
 

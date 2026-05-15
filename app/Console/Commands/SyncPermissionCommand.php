@@ -30,6 +30,7 @@ class SyncPermissionsCommand extends Command
         $this->info("✓ Super Admin role created/updated with {$superAdminRole->permissions()->count()} permissions");
 
         $this->info('All permissions synced successfully!');
+
         return Command::SUCCESS;
     }
 }
