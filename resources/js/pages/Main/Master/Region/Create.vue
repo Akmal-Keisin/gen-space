@@ -5,8 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+
+const { __ } = useTrans();
 
 const form = useForm({
     name: '',
@@ -20,7 +23,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Create Region">
+    <AppLayout :title="__('region.create_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -29,25 +32,25 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Region</h1>
-                    <p class="text-sm text-muted-foreground">Add a new region</p>
+                    <h1 class="text-2xl font-semibold">{{ __('region.create_title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('region.create_subtitle') }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Region Information</CardTitle>
+                    <CardTitle>{{ __('region.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4">
                             <div class="grid gap-2">
-                                <Label for="name">Region Name</Label>
+                                <Label for="name">{{ __('region.label_name') }}</Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
-                                    placeholder="Enter region name"
+                                    :placeholder="__('region.placeholder_name')"
                                     :aria-invalid="!!form.errors.name"
                                 />
                                 <InputError :message="form.errors.name" />
@@ -55,9 +58,9 @@ function submit() {
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing">Create Region</Button>
+                            <Button type="submit" :disabled="form.processing">{{ __('region.button_create') }}</Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.region.index')">Cancel</Link>
+                                <Link :href="route('master-data.region.index')">{{ __('region.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

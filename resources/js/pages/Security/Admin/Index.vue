@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
 import { Edit, Eye, Plus, Search, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -32,6 +33,7 @@ interface Props {
 
 defineProps<Props>();
 
+const { __ } = useTrans();
 const search = ref('');
 const debounceTimer = ref<number | null>(null);
 
@@ -45,24 +47,24 @@ watch(search, (value) => {
 });
 
 function deleteAdmin(admin: Admin) {
-    if (confirm(`Are you sure you want to delete admin "${admin.name}"? This action cannot be undone.`)) {
+    if (confirm(__('admin.delete_confirm'))) {
         router.delete(route('security.admins.destroy', admin.id));
     }
 }
 </script>
 
 <template>
-    <AppLayout title="Admins">
+    <AppLayout :title="__('admin.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Admin Management</h1>
-                    <p class="text-sm text-muted-foreground">Manage system administrators</p>
+                    <h1 class="text-2xl font-semibold">{{ __('admin.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('admin.subtitle') }}</p>
                 </div>
                 <Button v-if="can.create" as-child>
                     <Link :href="route('security.admins.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Admin
+                        {{ __('admin.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -71,13 +73,12 @@ function deleteAdmin(admin: Admin) {
                 <CardHeader>
                     <div class="flex items-center justify-between">
                         <div>
-                            <CardTitle>All Admins</CardTitle>
-                            <CardDescription>A list of all system administrators</CardDescription>
+                            <CardTitle>{{ __('admin.all_admins') }}</CardTitle>
                         </div>
                         <div class="w-64">
                             <div class="relative">
                                 <Search class="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
-                                <Input v-model="search" placeholder="Search admins..." class="pl-8" />
+                                <Input v-model="search" :placeholder="__('admin.search_placeholder')" class="pl-8" />
                             </div>
                         </div>
                     </div>
@@ -86,16 +87,16 @@ function deleteAdmin(admin: Admin) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
+                                <TableHead>{{ __('admin.label_name') }}</TableHead>
                                 <TableHead>Username</TableHead>
-                                <TableHead>Roles</TableHead>
+                                <TableHead>{{ __('admin.label_roles') }}</TableHead>
                                 <TableHead>Created</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="admins.data.length === 0">
-                                <TableCell colspan="5" class="text-center text-muted-foreground">No admins found</TableCell>
+                                <TableCell colspan="5" class="text-center text-muted-foreground">{{ __('admin.no_data') }}</TableCell>
                             </TableRow>
                             <TableRow v-for="admin in admins.data" :key="admin.id">
                                 <TableCell class="font-medium">{{ admin.name }}</TableCell>

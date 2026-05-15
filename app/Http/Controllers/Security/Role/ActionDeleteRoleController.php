@@ -19,6 +19,6 @@ class ActionDeleteRoleController extends Controller
         $role->users()->detach();
 
         $role->delete();
-        return redirect()->route('security.roles.index')->with('success', 'Role deleted successfully');
+        return redirect()->route('security.roles.index')->with('success', __('role.messages.deleted'));
     }
 }

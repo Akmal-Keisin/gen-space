@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -19,6 +20,8 @@ interface User {
 }
 
 const props = defineProps<{ user: User }>();
+
+const { __ } = useTrans();
 const m = props.user.marriage_data || {};
 
 const form = useForm({
@@ -33,7 +36,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Marriage Data">
+    <AppLayout :title="__('user_marriage.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -42,36 +45,36 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Marriage Data</h1>
-                    <p class="text-sm text-muted-foreground">Marriage plans and preferences for {{ user.name }}</p>
+                    <h1 class="text-2xl font-semibold">{{ __('user_marriage.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('user_marriage.subtitle', { name: user.name }) }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Marriage Information</CardTitle>
+                    <CardTitle>{{ __('user_marriage.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="status">Status</Label>
+                                <Label for="status">{{ __('user_marriage.label_status') }}</Label>
                                 <select
                                     id="status"
                                     v-model="form.status"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs"
                                     :aria-invalid="!!form.errors.status"
                                 >
-                                    <option value="">Select status</option>
-                                    <option value="ready_to_marry">Ready to marry</option>
-                                    <option value="not_ready">Not ready</option>
-                                    <option value="open_to_guidance">Open to guidance</option>
+                                    <option value="">{{ __('user_marriage.placeholder_status') }}</option>
+                                    <option value="ready_to_marry">{{ __('user_marriage.status_ready') }}</option>
+                                    <option value="not_ready">{{ __('user_marriage.status_not_ready') }}</option>
+                                    <option value="open_to_guidance">{{ __('user_marriage.status_open') }}</option>
                                 </select>
                                 <InputError :message="form.errors.status" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="target_marriage_age">Target Marriage Age</Label>
+                                <Label for="target_marriage_age">{{ __('user_marriage.label_target_age') }}</Label>
                                 <Input
                                     id="target_marriage_age"
                                     v-model.number="form.target_marriage_age"
@@ -84,13 +87,13 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2 md:col-span-2">
-                                <Label for="candidate_criteria">Candidate Criteria</Label>
+                                <Label for="candidate_criteria">{{ __('user_marriage.label_criteria') }}</Label>
                                 <textarea
                                     id="candidate_criteria"
                                     v-model="form.candidate_criteria"
                                     rows="3"
                                     class="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs transition-all placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                                    placeholder="Describe preferred criteria"
+                                    :placeholder="__('user_marriage.placeholder_criteria')"
                                     :aria-invalid="!!form.errors.candidate_criteria"
                                 ></textarea>
                                 <InputError :message="form.errors.candidate_criteria" />
@@ -98,9 +101,9 @@ function submit() {
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing"> Save Marriage Data </Button>
+                            <Button type="submit" :disabled="form.processing"> {{ __('user_marriage.button_save') }} </Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.users.data', user.id)">Cancel</Link>
+                                <Link :href="route('master-data.users.data', user.id)">{{ __('user_marriage.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

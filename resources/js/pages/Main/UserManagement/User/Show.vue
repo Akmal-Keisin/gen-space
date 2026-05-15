@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Database, Pencil } from 'lucide-vue-next';
 
@@ -32,10 +33,12 @@ const props = defineProps<{
     userCategories: UserCategory[];
     can?: { edit?: boolean; data?: boolean };
 }>();
+
+const { __ } = useTrans();
 </script>
 
 <template>
-    <AppLayout title="User Details">
+    <AppLayout :title="__('user.show_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -45,21 +48,21 @@ const props = defineProps<{
                         </Link>
                     </Button>
                     <div>
-                        <h1 class="text-2xl font-semibold">User Details</h1>
-                        <p class="text-sm text-muted-foreground">View user information</p>
+                        <h1 class="text-2xl font-semibold">{{ __('user.show_title') }}</h1>
+                        <p class="text-sm text-muted-foreground">{{ __('user.show_subtitle') }}</p>
                     </div>
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.data" variant="outline" as-child>
                         <Link :href="route('master-data.users.data', user.id)">
                             <Database class="mr-2 h-4 w-4" />
-                            Additional Data
+                            {{ __('user.button_additional_data') }}
                         </Link>
                     </Button>
                     <Button v-if="props.can?.edit" as-child>
                         <Link :href="route('master-data.users.edit', user.id)">
                             <Pencil class="mr-2 h-4 w-4" />
-                            Edit User
+                            {{ __('user.button_edit_basic_info') }}
                         </Link>
                     </Button>
                 </div>
@@ -68,7 +71,7 @@ const props = defineProps<{
             <div class="grid gap-6 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Basic Information</CardTitle>
+                        <CardTitle>{{ __('user.basic_info_card') }}</CardTitle>
                     </CardHeader>
                     <CardContent class="space-y-4">
                         <div>
@@ -76,45 +79,45 @@ const props = defineProps<{
                             <p class="font-medium">{{ user.id }}</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Full Name</p>
+                            <p class="text-sm text-muted-foreground">{{ __('user.label_name') }}</p>
                             <p class="font-medium">{{ user.name }}</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Phone Number</p>
+                            <p class="text-sm text-muted-foreground">{{ __('user.label_phone') }}</p>
                             <p class="font-medium">{{ user.phone_number }}</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Category</p>
+                            <p class="text-sm text-muted-foreground">{{ __('user.label_category') }}</p>
                             <p class="font-medium">
-                                {{ userCategories.find((c) => c.value === user.category)?.label || 'No category assigned' }}
+                                {{ userCategories.find((c) => c.value === user.category)?.label || __('user.no_category') }}
                             </p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Village</p>
-                            <p class="font-medium">{{ user.group?.village?.name || 'No village assigned' }}</p>
+                            <p class="text-sm text-muted-foreground">{{ __('user.label_village') }}</p>
+                            <p class="font-medium">{{ user.group?.village?.name || __('user.no_village') }}</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Group</p>
-                            <p class="font-medium">{{ user.group?.name || 'No group assigned' }}</p>
+                            <p class="text-sm text-muted-foreground">{{ __('user.label_group') }}</p>
+                            <p class="font-medium">{{ user.group?.name || __('user.no_group') }}</p>
                         </div>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Quick Actions</CardTitle>
+                        <CardTitle>{{ __('user.quick_actions_card') }}</CardTitle>
                     </CardHeader>
                     <CardContent class="space-y-3">
                         <Button variant="outline" class="w-full justify-start" as-child>
                             <Link :href="route('master-data.users.data', user.id)">
                                 <Database class="mr-2 h-4 w-4" />
-                                Manage Additional Data
+                                {{ __('user.button_manage_additional_data') }}
                             </Link>
                         </Button>
                         <Button variant="outline" class="w-full justify-start" as-child>
                             <Link :href="route('master-data.users.edit', user.id)">
                                 <Pencil class="mr-2 h-4 w-4" />
-                                Edit Basic Information
+                                {{ __('user.button_edit_basic_info') }}
                             </Link>
                         </Button>
                     </CardContent>

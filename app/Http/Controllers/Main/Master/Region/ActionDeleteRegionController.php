@@ -14,6 +14,6 @@ class ActionDeleteRegionController extends Controller
         Gate::authorize('master-data.region:delete');
 
         $region->delete();
-        return redirect()->route('master-data.region.index')->with('success', 'Region deleted');
+        return redirect()->route('master-data.region.index')->with('success', __('region.messages.deleted'));
     }
 }

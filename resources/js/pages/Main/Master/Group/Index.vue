@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -29,6 +30,7 @@ const props = defineProps<{
     can?: { create?: boolean; edit?: boolean; delete?: boolean };
 }>();
 
+const { __ } = useTrans();
 const search = ref('');
 
 watch(search, (value) => {
@@ -44,7 +46,7 @@ watch(search, (value) => {
 });
 
 function deleteGroup(id: number) {
-    if (confirm('Are you sure you want to delete this group?')) {
+    if (confirm(__('group.delete_confirm'))) {
         router.delete(route('master-data.group.destroy', id), {
             preserveScroll: true,
         });
@@ -53,17 +55,17 @@ function deleteGroup(id: number) {
 </script>
 
 <template>
-    <AppLayout title="Groups">
+    <AppLayout :title="__('group.title')">
         <div class="space-y-6 p-6">
             <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
                 <div>
-                    <h1 class="text-center text-2xl font-semibold md:text-left">Groups</h1>
-                    <p class="md-text:left text-center text-sm text-muted-foreground">Manage groups data</p>
+                    <h1 class="text-center text-2xl font-semibold md:text-left">{{ __('group.title') }}</h1>
+                    <p class="md-text:left text-center text-sm text-muted-foreground">{{ __('group.subtitle') }}</p>
                 </div>
                 <Button v-if="props.can?.create" as-child>
                     <Link :href="route('master-data.group.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Group
+                        {{ __('group.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -71,9 +73,9 @@ function deleteGroup(id: number) {
             <Card>
                 <CardHeader>
                     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <CardTitle>All Villages</CardTitle>
+                        <CardTitle>{{ __('group.all_groups') }}</CardTitle>
                         <div>
-                            <Input v-model="search" type="search" placeholder="Search group..." />
+                            <Input v-model="search" type="search" :placeholder="__('group.search_placeholder')" />
                         </div>
                     </div>
                 </CardHeader>
@@ -81,14 +83,14 @@ function deleteGroup(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Village</TableHead>
+                                <TableHead>{{ __('group.label_name') }}</TableHead>
+                                <TableHead>{{ __('group.label_village') }}</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="groups.data.length === 0">
-                                <TableCell colspan="4" class="text-center text-muted-foreground"> No groups found </TableCell>
+                                <TableCell colspan="4" class="text-center text-muted-foreground"> {{ __('group.no_data') }} </TableCell>
                             </TableRow>
                             <TableRow v-for="group in groups.data" :key="group.id">
                                 <TableCell class="font-medium">{{ group.name }}</TableCell>

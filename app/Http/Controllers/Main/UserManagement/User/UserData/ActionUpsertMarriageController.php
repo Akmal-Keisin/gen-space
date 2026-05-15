@@ -18,6 +18,6 @@ class ActionUpsertMarriageController extends Controller
             'target_marriage_age' => ['nullable', 'integer', 'between:15,80'],
         ]);
         UserMarriageData::updateOrCreate(['user_id' => $user->id], $data);
-        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', 'Marriage data saved');
+        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', __('user_marriage.messages.upserted'));
     }
 }

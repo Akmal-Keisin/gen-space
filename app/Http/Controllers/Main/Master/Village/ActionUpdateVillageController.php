@@ -12,6 +12,6 @@ class ActionUpdateVillageController extends Controller
     public function __invoke(UpdateVillageRequest $request, Village $village): RedirectResponse
     {
         $village->update($request->validated());
-        return redirect()->route('master-data.village.index')->with('success', 'Village updated');
+        return redirect()->route('master-data.village.index')->with('success', __('village.messages.updated'));
     }
 }

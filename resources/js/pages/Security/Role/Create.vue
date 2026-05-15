@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -20,6 +21,8 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { __ } = useTrans();
 
 const form = useForm({
     name: '',
@@ -71,7 +74,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Create Role">
+    <AppLayout :title="__('role.create_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -80,22 +83,21 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Role</h1>
-                    <p class="text-sm text-muted-foreground">Create a new role and assign permissions</p>
+                    <h1 class="text-2xl font-semibold">{{ __('role.create_title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('role.create_subtitle') }}</p>
                 </div>
             </div>
 
             <form @submit.prevent="submit" class="space-y-6">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Role Information</CardTitle>
-                        <CardDescription>Basic role details</CardDescription>
+                        <CardTitle>{{ __('role.information_card') }}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div class="grid gap-4">
                             <div class="grid gap-2">
-                                <Label for="name">Role Name</Label>
-                                <Input id="name" v-model="form.name" type="text" placeholder="Enter role name" :aria-invalid="!!form.errors.name" />
+                                <Label for="name">{{ __('role.label_name') }}</Label>
+                                <Input id="name" v-model="form.name" type="text" :placeholder="__('role.placeholder_name')" :aria-invalid="!!form.errors.name" />
                                 <InputError :message="form.errors.name" />
                             </div>
                         </div>
@@ -117,7 +119,7 @@ function submit() {
                                         :indeterminate="isGroupPartiallySelected(group.permissions)"
                                         @update:model-value="toggleGroupPermissions(group.permissions)"
                                     />
-                                    <Label :for="`select-all-${group.moduleName}`" class="font-normal">Select All</Label>
+                                    <Label :for="`select-all-${group.moduleName}`" class="font-normal">{{ __('role.select_all') }}</Label>
                                 </div>
                             </div>
                         </CardHeader>
@@ -126,7 +128,7 @@ function submit() {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead class="w-12"></TableHead>
-                                        <TableHead>Permission</TableHead>
+                                        <TableHead>{{ __('permission.label_name') }}</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -151,9 +153,9 @@ function submit() {
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <Button type="submit" :disabled="form.processing">Create Role</Button>
+                    <Button type="submit" :disabled="form.processing">{{ __('role.button_create') }}</Button>
                     <Button variant="outline" type="button" as-child>
-                        <Link :href="route('security.roles.index')">Cancel</Link>
+                        <Link :href="route('security.roles.index')">{{ __('role.button_cancel') }}</Link>
                     </Button>
                 </div>
             </form>

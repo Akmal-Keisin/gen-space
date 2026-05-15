@@ -52,6 +52,6 @@ class ActionUpdateAdminController extends Controller
 
         $admin->syncRoles($data['roles'] ?? []);
 
-        return redirect()->route('security.admins.index')->with('success', 'Admin updated successfully');
+        return redirect()->route('security.admins.index')->with('success', __('admin.messages.updated'));
     }
 }

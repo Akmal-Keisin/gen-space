@@ -5,6 +5,8 @@ import { KeyRound, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next'
 
 import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
+import { useTrans } from '@/composables/useTrans';
+import { computed } from 'vue';
 import { route } from 'ziggy-js';
 import NavMain from '../nav/NavMain.vue';
 import NavUser from '../nav/NavUser.vue';
@@ -13,8 +15,9 @@ const props = withDefaults(defineProps<SidebarProps>(), {
     collapsible: 'icon',
 });
 
-// This is sample data.
-const data = {
+const { __ } = useTrans();
+
+const data = computed(() => ({
     user: {
         name: 'shadcn',
         email: 'm@example.com',
@@ -22,27 +25,27 @@ const data = {
     },
     navMain: [
         {
-            title: 'Data Regional',
+            title: __('common.sidebar.regional_data'),
             url: '#',
             icon: MapPinHouse,
             isActive: true,
             items: [
                 {
-                    title: 'Daerah',
+                    title: __('common.sidebar.region'),
                     url: route('master-data.region.index'),
                 },
                 {
-                    title: 'Desa',
+                    title: __('common.sidebar.village'),
                     url: route('master-data.village.index'),
                 },
                 {
-                    title: 'Kelompok',
+                    title: __('common.sidebar.group'),
                     url: route('master-data.group.index'),
                 },
             ],
         },
         {
-            title: 'Manajemen User',
+            title: __('common.sidebar.user_management'),
             icon: Users2,
             url: route('master-data.users.index'),
             isActive: true,
@@ -50,25 +53,25 @@ const data = {
     ],
     navSecurity: [
         {
-            title: 'Admin',
+            title: __('common.sidebar.security.admin'),
             url: route('security.admins.index'),
             icon: UserCog,
             isActive: true,
         },
         {
-            title: 'Role',
+            title: __('common.sidebar.security.role'),
             url: route('security.roles.index'),
             icon: Shield,
             isActive: true,
         },
         {
-            title: 'Permission',
+            title: __('common.sidebar.security.permission'),
             url: route('security.permissions.index'),
             icon: KeyRound,
             isActive: true,
         },
     ],
-};
+}));
 </script>
 
 <template>

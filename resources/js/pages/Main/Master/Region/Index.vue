@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -24,6 +25,7 @@ const props = defineProps<{
     can?: { create?: boolean; edit?: boolean; delete?: boolean };
 }>();
 
+const { __ } = useTrans();
 const search = ref('');
 
 watch(search, (value) => {
@@ -39,7 +41,7 @@ watch(search, (value) => {
 });
 
 function deleteRegion(id: number) {
-    if (confirm('Are you sure you want to delete this region?')) {
+    if (confirm(__('region.delete_confirm'))) {
         router.delete(route('master-data.region.destroy', id), {
             preserveScroll: true,
         });
@@ -48,17 +50,17 @@ function deleteRegion(id: number) {
 </script>
 
 <template>
-    <AppLayout title="Regions">
+    <AppLayout :title="__('region.title')">
         <div class="space-y-6 p-6">
             <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
                 <div>
-                    <h1 class="text-center text-2xl font-semibold md:text-left">Regions</h1>
-                    <p class="md-text:left text-center text-sm text-muted-foreground">Manage regions data</p>
+                    <h1 class="text-center text-2xl font-semibold md:text-left">{{ __('region.title') }}</h1>
+                    <p class="md-text:left text-center text-sm text-muted-foreground">{{ __('region.subtitle') }}</p>
                 </div>
                 <Button v-if="props.can?.create" as-child>
                     <Link :href="route('master-data.region.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Region
+                        {{ __('region.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -66,9 +68,9 @@ function deleteRegion(id: number) {
             <Card>
                 <CardHeader>
                     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <CardTitle>All Regions</CardTitle>
+                        <CardTitle>{{ __('region.all_regions') }}</CardTitle>
                         <div>
-                            <Input v-model="search" type="search" placeholder="Search regions..." />
+                            <Input v-model="search" type="search" :placeholder="__('region.search_placeholder')" />
                         </div>
                     </div>
                 </CardHeader>
@@ -76,13 +78,13 @@ function deleteRegion(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
+                                <TableHead>{{ __('region.label_name') }}</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="regions.data.length === 0">
-                                <TableCell colspan="2" class="text-center text-muted-foreground"> No regions found </TableCell>
+                                <TableCell colspan="2" class="text-center text-muted-foreground"> {{ __('region.no_data') }} </TableCell>
                             </TableRow>
                             <TableRow v-for="region in regions.data" :key="region.id">
                                 <TableCell class="font-medium">{{ region.name }}</TableCell>

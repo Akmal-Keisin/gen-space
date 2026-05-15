@@ -34,6 +34,6 @@ class ActionStoreUsersController extends Controller
             'phone_number' => $user->phone_number,
         ]);
 
-        return redirect()->route('master-data.users.index')->with('success', 'User created');
+        return redirect()->route('master-data.users.index')->with('success', __('user.messages.created'));
     }
 }

@@ -39,6 +39,6 @@ class ActionStoreAdminController extends Controller
             $admin->syncRoles($data['roles']);
         }
 
-        return redirect()->route('security.admins.index')->with('success', 'Admin created successfully');
+        return redirect()->route('security.admins.index')->with('success', __('admin.messages.created'));
     }
 }

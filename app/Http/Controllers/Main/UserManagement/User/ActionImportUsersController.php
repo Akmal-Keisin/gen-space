@@ -79,15 +79,15 @@ class ActionImportUsersController extends Controller
             DB::commit();
 
             // Prepare success message
-            $message = "Import completed. ";
+            $message = __('user.import.completed');
             if ($successCount > 0) {
-                $message .= "{$successCount} user(s) created. ";
+                $message .= __('user.import.created_count', ['count' => $successCount]);
             }
             if ($updateCount > 0) {
-                $message .= "{$updateCount} user(s) updated. ";
+                $message .= __('user.import.updated_count', ['count' => $updateCount]);
             }
             if (count($errors) > 0) {
-                $message .= count($errors) . " row(s) failed.";
+                $message .= __('user.import.failed_count', ['count' => count($errors)]);
             }
 
             if (count($errors) > 0) {
@@ -102,7 +102,7 @@ class ActionImportUsersController extends Controller
             DB::rollBack();
             Log::error('Import failed', ['error' => $e->getMessage()]);
             return redirect()->route('master-data.users.index')
-                ->with('error', 'Import failed: ' . $e->getMessage());
+                ->with('error', __('user.import.failed', ['error' => $e->getMessage()]));
         }
     }
 

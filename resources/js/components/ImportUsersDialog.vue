@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useTrans } from '@/composables/useTrans';
 import { router } from '@inertiajs/vue3';
 import { Download, FileUp, Upload, AlertCircle, CheckCircle2, Info } from 'lucide-vue-next';
 import { ref } from 'vue';
@@ -21,6 +22,7 @@ const emit = defineEmits<{
     'update:open': [value: boolean];
 }>();
 
+const { __ } = useTrans();
 const selectedFile = ref<File | null>(null);
 const uploading = ref(false);
 const fileInput = ref<HTMLInputElement | null>(null);

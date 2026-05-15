@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
@@ -31,6 +32,7 @@ const props = defineProps<{
     userCategories: UserCategory[];
 }>();
 
+const { __ } = useTrans();
 const form = useForm({
     name: '',
     phone_number: '',
@@ -65,7 +67,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Create User">
+    <AppLayout :title="__('user.create_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -74,25 +76,25 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create User</h1>
-                    <p class="text-sm text-muted-foreground">Add a new user</p>
+                    <h1 class="text-2xl font-semibold">{{ __('user.create_title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('user.create_subtitle') }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>User Information</CardTitle>
+                    <CardTitle>{{ __('user.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="name">Full Name <span class="text-destructive">*</span></Label>
+                                <Label for="name">{{ __('user.label_name') }} <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
-                                    placeholder="Enter full name"
+                                    :placeholder="__('user.placeholder_name')"
                                     required
                                     :aria-invalid="!!form.errors.name"
                                 />
@@ -100,12 +102,12 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="phone_number">Phone Number <span class="text-destructive">*</span></Label>
+                                <Label for="phone_number">{{ __('user.label_phone') }} <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="phone_number"
                                     v-model="form.phone_number"
                                     type="text"
-                                    placeholder="Enter phone number"
+                                    :placeholder="__('user.placeholder_phone')"
                                     required
                                     :aria-invalid="!!form.errors.phone_number"
                                 />
@@ -113,7 +115,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="category">User Category <span class="text-destructive">*</span></Label>
+                                <Label for="category">{{ __('user.label_category') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="category"
                                     v-model="form.category"
@@ -121,7 +123,7 @@ function submit() {
                                     :aria-invalid="!!form.errors.category"
                                     required
                                 >
-                                    <option value="">Select user category</option>
+                                    <option value="">{{ __('user.placeholder_category') }}</option>
                                     <option v-for="category in userCategories" :key="category.value" :value="category.value">
                                         {{ category.label }}
                                     </option>
@@ -130,7 +132,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="village_id">Village <span class="text-destructive">*</span></Label>
+                                <Label for="village_id">{{ __('user.label_village') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="village_id"
                                     v-model="form.village_id"
@@ -138,7 +140,7 @@ function submit() {
                                     :aria-invalid="!!form.errors.village_id"
                                     required
                                 >
-                                    <option value="">Select village</option>
+                                    <option value="">{{ __('user.placeholder_village') }}</option>
                                     <option v-for="village in villages" :key="village.id" :value="village.id">
                                         {{ village.name }}
                                     </option>
@@ -147,7 +149,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="group_id">Group <span class="text-destructive">*</span></Label>
+                                <Label for="group_id">{{ __('user.label_group') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="group_id"
                                     v-model="form.group_id"
@@ -155,7 +157,7 @@ function submit() {
                                     :aria-invalid="!!form.errors.group_id"
                                     required
                                 >
-                                    <option value="">Select group</option>
+                                    <option value="">{{ __('user.placeholder_group') }}</option>
                                     <option v-for="group in filteredGroups" :key="group.id" :value="group.id">
                                         {{ group.name }}
                                     </option>
@@ -164,24 +166,24 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password">Password</Label>
+                                <Label for="password">{{ __('user.label_password') }}</Label>
                                 <Input
                                     id="password"
                                     v-model="form.password"
                                     type="password"
-                                    placeholder="Enter password (optional)"
+                                    :placeholder="__('user.placeholder_password')"
                                     :aria-invalid="!!form.errors.password"
                                 />
                                 <InputError :message="form.errors.password" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password_confirmation">Confirm Password</Label>
+                                <Label for="password_confirmation">{{ __('user.label_password_confirmation') }}</Label>
                                 <Input
                                     id="password_confirmation"
                                     v-model="form.password_confirmation"
                                     type="password"
-                                    placeholder="Confirm password"
+                                    :placeholder="__('user.placeholder_password_confirmation')"
                                     :aria-invalid="!!form.errors.password_confirmation"
                                 />
                                 <InputError :message="form.errors.password_confirmation" />
@@ -189,9 +191,9 @@ function submit() {
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing">Create User</Button>
+                            <Button type="submit" :disabled="form.processing">{{ __('user.button_create') }}</Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.users.index')">Cancel</Link>
+                                <Link :href="route('master-data.users.index')">{{ __('user.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

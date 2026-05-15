@@ -51,6 +51,34 @@ class HandleInertiaRequests extends Middleware
                 'location' => $request->url(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'locale' => app()->getLocale(),
+            'translations' => $this->getTranslations(),
         ];
+    }
+
+    protected function getTranslations(): array
+    {
+        $locale = app()->getLocale();
+        $path = lang_path($locale);
+
+        if (!is_dir($path)) {
+            return [];
+        }
+
+        $files = glob("{$path}/*.php");
+        $translations = [];
+
+        foreach ($files as $file) {
+            $name = basename($file, '.php');
+            $translations[$name] = require $file;
+        }
+
+        // Also include JSON translations if any
+        $jsonFile = lang_path("{$locale}.json");
+        if (file_exists($jsonFile)) {
+            $translations = array_merge($translations, json_decode(file_get_contents($jsonFile), true));
+        }
+
+        return $translations;
     }
 }

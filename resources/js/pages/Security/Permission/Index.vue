@@ -2,6 +2,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 
 interface PermissionGroup {
     moduleName: string;
@@ -14,15 +15,17 @@ defineProps<{
         view: boolean;
     };
 }>();
+
+const { __ } = useTrans();
 </script>
 
 <template>
-    <AppLayout title="Permissions">
+    <AppLayout :title="__('permission.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Permissions</h1>
-                    <p class="text-sm text-muted-foreground">View all available system permissions</p>
+                    <h1 class="text-2xl font-semibold">{{ __('permission.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('permission.subtitle') }}</p>
                 </div>
             </div>
 
@@ -37,7 +40,7 @@ defineProps<{
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>#</TableHead>
-                                    <TableHead>Permission</TableHead>
+                                    <TableHead>{{ __('permission.label_name') }}</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>

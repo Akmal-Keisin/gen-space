@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -22,6 +23,8 @@ interface User {
 }
 
 const props = defineProps<{ user: User }>();
+
+const { __ } = useTrans();
 const ed = props.user.education_senior_high || {};
 
 const form = useForm({
@@ -39,7 +42,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Senior High Education">
+    <AppLayout :title="__('user_education.senior.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -48,66 +51,67 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Senior High Education</h1>
-                    <p class="text-sm text-muted-foreground">School details for {{ user.name }}</p>
+                    <h1 class="text-2xl font-semibold">{{ __('user_education.senior.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('user_education.senior.subtitle', { name: user.name }) }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Senior High School</CardTitle>
+                    <CardTitle>{{ __('user_education.senior.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="name">School Name</Label>
-                                <Input id="name" v-model="form.name" type="text" placeholder="Enter school name" :aria-invalid="!!form.errors.name" />
+                                <Label for="name">{{ __('user_education.senior.label_name') }}</Label>
+                                <Input id="name" v-model="form.name" type="text" :placeholder="__('user_education.senior.placeholder_name')" :aria-invalid="!!form.errors.name" />
                                 <InputError :message="form.errors.name" />
                             </div>
                             <div class="grid gap-2">
-                                <Label for="address">Address</Label>
+                                <Label for="address">{{ __('user_education.senior.label_address') }}</Label>
                                 <Input
                                     id="address"
                                     v-model="form.address"
                                     type="text"
-                                    placeholder="Enter address"
+                                    :placeholder="__('user_education.senior.placeholder_address')"
                                     :aria-invalid="!!form.errors.address"
                                 />
                                 <InputError :message="form.errors.address" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="year_entered">Year Entered</Label>
+                                <Label for="year_entered">{{ __('user_education.senior.label_year') }}</Label>
                                 <Input
                                     id="year_entered"
                                     v-model.number="form.year_entered"
                                     type="number"
                                     min="1950"
                                     :max="new Date().getFullYear() + 1"
+                                    :placeholder="__('user_education.senior.placeholder_year')"
                                     :aria-invalid="!!form.errors.year_entered"
                                 />
                                 <InputError :message="form.errors.year_entered" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="status">Status</Label>
+                                <Label for="status">{{ __('user_education.senior.label_status') }}</Label>
                                 <select
                                     id="status"
                                     v-model="form.status"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs"
                                     :aria-invalid="!!form.errors.status"
                                 >
-                                    <option value="">Select status</option>
-                                    <option value="enrolled">Enrolled</option>
-                                    <option value="graduated">Graduated</option>
-                                    <option value="dropped">Dropped</option>
+                                    <option value="">{{ __('user_education.senior.placeholder_status') }}</option>
+                                    <option value="enrolled">{{ __('user_education.senior.status_enrolled') }}</option>
+                                    <option value="graduated">{{ __('user_education.senior.status_graduated') }}</option>
+                                    <option value="dropped">{{ __('user_education.senior.status_dropped') }}</option>
                                 </select>
                                 <InputError :message="form.errors.status" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="is_smk">Is SMK (Vocational)</Label>
+                                <Label for="is_smk">{{ __('user_education.senior.label_is_smk') }}</Label>
                                 <select
                                     id="is_smk"
                                     v-model="form.is_smk"
@@ -119,12 +123,12 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2" v-if="form.is_smk">
-                                <Label for="smk_major">SMK Major</Label>
+                                <Label for="smk_major">{{ __('user_education.senior.label_smk_major') }}</Label>
                                 <Input
                                     id="smk_major"
                                     v-model="form.smk_major"
                                     type="text"
-                                    placeholder="e.g., RPL, TKJ, etc."
+                                    :placeholder="__('user_education.senior.placeholder_smk_major')"
                                     :aria-invalid="!!form.errors.smk_major"
                                 />
                                 <InputError :message="form.errors.smk_major" />
@@ -132,9 +136,9 @@ function submit() {
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing"> Save Senior High Education </Button>
+                            <Button type="submit" :disabled="form.processing"> {{ __('user_education.senior.button_save') }} </Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.users.data', user.id)">Cancel</Link>
+                                <Link :href="route('master-data.users.data', user.id)">{{ __('user_education.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

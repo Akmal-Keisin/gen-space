@@ -22,6 +22,6 @@ class ActionStoreRoleController extends Controller
             $role->syncPermissions($data['permissions']);
         }
 
-        return redirect()->route('security.roles.index')->with('success', 'Role created successfully');
+        return redirect()->route('security.roles.index')->with('success', __('role.messages.created'));
     }
 }

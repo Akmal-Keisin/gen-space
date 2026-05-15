@@ -38,7 +38,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Foreigner Data">
+    <AppLayout :title="__('user_foreigner.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -47,77 +47,77 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Foreigner Data</h1>
-                    <p class="text-sm text-muted-foreground">Location assignment for {{ user.name }}</p>
+                    <h1 class="text-2xl font-semibold">{{ __('user_foreigner.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('user_foreigner.subtitle', { name: user.name }) }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Assign Location and Group</CardTitle>
+                    <CardTitle>{{ __('user_foreigner.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="province">Province</Label>
+                                <Label for="province">{{ __('user_foreigner.label_province') }}</Label>
                                 <Input
                                     id="province"
                                     v-model="form.province"
                                     type="text"
-                                    placeholder="Enter province"
+                                    :placeholder="__('user_foreigner.placeholder_province')"
                                     :aria-invalid="!!form.errors.province"
                                 />
                                 <InputError :message="form.errors.province" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="regency">Regency</Label>
+                                <Label for="regency">{{ __('user_foreigner.label_regency') }}</Label>
                                 <Input
                                     id="regency"
                                     v-model="form.regency"
                                     type="text"
-                                    placeholder="Enter regency"
+                                    :placeholder="__('user_foreigner.placeholder_regency')"
                                     :aria-invalid="!!form.errors.regency"
                                 />
                                 <InputError :message="form.errors.regency" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="region">Region</Label>
+                                <Label for="region">{{ __('user_foreigner.label_region') }}</Label>
                                 <Input
                                     id="region"
                                     v-model="form.region"
                                     type="text"
-                                    placeholder="Enter region"
+                                    :placeholder="__('user_foreigner.placeholder_region')"
                                     :aria-invalid="!!form.errors.region"
                                 />
                                 <InputError :message="form.errors.region" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="village">Village</Label>
+                                <Label for="village">{{ __('user_foreigner.label_village') }}</Label>
                                 <Input
                                     id="village"
                                     v-model="form.village"
                                     type="text"
-                                    placeholder="Enter village"
+                                    :placeholder="__('user_foreigner.placeholder_village')"
                                     :aria-invalid="!!form.errors.village"
                                 />
                                 <InputError :message="form.errors.village" />
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="group">Group</Label>
-                                <Input id="group" v-model="form.group" type="text" placeholder="Enter group" :aria-invalid="!!form.errors.group" />
+                                <Label for="group">{{ __('user_foreigner.label_group') }}</Label>
+                                <Input id="group" v-model="form.group" type="text" :placeholder="__('user_foreigner.placeholder_group')" :aria-invalid="!!form.errors.group" />
                                 <InputError :message="form.errors.group" />
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing"> Save Foreigner Data </Button>
+                            <Button type="submit" :disabled="form.processing"> {{ __('user_foreigner.button_save') }} </Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.users.data', user.id)">Cancel</Link>
+                                <Link :href="route('master-data.users.data', user.id)">{{ __('user_foreigner.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

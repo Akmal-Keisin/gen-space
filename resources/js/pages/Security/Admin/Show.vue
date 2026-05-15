@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Admin } from '@/types/models/admin';
+import { useTrans } from '@/composables/useTrans';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Pencil, Shield, User } from 'lucide-vue-next';
 
@@ -10,6 +11,8 @@ const props = defineProps<{
     admin: Admin;
     can?: { edit?: boolean };
 }>();
+
+const { __ } = useTrans();
 
 function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -23,7 +26,7 @@ function formatDate(dateString: string) {
 </script>
 
 <template>
-    <AppLayout title="Admin Details">
+    <AppLayout :title="__('admin.show_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -33,15 +36,15 @@ function formatDate(dateString: string) {
                         </Link>
                     </Button>
                     <div>
-                        <h1 class="text-2xl font-semibold">Admin Details</h1>
-                        <p class="text-sm text-muted-foreground">View administrator information</p>
+                        <h1 class="text-2xl font-semibold">{{ __('admin.show_title') }}</h1>
+                        <p class="text-sm text-muted-foreground">{{ __('admin.show_subtitle') }}</p>
                     </div>
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.edit" as-child>
                         <Link :href="route('security.admins.edit', admin.id)">
                             <Pencil class="mr-2 h-4 w-4" />
-                            Edit Admin
+                            {{ __('admin.edit_title') }}
                         </Link>
                     </Button>
                 </div>
@@ -52,7 +55,7 @@ function formatDate(dateString: string) {
                     <CardHeader>
                         <CardTitle class="flex items-center gap-2">
                             <User class="h-5 w-5" />
-                            Basic Information
+                            {{ __('admin.information_card') }}
                         </CardTitle>
                     </CardHeader>
                     <CardContent class="space-y-4">
@@ -61,7 +64,7 @@ function formatDate(dateString: string) {
                             <p class="font-medium">{{ admin.id }}</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Full Name</p>
+                            <p class="text-sm text-muted-foreground">{{ __('admin.label_name') }}</p>
                             <p class="font-medium">{{ admin.name }}</p>
                         </div>
                         <div>
@@ -83,12 +86,12 @@ function formatDate(dateString: string) {
                     <CardHeader>
                         <CardTitle class="flex items-center gap-2">
                             <Shield class="h-5 w-5" />
-                            Roles & Permissions
+                            {{ __('admin.role_card') }}
                         </CardTitle>
                     </CardHeader>
                     <CardContent class="space-y-4">
                         <div>
-                            <p class="mb-2 text-sm text-muted-foreground">Assigned Roles</p>
+                            <p class="mb-2 text-sm text-muted-foreground">{{ __('admin.label_roles') }}</p>
                             <div v-if="admin.roles_names.length > 0" class="flex flex-wrap gap-2">
                                 <span
                                     v-for="role in admin.roles_names"
@@ -101,7 +104,7 @@ function formatDate(dateString: string) {
                             <p v-else class="text-sm text-muted-foreground">No roles assigned</p>
                         </div>
                         <div>
-                            <p class="text-sm text-muted-foreground">Domain Type</p>
+                            <p class="text-sm text-muted-foreground">{{ __('admin.label_manageable_type') }}</p>
                             <p class="font-medium">{{ admin.manageable_type }}</p>
                         </div>
                         <div>

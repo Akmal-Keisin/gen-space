@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -30,6 +31,7 @@ const props = defineProps<{
     can?: { create?: boolean; edit?: boolean; delete?: boolean };
 }>();
 
+const { __ } = useTrans();
 const search = ref('');
 
 watch(search, (value) => {
@@ -45,7 +47,7 @@ watch(search, (value) => {
 });
 
 function deleteVillage(id: number) {
-    if (confirm('Are you sure you want to delete this village?')) {
+    if (confirm(__('village.delete_confirm'))) {
         router.delete(route('master-data.village.destroy', id), {
             preserveScroll: true,
         });
@@ -54,17 +56,17 @@ function deleteVillage(id: number) {
 </script>
 
 <template>
-    <AppLayout title="Villages">
+    <AppLayout :title="__('village.title')">
         <div class="space-y-6 p-6">
             <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
                 <div>
-                    <h1 class="text-center text-2xl font-semibold md:text-left">Villages</h1>
-                    <p class="md-text:left text-center text-sm text-muted-foreground">Manage villages data</p>
+                    <h1 class="text-center text-2xl font-semibold md:text-left">{{ __('village.title') }}</h1>
+                    <p class="md-text:left text-center text-sm text-muted-foreground">{{ __('village.subtitle') }}</p>
                 </div>
                 <Button v-if="props.can?.create" as-child>
                     <Link :href="route('master-data.village.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Village
+                        {{ __('village.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -72,9 +74,9 @@ function deleteVillage(id: number) {
             <Card>
                 <CardHeader>
                     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <CardTitle>All Villages</CardTitle>
+                        <CardTitle>{{ __('village.all_villages') }}</CardTitle>
                         <div>
-                            <Input v-model="search" type="search" placeholder="Search villages..." />
+                            <Input v-model="search" type="search" :placeholder="__('village.search_placeholder')" />
                         </div>
                     </div>
                 </CardHeader>
@@ -82,14 +84,14 @@ function deleteVillage(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Region</TableHead>
-                                <TableHead>Name</TableHead>
+                                <TableHead>{{ __('village.label_region') }}</TableHead>
+                                <TableHead>{{ __('village.label_name') }}</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="villages.data.length === 0">
-                                <TableCell colspan="3" class="text-center text-muted-foreground"> No villages found </TableCell>
+                                <TableCell colspan="3" class="text-center text-muted-foreground"> {{ __('village.no_data') }} </TableCell>
                             </TableRow>
                             <TableRow v-for="village in villages.data" :key="village.id">
                                 <TableCell>{{ village.region?.name || '-' }}</TableCell>

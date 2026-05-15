@@ -12,6 +12,6 @@ class ActionUpdateRegionController extends Controller
     public function __invoke(UpdateRegionRequest $request, Region $region): RedirectResponse
     {
         $region->update($request->validated());
-        return redirect()->route('master-data.region.index')->with('success', 'Region updated');
+        return redirect()->route('master-data.region.index')->with('success', __('region.messages.updated'));
     }
 }

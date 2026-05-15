@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { Eye, Pencil, Plus, Trash2, Upload } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
@@ -35,6 +36,7 @@ const props = defineProps<{
     can?: { create?: boolean; edit?: boolean; delete?: boolean; detail?: boolean };
 }>();
 
+const { __ } = useTrans();
 const search = ref('');
 const showImportDialog = ref(false);
 
@@ -56,7 +58,7 @@ watch(search, (value) => {
 });
 
 function deleteUser(id: number) {
-    if (confirm('Are you sure you want to delete this user?')) {
+    if (confirm(__('user.delete_confirm'))) {
         router.delete(route('master-data.users.destroy', id), {
             preserveScroll: true,
         });
@@ -65,22 +67,22 @@ function deleteUser(id: number) {
 </script>
 
 <template>
-    <AppLayout title="Users">
+    <AppLayout :title="__('user.title')">
         <div class="space-y-6 p-6">
             <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
                 <div>
-                    <h1 class="text-center text-2xl font-semibold md:text-left">Users</h1>
-                    <p class="md-text:left text-center text-sm text-muted-foreground">Manage users and their data</p>
+                    <h1 class="text-center text-2xl font-semibold md:text-left">{{ __('user.title') }}</h1>
+                    <p class="md-text:left text-center text-sm text-muted-foreground">{{ __('user.subtitle') }}</p>
                 </div>
                 <div class="flex gap-2">
                     <Button v-if="props.can?.create" variant="outline" @click="showImportDialog = true">
                         <Upload class="mr-2 h-4 w-4" />
-                        Import Users
+                        {{ __('user.button_import') }}
                     </Button>
                     <Button v-if="props.can?.create" as-child>
                         <Link :href="route('master-data.users.create')">
                             <Plus class="mr-2 h-4 w-4" />
-                            Create User
+                            {{ __('user.button_create') }}
                         </Link>
                     </Button>
                 </div>
@@ -99,7 +101,7 @@ function deleteUser(id: number) {
 
             <!-- Import Errors -->
             <div v-if="importErrors && importErrors.length > 0" class="rounded-lg border bg-red-50 p-4 dark:bg-red-950">
-                <h3 class="mb-2 font-medium text-red-900 dark:text-red-100">Import Errors:</h3>
+                <h3 class="mb-2 font-medium text-red-900 dark:text-red-100">{{ __('user.import.errors_title') }}</h3>
                 <ul class="max-h-64 list-inside list-disc space-y-1 overflow-y-auto text-sm text-red-800 dark:text-red-200">
                     <li v-for="(error, index) in importErrors" :key="index">{{ error }}</li>
                 </ul>
@@ -108,9 +110,9 @@ function deleteUser(id: number) {
             <Card>
                 <CardHeader>
                     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <CardTitle>All Users</CardTitle>
+                        <CardTitle>{{ __('user.all_users') }}</CardTitle>
                         <div>
-                            <Input v-model="search" type="search" placeholder="Search users..." />
+                            <Input v-model="search" type="search" :placeholder="__('user.search_placeholder')" />
                         </div>
                     </div>
                 </CardHeader>
@@ -118,16 +120,16 @@ function deleteUser(id: number) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Phone</TableHead>
-                                <TableHead>Group</TableHead>
-                                <TableHead>Village</TableHead>
+                                <TableHead>{{ __('user.label_name') }}</TableHead>
+                                <TableHead>{{ __('user.label_phone') }}</TableHead>
+                                <TableHead>{{ __('user.label_group') }}</TableHead>
+                                <TableHead>{{ __('user.label_village') }}</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="users.data.length === 0">
-                                <TableCell colspan="5" class="text-center text-muted-foreground"> No users found </TableCell>
+                                <TableCell colspan="5" class="text-center text-muted-foreground"> {{ __('user.no_data') }} </TableCell>
                             </TableRow>
                             <TableRow v-for="user in users.data" :key="user.id">
                                 <TableCell class="font-medium">{{ user.name }}</TableCell>

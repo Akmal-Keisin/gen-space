@@ -11,6 +11,6 @@ class ActionDeleteVillageController extends Controller
     public function __invoke(Village $village): RedirectResponse
     {
         $village->delete();
-        return redirect()->route('master-data.village.index')->with('success', 'Village deleted');
+        return redirect()->route('master-data.village.index')->with('success', __('village.messages.deleted'));
     }
 }

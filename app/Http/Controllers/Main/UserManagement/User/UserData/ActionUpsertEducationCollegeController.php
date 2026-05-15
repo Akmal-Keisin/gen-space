@@ -21,6 +21,6 @@ class ActionUpsertEducationCollegeController extends Controller
             'status' => ['nullable', 'in:enrolled,leave,graduated,dropped'],
         ]);
         UserEducationCollege::updateOrCreate(['user_id' => $user->id], $data);
-        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', 'College education saved');
+        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', __('user_education.college.messages.upserted'));
     }
 }

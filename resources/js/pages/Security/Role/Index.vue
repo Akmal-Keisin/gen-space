@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
 import { Edit, Plus, Search, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -31,6 +32,7 @@ interface Props {
 
 defineProps<Props>();
 
+const { __ } = useTrans();
 const search = ref('');
 const debounceTimer = ref<number | null>(null);
 
@@ -44,24 +46,24 @@ watch(search, (value) => {
 });
 
 function deleteRole(role: Role) {
-    if (confirm(`Are you sure you want to delete the role "${role.name}"? All admins with this role will lose it.`)) {
+    if (confirm(__('role.delete_confirm'))) {
         router.delete(route('security.roles.destroy', role.id));
     }
 }
 </script>
 
 <template>
-    <AppLayout title="Roles">
+    <AppLayout :title="__('role.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Roles</h1>
-                    <p class="text-sm text-muted-foreground">Manage roles and their permissions</p>
+                    <h1 class="text-2xl font-semibold">{{ __('role.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('role.subtitle') }}</p>
                 </div>
                 <Button v-if="can.create" as-child>
                     <Link :href="route('security.roles.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Role
+                        {{ __('role.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -70,13 +72,12 @@ function deleteRole(role: Role) {
                 <CardHeader>
                     <div class="flex items-center justify-between">
                         <div>
-                            <CardTitle>All Roles</CardTitle>
-                            <CardDescription>A list of all roles in the system</CardDescription>
+                            <CardTitle>{{ __('role.all_roles') }}</CardTitle>
                         </div>
                         <div class="w-64">
                             <div class="relative">
                                 <Search class="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
-                                <Input v-model="search" placeholder="Search roles..." class="pl-8" />
+                                <Input v-model="search" :placeholder="__('role.search_placeholder')" class="pl-8" />
                             </div>
                         </div>
                     </div>
@@ -85,15 +86,15 @@ function deleteRole(role: Role) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Role Name</TableHead>
-                                <TableHead>Permissions</TableHead>
+                                <TableHead>{{ __('role.label_name') }}</TableHead>
+                                <TableHead>{{ __('role.permissions_card') }}</TableHead>
                                 <TableHead>Created</TableHead>
                                 <TableHead class="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="roles.data.length === 0">
-                                <TableCell colspan="4" class="text-center text-muted-foreground">No roles found</TableCell>
+                                <TableCell colspan="4" class="text-center text-muted-foreground">{{ __('role.no_data') }}</TableCell>
                             </TableRow>
                             <TableRow v-for="role in roles.data" :key="role.id">
                                 <TableCell class="font-medium">{{ role.name }}</TableCell>
@@ -133,8 +134,9 @@ function deleteRole(role: Role) {
                                 size="sm"
                                 :disabled="!link.url"
                                 @click="link.url && router.visit(link.url)"
-                                >{{ link.label }}</Button
                             >
+                                <span v-html="link.label"></span>
+                            </Button>
                         </div>
                     </div>
                 </CardContent>

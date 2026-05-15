@@ -12,6 +12,6 @@ class ActionUpdateGroupController extends Controller
     public function __invoke(UpdateGroupRequest $request, Group $group): RedirectResponse
     {
         $group->update($request->validated());
-        return redirect()->route('master-data.group.index')->with('success', 'Group updated');
+        return redirect()->route('master-data.group.index')->with('success', __('group.messages.updated'));
     }
 }

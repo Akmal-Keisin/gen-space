@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { type BreadcrumbItem, type User } from '@/types';
 
 interface Props {
@@ -18,9 +19,11 @@ interface Props {
 
 defineProps<Props>();
 
+const { __ } = useTrans();
+
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Profile settings',
+        title: __('profile.title'),
         href: '/settings/profile',
     },
 ];
@@ -42,21 +45,21 @@ const submit = () => {
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
-        <Head title="Profile settings" />
+        <Head :title="__('profile.title')" />
 
         <SettingsLayout>
             <div class="flex flex-col space-y-6">
-                <HeadingSmall title="Profile information" description="Update your name and email address" />
+                <HeadingSmall :title="__('profile.information_card')" :description="__('profile.information_desc')" />
 
                 <form @submit.prevent="submit" class="space-y-6">
                     <div class="grid gap-2">
-                        <Label for="name">Name</Label>
-                        <Input id="name" class="mt-1 block w-full" v-model="form.name" required autocomplete="name" placeholder="Full name" />
+                        <Label for="name">{{ __('profile.label_name') }}</Label>
+                        <Input id="name" class="mt-1 block w-full" v-model="form.name" required autocomplete="name" :placeholder="__('profile.placeholder_name')" />
                         <InputError class="mt-2" :message="form.errors.name" />
                     </div>
 
                     <div class="grid gap-2">
-                        <Label for="email">Email address</Label>
+                        <Label for="email">{{ __('profile.label_email') }}</Label>
                         <Input
                             id="email"
                             type="email"
@@ -64,7 +67,7 @@ const submit = () => {
                             v-model="form.email"
                             required
                             autocomplete="username"
-                            placeholder="Email address"
+                            :placeholder="__('profile.placeholder_email')"
                         />
                         <InputError class="mt-2" :message="form.errors.email" />
                     </div>
@@ -88,7 +91,7 @@ const submit = () => {
                     </div>
 
                     <div class="flex items-center gap-4">
-                        <Button :disabled="form.processing">Save</Button>
+                        <Button :disabled="form.processing">{{ __('profile.button_save') }}</Button>
 
                         <Transition
                             enter-active-class="transition ease-in-out"

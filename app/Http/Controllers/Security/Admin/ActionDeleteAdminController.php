@@ -25,9 +25,9 @@ class ActionDeleteAdminController extends Controller
             Auth::logout();
             request()->session()->invalidate();
             request()->session()->regenerateToken();
-            return redirect()->route('login')->with('success', 'Your account has been deleted');
+            return redirect()->route('login')->with('success', __('admin.messages.deleted'));
         }
 
-        return redirect()->route('security.admins.index')->with('success', 'Admin deleted successfully');
+        return redirect()->route('security.admins.index')->with('success', __('admin.messages.deleted'));
     }
 }

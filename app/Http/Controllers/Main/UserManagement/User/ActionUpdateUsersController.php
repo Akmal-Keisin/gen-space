@@ -45,6 +45,6 @@ class ActionUpdateUsersController extends Controller
             ]);
         }
 
-        return redirect()->route('master-data.users.index')->with('success', 'User updated');
+        return redirect()->route('master-data.users.index')->with('success', __('user.messages.updated'));
     }
 }

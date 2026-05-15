@@ -18,6 +18,6 @@ class ActionUpsertEducationJuniorHighController extends Controller
             'year_entered' => ['nullable', 'integer', 'between:1950,' . (date('Y') + 1)],
         ]);
         UserEducationJuniorHigh::updateOrCreate(['user_id' => $user->id], $data);
-        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', 'Junior high education saved');
+        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', __('user_education.junior.messages.upserted'));
     }
 }

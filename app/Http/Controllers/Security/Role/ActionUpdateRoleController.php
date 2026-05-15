@@ -19,6 +19,6 @@ class ActionUpdateRoleController extends Controller
         // Sync permissions - this will add new ones and remove old ones
         $role->syncPermissions($data['permissions'] ?? []);
 
-        return redirect()->route('security.roles.index')->with('success', 'Role updated successfully');
+        return redirect()->route('security.roles.index')->with('success', __('role.messages.updated'));
     }
 }

@@ -42,6 +42,6 @@ class ActionUpsertBioController extends Controller
             $user->update($userUpdateData);
         }
 
-        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', 'Bio data saved');
+        return redirect()->route('master-data.users.data', ['user' => $user->id])->with('success', __('user_bio.messages.upserted'));
     }
 }

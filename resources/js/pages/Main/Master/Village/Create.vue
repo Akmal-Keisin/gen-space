@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -17,6 +18,7 @@ defineProps<{
     regions: Region[];
 }>();
 
+const { __ } = useTrans();
 const form = useForm({
     region_id: '',
     name: '',
@@ -30,7 +32,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Create Village">
+    <AppLayout :title="__('village.create_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -39,27 +41,27 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Village</h1>
-                    <p class="text-sm text-muted-foreground">Add a new village</p>
+                    <h1 class="text-2xl font-semibold">{{ __('village.create_title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('village.create_subtitle') }}</p>
                 </div>
             </div>
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Village Information</CardTitle>
+                    <CardTitle>{{ __('village.information_card') }}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form @submit.prevent="submit" class="space-y-6">
                         <div class="grid gap-4">
                             <div class="grid gap-2">
-                                <Label for="region_id">Region</Label>
+                                <Label for="region_id">{{ __('village.label_region') }}</Label>
                                 <select
                                     id="region_id"
                                     v-model="form.region_id"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
                                     :aria-invalid="!!form.errors.region_id"
                                 >
-                                    <option value="">Select region</option>
+                                    <option value="">{{ __('village.placeholder_region') }}</option>
                                     <option v-for="region in regions" :key="region.id" :value="region.id">
                                         {{ region.name }}
                                     </option>
@@ -68,12 +70,12 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="name">Village Name</Label>
+                                <Label for="name">{{ __('village.label_name') }}</Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
-                                    placeholder="Enter village name"
+                                    :placeholder="__('village.placeholder_name')"
                                     :aria-invalid="!!form.errors.name"
                                 />
                                 <InputError :message="form.errors.name" />
@@ -81,9 +83,9 @@ function submit() {
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <Button type="submit" :disabled="form.processing">Create Village</Button>
+                            <Button type="submit" :disabled="form.processing">{{ __('village.button_create') }}</Button>
                             <Button variant="outline" type="button" as-child>
-                                <Link :href="route('master-data.village.index')">Cancel</Link>
+                                <Link :href="route('master-data.village.index')">{{ __('village.button_cancel') }}</Link>
                             </Button>
                         </div>
                     </form>

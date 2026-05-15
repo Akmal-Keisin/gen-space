@@ -100,7 +100,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout title="Create Admin">
+    <AppLayout :title="__('admin.create_title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center gap-4">
                 <Button variant="outline" size="icon" as-child>
@@ -109,26 +109,25 @@ function submit() {
                     </Link>
                 </Button>
                 <div>
-                    <h1 class="text-2xl font-semibold">Create Admin</h1>
-                    <p class="text-sm text-muted-foreground">Create a new system administrator</p>
+                    <h1 class="text-2xl font-semibold">{{ __('admin.create_title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('admin.create_subtitle') }}</p>
                 </div>
             </div>
 
             <form @submit.prevent="submit" class="space-y-6">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Admin Information</CardTitle>
-                        <CardDescription>Basic admin details and credentials</CardDescription>
+                        <CardTitle>{{ __('admin.information_card') }}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="name">Full Name <span class="text-destructive">*</span></Label>
+                                <Label for="name">{{ __('admin.label_name') }} <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
-                                    placeholder="Enter full name"
+                                    :placeholder="__('admin.placeholder_name')"
                                     required
                                     :aria-invalid="!!form.errors.name"
                                 />
@@ -149,7 +148,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="manageable_type">Domain Type <span class="text-destructive">*</span></Label>
+                                <Label for="manageable_type">{{ __('admin.label_manageable_type') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="manageable_type"
                                     v-model="form.manageable_type"
@@ -157,7 +156,7 @@ function submit() {
                                     required
                                     :aria-invalid="!!form.errors.manageable_type"
                                 >
-                                    <option value="">Select domain type</option>
+                                    <option value="">{{ __('admin.placeholder_manageable_type') }}</option>
                                     <option v-for="manageable_type in manageable_types" :key="manageable_type.value" :value="manageable_type.value">
                                         {{ manageable_type.label }}
                                     </option>
@@ -166,7 +165,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2" v-if="form.manageable_type == 'region'">
-                                <Label for="region_id">Region <span class="text-destructive">*</span></Label>
+                                <Label for="region_id">{{ __('admin.label_layer_region') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="region_id"
                                     v-model="form.region_id"
@@ -174,7 +173,7 @@ function submit() {
                                     required
                                     :aria-invalid="!!form.errors.region_id"
                                 >
-                                    <option value="">Select region domain</option>
+                                    <option value="">{{ __('admin.placeholder_assign_regions') }}</option>
                                     <option v-for="region in regions" :key="region.id" :value="region.id">
                                         {{ region.name }}
                                     </option>
@@ -183,7 +182,7 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2" v-if="form.manageable_type == 'village' || form.manageable_type == 'group'">
-                                <Label for="village_id">Village <span class="text-destructive">*</span></Label>
+                                <Label for="village_id">{{ __('admin.label_layer_village') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="village_id"
                                     v-model="form.village_id"
@@ -191,7 +190,7 @@ function submit() {
                                     required
                                     :aria-invalid="!!form.errors.village_id"
                                 >
-                                    <option value="">Select village domain</option>
+                                    <option value="">{{ __('admin.placeholder_assign_villages') }}</option>
                                     <option v-for="village in villages" :key="village.id" :value="village.id">
                                         {{ village.name }}
                                     </option>
@@ -217,12 +216,12 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password">Password <span class="text-destructive">*</span></Label>
+                                <Label for="password">{{ __('admin.label_password') }} <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="password"
                                     v-model="form.password"
                                     type="password"
-                                    placeholder="Enter password"
+                                    :placeholder="__('admin.placeholder_password')"
                                     required
                                     :aria-invalid="!!form.errors.password"
                                 />
@@ -230,12 +229,12 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password_confirmation">Confirm Password <span class="text-destructive">*</span></Label>
+                                <Label for="password_confirmation">{{ __('admin.label_password_confirmation') }} <span class="text-destructive">*</span></Label>
                                 <Input
                                     id="password_confirmation"
                                     v-model="form.password_confirmation"
                                     type="password"
-                                    placeholder="Confirm password"
+                                    :placeholder="__('admin.placeholder_password_confirmation')"
                                     required
                                     :aria-invalid="!!form.errors.password"
                                 />
@@ -246,8 +245,7 @@ function submit() {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Roles</CardTitle>
-                        <CardDescription>Assign roles to this admin</CardDescription>
+                        <CardTitle>{{ __('admin.label_roles') }}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div class="space-y-3">
@@ -263,9 +261,9 @@ function submit() {
                 </Card>
 
                 <div class="flex items-center gap-4">
-                    <Button type="submit" :disabled="form.processing">Create Admin</Button>
+                    <Button type="submit" :disabled="form.processing">{{ __('admin.button_create') }}</Button>
                     <Button variant="outline" type="button" as-child>
-                        <Link :href="route('security.admins.index')">Cancel</Link>
+                        <Link :href="route('security.admins.index')">{{ __('admin.button_cancel') }}</Link>
                     </Button>
                 </div>
             </form>
