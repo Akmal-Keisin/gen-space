@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import InputError from '@/components/custom-ui/typography/InputError.vue';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useTrans } from '@/composables/useTrans';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
@@ -45,6 +46,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+const { __ } = useTrans();
 
 const form = useForm({
     name: '',
@@ -229,7 +231,9 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2">
-                                <Label for="password_confirmation">{{ __('admin.label_password_confirmation') }} <span class="text-destructive">*</span></Label>
+                                <Label for="password_confirmation"
+                                    >{{ __('admin.label_password_confirmation') }} <span class="text-destructive">*</span></Label
+                                >
                                 <Input
                                     id="password_confirmation"
                                     v-model="form.password_confirmation"

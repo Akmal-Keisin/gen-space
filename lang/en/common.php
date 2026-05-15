@@ -7,6 +7,8 @@ return [
         'village' => 'Village',
         'group' => 'Group',
         'user_management' => 'User Management',
+        'schedule_management' => 'Schedule Management',
+        'schedule_template' => 'Schedule Template',
         'security' => [
             'title' => 'Security',
             'admin' => 'Admin',

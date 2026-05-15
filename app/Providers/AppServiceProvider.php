@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Define morph map for polymorphic relations
         Relation::morphMap([
+            'region' => 'App\Models\Region',
             'group' => 'App\Models\Group',
             'village' => 'App\Models\Village',
         ]);
