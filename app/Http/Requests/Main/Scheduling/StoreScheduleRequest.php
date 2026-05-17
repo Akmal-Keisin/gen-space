@@ -31,6 +31,10 @@ class StoreScheduleRequest extends FormRequest
             'clock_out' => ['required', 'date_format:H:i', 'after:clock_in'],
             'user_categories' => ['required', 'array'],
             'user_categories.*' => [Rule::in(UserCategory::values())],
+            'manageable_type' => ['nullable', 'string', 'in:'.implode(',', ManageableType::values())],
+            'region_id' => ['nullable', 'integer', 'exists:regions,id'],
+            'village_id' => ['nullable', 'integer', 'exists:villages,id'],
+            'group_id' => ['nullable', 'integer', 'exists:groups,id'],
         ];
     }
 }

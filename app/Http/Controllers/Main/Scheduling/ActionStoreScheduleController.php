@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Main\Scheduling;
 
+use App\Constant\ManageableType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Main\Scheduling\StoreScheduleRequest;
 use App\Models\Schedule;
@@ -11,7 +12,19 @@ class ActionStoreScheduleController extends Controller
 {
     public function __invoke(StoreScheduleRequest $request): RedirectResponse
     {
-        Schedule::create($request->validated());
+        $data = $request->validated();
+        $transformedData = $data;
+        $transformedData['manageable_id'] = null;
+
+        if ($data['manageable_type'] == ManageableType::REGION['value']) {
+            $transformedData['manageable_id'] = $data['region_id'];
+        } elseif ($data['manageable_type'] == ManageableType::VILLAGE['value']) {
+            $transformedData['manageable_id'] = $data['village_id'];
+        } elseif ($data['manageable_type'] == ManageableType::GROUP['value']) {
+            $transformedData['manageable_id'] = $data['group_id'];
+        }
+
+        Schedule::create($transformedData);
 
         return redirect()->route('scheduling.index')->with('success', 'Schedule created successfully.');
     }

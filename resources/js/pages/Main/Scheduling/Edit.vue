@@ -9,10 +9,33 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+import { computed, watch } from 'vue';
 
 interface UserCategoryOption {
     label: string;
     value: string;
+}
+
+interface Region {
+    id: number;
+    name: string;
+}
+
+interface Village {
+    id: number;
+    name: string;
+    region_id: number;
+}
+
+interface Group {
+    id: number;
+    name: string;
+    village_id: number;
+}
+
+interface ManageableTypeOption {
+    value: string;
+    label: string;
 }
 
 interface ScheduleData {
@@ -23,11 +46,24 @@ interface ScheduleData {
     clock_in: string;
     clock_out: string;
     user_categories: string[];
+    manageable_type: string | null;
+    manageable_id: number | null;
+}
+
+interface Scoping {
+    region_id: number | null;
+    village_id: number | null;
+    group_id: number | null;
 }
 
 const props = defineProps<{
     schedule: { data: ScheduleData };
     userCategories: UserCategoryOption[];
+    regions: Region[];
+    villages: Village[];
+    groups: Group[];
+    manageableTypes: ManageableTypeOption[];
+    scoping: Scoping;
 }>();
 
 const { __ } = useTrans();
@@ -39,6 +75,10 @@ const form = useForm({
     clock_in: props.schedule.data.clock_in,
     clock_out: props.schedule.data.clock_out,
     user_categories: props.schedule.data.user_categories,
+    manageable_type: props.schedule.data.manageable_type || '',
+    region_id: props.scoping.region_id || '',
+    village_id: props.scoping.village_id || '',
+    group_id: props.scoping.group_id || '',
 });
 
 function submit() {
@@ -55,6 +95,39 @@ function toggleCategory(value: string) {
         form.user_categories.push(value);
     }
 }
+
+const filteredVillages = computed(() => {
+    if (!props.villages) return [];
+    if (!form.region_id) return props.villages;
+    return props.villages.filter((v) => v.region_id === Number(form.region_id));
+});
+
+const filteredGroups = computed(() => {
+    if (!props.groups) return [];
+    if (!form.village_id) return props.groups;
+    return props.groups.filter((v) => v.village_id === Number(form.village_id));
+});
+
+watch(() => form.manageable_type, (newVal, oldVal) => {
+    if (oldVal !== undefined) {
+        form.region_id = '';
+        form.village_id = '';
+        form.group_id = '';
+    }
+});
+
+watch(() => form.region_id, (newVal, oldVal) => {
+    if (oldVal !== undefined) {
+        form.village_id = '';
+        form.group_id = '';
+    }
+});
+
+watch(() => form.village_id, (newVal, oldVal) => {
+    if (oldVal !== undefined) {
+        form.group_id = '';
+    }
+});
 </script>
 
 <template>
@@ -125,6 +198,82 @@ function toggleCategory(value: string) {
                                 </div>
                             </div>
                             <InputError :message="form.errors.user_categories" />
+                        </div>
+
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div class="grid gap-2">
+                                <Label for="manageable_type">Scope</Label>
+                                <select
+                                    id="manageable_type"
+                                    v-model="form.manageable_type"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="">Global (No Scope)</option>
+                                    <option v-for="type in manageableTypes" :key="type.value" :value="type.value">
+                                        {{ type.label }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.manageable_type" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type === 'region'">
+                                <Label for="region_id">Region</Label>
+                                <select
+                                    id="region_id"
+                                    v-model="form.region_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="">Select Region</option>
+                                    <option v-for="region in regions" :key="region.id" :value="region.id">
+                                        {{ region.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.region_id" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type === 'village' || form.manageable_type === 'group'">
+                                <Label for="region_id">Region</Label>
+                                <select
+                                    id="region_id"
+                                    v-model="form.region_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="">Select Region</option>
+                                    <option v-for="region in regions" :key="region.id" :value="region.id">
+                                        {{ region.name }}
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="grid gap-2" v-if="(form.manageable_type === 'village' || form.manageable_type === 'group') && form.region_id">
+                                <Label for="village_id">Village</Label>
+                                <select
+                                    id="village_id"
+                                    v-model="form.village_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="">Select Village</option>
+                                    <option v-for="village in filteredVillages" :key="village.id" :value="village.id">
+                                        {{ village.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.village_id" />
+                            </div>
+
+                            <div class="grid gap-2" v-if="form.manageable_type === 'group' && form.village_id">
+                                <Label for="group_id">Group</Label>
+                                <select
+                                    id="group_id"
+                                    v-model="form.group_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="">Select Group</option>
+                                    <option v-for="group in filteredGroups" :key="group.id" :value="group.id">
+                                        {{ group.name }}
+                                    </option>
+                                </select>
+                                <InputError :message="form.errors.group_id" />
+                            </div>
                         </div>
 
                         <div class="flex items-center gap-4">

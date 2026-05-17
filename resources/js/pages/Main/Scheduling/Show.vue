@@ -15,6 +15,9 @@ interface ScheduleData {
     clock_in: string;
     clock_out: string;
     user_categories: string[];
+    manageable_type: string | null;
+    manageable_id: number | null;
+    manageable: { name: string } | null;
 }
 
 const props = defineProps<{
@@ -23,6 +26,15 @@ const props = defineProps<{
 }>();
 
 const { __ } = useTrans();
+
+const getScopeLabel = (type: string | null) => {
+    switch (type) {
+        case 'region': return 'Region';
+        case 'village': return 'Village';
+        case 'group': return 'Group';
+        default: return 'Global';
+    }
+};
 </script>
 
 <template>
@@ -77,6 +89,16 @@ const { __ } = useTrans();
                         <div class="grid gap-1">
                             <Label class="text-muted-foreground">{{ __('scheduling.label_clock_out') }}</Label>
                             <p class="text-lg font-medium">{{ props.schedule.data.clock_out }}</p>
+                        </div>
+
+                        <div class="grid gap-1">
+                            <Label class="text-muted-foreground">Scope</Label>
+                            <p class="text-lg font-medium">
+                                {{ getScopeLabel(props.schedule.data.manageable_type) }}
+                                <span v-if="props.schedule.data.manageable">
+                                    : {{ props.schedule.data.manageable.name }}
+                                </span>
+                            </p>
                         </div>
 
                         <div class="grid gap-1 md:col-span-2">

@@ -17,10 +17,17 @@ class Schedule extends Model
         'clock_out',
         'open_gate_at',
         'user_categories',
+        'manageable_type',
+        'manageable_id',
     ];
 
     protected $casts = [
         'date' => 'date',
         'user_categories' => 'array',
     ];
+
+    public function manageable(): \Illuminate\Database\Eloquent\Relations\MorphTo
+    {
+        return $this->morphTo();
+    }
 }

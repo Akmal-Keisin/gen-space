@@ -22,6 +22,9 @@ class ScheduleResource extends JsonResource
             'clock_out' => $this->clock_out,
             'open_gate_at' => $this->open_gate_at,
             'user_categories' => $this->user_categories,
+            'manageable_type' => $this->manageable_type,
+            'manageable_id' => $this->manageable_id,
+            'manageable' => $this->whenLoaded('manageable'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
