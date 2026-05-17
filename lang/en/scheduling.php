@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Schedules',
+    'subtitle' => 'Manage scheduling and time tracking rules.',
+    'all_schedules' => 'All Schedules',
+    'button_create' => 'Create Schedule',
+    'create_title' => 'Create Schedule',
+    'create_subtitle' => 'Define a new schedule and its time tracking rules.',
+    'edit_title' => 'Edit Schedule',
+    'edit_subtitle' => 'Modify the schedule details and time rules.',
+    'detail_title' => 'Schedule Details',
+    'information_card' => 'Schedule Information',
+    'label_name' => 'Schedule Name',
+    'label_date' => 'Date',
+    'label_open_gate_at' => 'Open Gate At',
+    'label_clock_in' => 'Clock In',
+    'label_clock_out' => 'Clock Out',
+    'label_user_categories' => 'User Categories',
+    'placeholder_name' => 'Enter schedule name',
+    'placeholder_date' => 'Select date',
+    'search_placeholder' => 'Search schedules...',
+    'no_data' => 'No schedules found',
+    'delete_confirm' => 'Are you sure you want to delete this schedule?',
+    'button_cancel' => 'Cancel',
+    'button_update' => 'Update Schedule',
+];

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar';
 
-import { Calendar, KeyRound, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
+import { CalendarDays, KeyRound, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
 
 import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '@/components/ui/sidebar';
@@ -51,16 +51,10 @@ const data = computed(() => ({
             isActive: true,
         },
         {
-            title: __('common.sidebar.schedule_management'),
-            icon: Calendar,
-            url: '#',
+            title: __('common.sidebar.scheduling'),
+            icon: CalendarDays,
+            url: route('scheduling.index'),
             isActive: true,
-            items: [
-                {
-                    title: __('common.sidebar.schedule_template'),
-                    url: route('schedule.templates.index'),
-                },
-            ],
         },
     ],
     navSecurity: [

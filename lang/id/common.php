@@ -8,7 +8,7 @@ return [
         'group' => 'Kelompok',
         'user_management' => 'Manajemen Pengguna',
         'schedule_management' => 'Manajemen Jadwal',
-        'schedule_template' => 'Templat Jadwal',
+        'scheduling' => 'Penjadwalan',
         'security' => [
             'title' => 'Keamanan',
             'admin' => 'Admin',

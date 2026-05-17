@@ -11,12 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('schedule_templates', function (Blueprint $table) {
+        Schema::create('schedules', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->date('date');
             $table->time('clock_in');
+            $table->time('clock_in_range_start');
+            $table->time('clock_in_range_end');
             $table->time('clock_out');
-            $table->nullableMorphs('manageable');
+            $table->time('clock_out_range_start');
+            $table->time('clock_out_range_end');
+            $table->jsonb('user_categories');
             $table->timestampsTz();
             $table->softDeletesTz();
         });
@@ -27,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('schedule_templates');
+        Schema::dropIfExists('schedules');
     }
 };

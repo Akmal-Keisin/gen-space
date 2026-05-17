@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Jadwal',
+    'subtitle' => 'Kelola penjadwalan dan aturan pelacakan waktu.',
+    'all_schedules' => 'Semua Jadwal',
+    'button_create' => 'Buat Jadwal',
+    'create_title' => 'Buat Jadwal',
+    'create_subtitle' => 'Tentukan jadwal baru dan aturan pelacakan waktunya.',
+    'edit_title' => 'Edit Jadwal',
+    'edit_subtitle' => 'Ubah detail jadwal dan aturan waktunya.',
+    'detail_title' => 'Detail Jadwal',
+    'information_card' => 'Informasi Jadwal',
+    'label_name' => 'Nama Jadwal',
+    'label_date' => 'Tanggal',
+    'label_open_gate_at' => 'Buka Gerbang Pada',
+    'label_clock_in' => 'Jam Masuk',
+    'label_clock_out' => 'Jam Keluar',
+    'label_user_categories' => 'Kategori Pengguna',
+    'placeholder_name' => 'Masukkan nama jadwal',
+    'placeholder_date' => 'Pilih tanggal',
+    'search_placeholder' => 'Cari jadwal...',
+    'no_data' => 'Tidak ada jadwal ditemukan',
+    'delete_confirm' => 'Apakah Anda yakin ingin menghapus jadwal ini?',
+    'button_cancel' => 'Batal',
+    'button_update' => 'Perbarui Jadwal',
+];

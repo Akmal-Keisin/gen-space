@@ -6,16 +6,6 @@ use ReflectionClass;
 
 class UserCategory
 {
-    public const PRE_SCHOOLER = [
-        'label' => 'Pre Schooler',
-        'value' => 'pre-schooler',
-    ];
-
-    public const GRADE_SCHOOLER = [
-        'label' => 'Grade Schooler',
-        'value' => 'grade-schooler',
-    ];
-
     public const PRE_TEENAGER = [
         'label' => 'Pre Teenager',
         'value' => 'pre-teenager',
@@ -48,6 +38,6 @@ class UserCategory
     {
         $reflectionClass = new ReflectionClass(__CLASS__);
 
-        return array_map(fn ($item) => $item['value'], array_values($reflectionClass->getConstants()));
+        return array_map(fn($item) => $item['value'], array_values($reflectionClass->getConstants()));
     }
 }

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Schedule extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'date',
+        'clock_in',
+        'clock_out',
+        'open_gate_at',
+        'user_categories',
+    ];
+
+    protected $casts = [
+        'date' => 'date',
+        'user_categories' => 'array',
+    ];
+}

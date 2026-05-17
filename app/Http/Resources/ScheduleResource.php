@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ScheduleTemplateResource extends JsonResource
+class ScheduleResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -17,11 +17,11 @@ class ScheduleTemplateResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'date' => $this->date->format('Y-m-d'),
             'clock_in' => $this->clock_in,
             'clock_out' => $this->clock_out,
-            'manageable_type' => $this->manageable_type,
-            'manageable_id' => $this->manageable_id,
-            'manageable' => $this->whenLoaded('manageable'),
+            'open_gate_at' => $this->open_gate_at,
+            'user_categories' => $this->user_categories,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

@@ -12,9 +12,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            ProvinceSeeder::class,
-            RegencySeeder::class,
-        ]);
+        $this->call([]);
     }
 }

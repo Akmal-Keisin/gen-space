@@ -94,6 +94,18 @@ class Permissions
         ],
     ];
 
+    // Main: Scheduling
+    const MAIN_SCHEDULING = [
+        'moduleName' => 'Scheduling',
+        'permissions' => [
+            'scheduling:view',
+            'scheduling:create',
+            'scheduling:edit',
+            'scheduling:delete',
+            'scheduling:detail',
+        ],
+    ];
+
     /**
      * Return all contant value list as array
      */
