@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useTrans } from '@/composables/useTrans';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -96,7 +97,21 @@ function deleteAdmin(admin: Admin) {
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="admins.data.length === 0">
-                                <TableCell colspan="5" class="text-center text-muted-foreground">{{ __('admin.no_data') }}</TableCell>
+                                <TableCell colspan="5" class="p-0">
+                                    <Empty class="rounded-none border-none">
+                                        <EmptyContent>
+                                            <EmptyMedia variant="icon">
+                                                <Search class="size-6 text-muted-foreground" />
+                                            </EmptyMedia>
+                                            <EmptyHeader>
+                                                <EmptyTitle>{{ __('admin.no_data') }}</EmptyTitle>
+                                                <EmptyDescription>
+                                                    {{ __('common.no_data_description') }}
+                                                </EmptyDescription>
+                                            </EmptyHeader>
+                                        </EmptyContent>
+                                    </Empty>
+                                </TableCell>
                             </TableRow>
                             <TableRow v-for="admin in admins.data" :key="admin.id">
                                 <TableCell class="font-medium">{{ admin.name }}</TableCell>

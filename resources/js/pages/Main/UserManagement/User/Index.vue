@@ -4,11 +4,12 @@ import DataPagination, { PaginationMeta } from '@/components/shared/DataPaginati
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { Eye, Pencil, Plus, Trash2, Upload } from 'lucide-vue-next';
+import { Eye, Pencil, Plus, Search, Trash2, Upload } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
 interface User {
@@ -129,7 +130,21 @@ function deleteUser(id: number) {
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="users.data.length === 0">
-                                <TableCell colspan="5" class="text-center text-muted-foreground"> {{ __('user.no_data') }} </TableCell>
+                                <TableCell colspan="5" class="p-0">
+                                    <Empty class="rounded-none border-none">
+                                        <EmptyContent>
+                                            <EmptyMedia variant="icon">
+                                                <Search class="size-6 text-muted-foreground" />
+                                            </EmptyMedia>
+                                            <EmptyHeader>
+                                                <EmptyTitle>{{ __('user.no_data') }}</EmptyTitle>
+                                                <EmptyDescription>
+                                                    {{ __('common.no_data_description') }}
+                                                </EmptyDescription>
+                                            </EmptyHeader>
+                                        </EmptyContent>
+                                    </Empty>
+                                </TableCell>
                             </TableRow>
                             <TableRow v-for="user in users.data" :key="user.id">
                                 <TableCell class="font-medium">{{ user.name }}</TableCell>

@@ -2,10 +2,11 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useTrans } from '@/composables/useTrans';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Edit, Plus, Search, Trash } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 
@@ -34,7 +35,7 @@ interface Props {
     };
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 const { __ } = useTrans();
 const search = ref(new URLSearchParams(window.location.search).get('search') || '');
 
@@ -54,17 +55,17 @@ function deleteTemplate(id: number) {
 </script>
 
 <template>
-    <AppLayout title="Schedule Templates">
+    <AppLayout :title="__('schedule.title')">
         <div class="space-y-6 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Schedule Templates</h1>
-                    <p class="text-sm text-muted-foreground">Manage schedule templates and their scopes.</p>
+                    <h1 class="text-2xl font-semibold">{{ __('schedule.title') }}</h1>
+                    <p class="text-sm text-muted-foreground">{{ __('schedule.subtitle') }}</p>
                 </div>
                 <Button v-if="can.create" as-child>
                     <Link :href="route('schedule.templates.create')">
                         <Plus class="mr-2 h-4 w-4" />
-                        Create Template
+                        {{ __('schedule.button_create') }}
                     </Link>
                 </Button>
             </div>
@@ -72,10 +73,10 @@ function deleteTemplate(id: number) {
             <Card>
                 <CardHeader>
                     <div class="flex items-center justify-between">
-                        <CardTitle>Templates</CardTitle>
+                        <CardTitle>{{ __('schedule.all_templates') }}</CardTitle>
                         <div class="relative w-72">
                             <Search class="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input v-model="search" type="search" placeholder="Search templates..." class="pl-8" />
+                            <Input v-model="search" type="search" :placeholder="__('schedule.search_placeholder')" class="pl-8" />
                         </div>
                     </div>
                 </CardHeader>
@@ -91,6 +92,23 @@ function deleteTemplate(id: number) {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
+                            <TableRow v-if="templates.data.length === 0">
+                                <TableCell colspan="5" class="p-0">
+                                    <Empty class="rounded-none border-none">
+                                        <EmptyContent>
+                                            <EmptyMedia variant="icon">
+                                                <Search class="size-6 text-muted-foreground" />
+                                            </EmptyMedia>
+                                            <EmptyHeader>
+                                                <EmptyTitle>{{ __('schedule.no_data') }}</EmptyTitle>
+                                                <EmptyDescription>
+                                                    {{ __('common.no_data_description') }}
+                                                </EmptyDescription>
+                                            </EmptyHeader>
+                                        </EmptyContent>
+                                    </Empty>
+                                </TableCell>
+                            </TableRow>
                             <TableRow v-for="template in templates.data" :key="template.id">
                                 <TableCell class="font-medium">{{ template.name }}</TableCell>
                                 <TableCell>{{ template.clock_in }}</TableCell>
@@ -113,9 +131,6 @@ function deleteTemplate(id: number) {
                                         </Button>
                                     </div>
                                 </TableCell>
-                            </TableRow>
-                            <TableRow v-if="templates.data.length === 0">
-                                <TableCell colspan="5" class="h-24 text-center"> No templates found. </TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>

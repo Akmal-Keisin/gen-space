@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
@@ -94,7 +95,21 @@ function deleteRole(role: Role) {
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="roles.data.length === 0">
-                                <TableCell colspan="4" class="text-center text-muted-foreground">{{ __('role.no_data') }}</TableCell>
+                                <TableCell colspan="4" class="p-0">
+                                    <Empty class="rounded-none border-none">
+                                        <EmptyContent>
+                                            <EmptyMedia variant="icon">
+                                                <Search class="size-6 text-muted-foreground" />
+                                            </EmptyMedia>
+                                            <EmptyHeader>
+                                                <EmptyTitle>{{ __('role.no_data') }}</EmptyTitle>
+                                                <EmptyDescription>
+                                                    {{ __('common.no_data_description') }}
+                                                </EmptyDescription>
+                                            </EmptyHeader>
+                                        </EmptyContent>
+                                    </Empty>
+                                </TableCell>
                             </TableRow>
                             <TableRow v-for="role in roles.data" :key="role.id">
                                 <TableCell class="font-medium">{{ role.name }}</TableCell>

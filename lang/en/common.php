@@ -24,4 +24,6 @@ return [
             'language' => 'Language',
         ],
     ],
+    'no_data' => 'No data found',
+    'no_data_description' => "We couldn't find any results. Try adjusting your search or filters.",
 ];

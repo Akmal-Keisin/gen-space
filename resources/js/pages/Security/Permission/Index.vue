@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import { Search } from 'lucide-vue-next';
 
 interface PermissionGroup {
     moduleName: string;
@@ -30,6 +32,24 @@ const { __ } = useTrans();
             </div>
 
             <div class="space-y-4">
+                <Card v-if="permissionGroups.length === 0">
+                    <CardContent class="p-0">
+                        <Empty class="rounded-none border-none">
+                            <EmptyContent>
+                                <EmptyMedia variant="icon">
+                                    <Search class="size-6 text-muted-foreground" />
+                                </EmptyMedia>
+                                <EmptyHeader>
+                                    <EmptyTitle>{{ __('permission.no_data') }}</EmptyTitle>
+                                    <EmptyDescription>
+                                        {{ __('common.no_data_description') }}
+                                    </EmptyDescription>
+                                </EmptyHeader>
+                            </EmptyContent>
+                        </Empty>
+                    </CardContent>
+                </Card>
+
                 <Card v-for="group in permissionGroups" :key="group.moduleName">
                     <CardHeader>
                         <CardTitle>{{ group.moduleName }}</CardTitle>

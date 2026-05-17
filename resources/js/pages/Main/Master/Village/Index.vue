@@ -3,11 +3,12 @@ import DataPagination, { PaginationMeta } from '@/components/shared/DataPaginati
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
-import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { Pencil, Plus, Search, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 
 interface Region {
@@ -91,7 +92,21 @@ function deleteVillage(id: number) {
                         </TableHeader>
                         <TableBody>
                             <TableRow v-if="villages.data.length === 0">
-                                <TableCell colspan="3" class="text-center text-muted-foreground"> {{ __('village.no_data') }} </TableCell>
+                                <TableCell colspan="3" class="p-0">
+                                    <Empty class="rounded-none border-none">
+                                        <EmptyContent>
+                                            <EmptyMedia variant="icon">
+                                                <Search class="size-6 text-muted-foreground" />
+                                            </EmptyMedia>
+                                            <EmptyHeader>
+                                                <EmptyTitle>{{ __('village.no_data') }}</EmptyTitle>
+                                                <EmptyDescription>
+                                                    {{ __('common.no_data_description') }}
+                                                </EmptyDescription>
+                                            </EmptyHeader>
+                                        </EmptyContent>
+                                    </Empty>
+                                </TableCell>
                             </TableRow>
                             <TableRow v-for="village in villages.data" :key="village.id">
                                 <TableCell>{{ village.region?.name || '-' }}</TableCell>

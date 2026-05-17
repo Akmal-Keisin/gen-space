@@ -24,4 +24,6 @@ return [
             'language' => 'Bahasa',
         ],
     ],
+    'no_data' => 'Data tidak ditemukan',
+    'no_data_description' => 'Kami tidak dapat menemukan hasil apa pun. Coba sesuaikan pencarian atau filter Anda.',
 ];
