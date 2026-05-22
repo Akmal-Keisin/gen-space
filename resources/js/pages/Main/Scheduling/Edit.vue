@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
 
@@ -67,6 +67,13 @@ const props = defineProps<{
 }>();
 
 const { __ } = useTrans();
+const page = usePage();
+const user = computed(() => (page.props.auth as any)?.user);
+
+const initialManageableType = props.schedule.data.manageable_type || user.value?.manageable_type || '';
+const initialRegionId = props.scoping.region_id || (props.regions.length === 1 ? props.regions[0].id : '');
+const initialVillageId = props.scoping.village_id || (props.villages.length === 1 ? props.villages[0].id : '');
+const initialGroupId = props.scoping.group_id || (props.groups.length === 1 ? props.groups[0].id : '');
 
 const form = useForm({
     name: props.schedule.data.name,
@@ -75,10 +82,27 @@ const form = useForm({
     clock_in: props.schedule.data.clock_in,
     clock_out: props.schedule.data.clock_out,
     user_categories: props.schedule.data.user_categories,
-    manageable_type: props.schedule.data.manageable_type || '',
-    region_id: props.scoping.region_id || '',
-    village_id: props.scoping.village_id || '',
-    group_id: props.scoping.group_id || '',
+    manageable_type: initialManageableType,
+    region_id: initialRegionId as any,
+    village_id: initialVillageId as any,
+    group_id: initialGroupId as any,
+});
+
+const filteredManageableTypes = computed(() => {
+    const userVal = user.value;
+    if (!userVal) return [];
+    if (!userVal.manageable_type) return props.manageableTypes;
+
+    if (userVal.manageable_type === 'region') {
+        return props.manageableTypes.filter(t => ['region', 'village', 'group'].includes(t.value));
+    }
+    if (userVal.manageable_type === 'village') {
+        return props.manageableTypes.filter(t => ['village', 'group'].includes(t.value));
+    }
+    if (userVal.manageable_type === 'group') {
+        return props.manageableTypes.filter(t => ['group'].includes(t.value));
+    }
+    return [];
 });
 
 function submit() {
@@ -202,14 +226,15 @@ watch(() => form.village_id, (newVal, oldVal) => {
 
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="manageable_type">Scope</Label>
+                                <Label for="manageable_type">Scope <span v-if="!!$page.props.auth.user?.manageable_type" class="text-destructive">*</span></Label>
                                 <select
                                     id="manageable_type"
                                     v-model="form.manageable_type"
                                     class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                    :required="!!$page.props.auth.user?.manageable_type"
                                 >
-                                    <option value="">Global (No Scope)</option>
-                                    <option v-for="type in manageableTypes" :key="type.value" :value="type.value">
+                                    <option v-if="!$page.props.auth.user?.manageable_type" value="">Global (No Scope)</option>
+                                    <option v-for="type in filteredManageableTypes" :key="type.value" :value="type.value">
                                         {{ type.label }}
                                     </option>
                                 </select>

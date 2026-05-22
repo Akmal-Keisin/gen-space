@@ -24,6 +24,7 @@ interface Region {
 interface Village {
     id: number;
     name: string;
+    region_id: number;
 }
 
 interface Group {
@@ -69,6 +70,13 @@ function toggleRole(roleId: number) {
     }
 }
 
+const filteredVillages = computed(() => {
+    if (!props.villages) return [] as { id: number; name: string; region_id: number }[];
+    if (!form.region_id) return props.villages;
+    const regionId = Number(form.region_id);
+    return props.villages.filter((v) => v.region_id === regionId);
+});
+
 const filteredGroups = computed(() => {
     if (!props.groups) return [] as { id: number; name: string; village_id: number }[];
     if (!form.village_id) return props.groups;
@@ -86,11 +94,17 @@ watch(
 );
 
 watch(
+    () => form.region_id,
+    () => {
+        form.village_id = '' as any;
+        form.group_id = '' as any;
+    },
+);
+
+watch(
     () => form.village_id,
     () => {
-        if (!props.groups.find((v) => v.village_id === Number(form.village_id))) {
-            form.group_id = '' as any;
-        }
+        form.group_id = '' as any;
     },
 );
 
@@ -184,6 +198,22 @@ function submit() {
                             </div>
 
                             <div class="grid gap-2" v-if="form.manageable_type == 'village' || form.manageable_type == 'group'">
+                                <Label for="region_id">{{ __('admin.label_layer_region') }} <span class="text-destructive">*</span></Label>
+                                <select
+                                    id="region_id"
+                                    v-model="form.region_id"
+                                    class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+                                    required
+                                    :aria-invalid="!!form.errors.region_id"
+                                >
+                                    <option value="">{{ __('admin.placeholder_assign_regions') }}</option>
+                                    <option v-for="region in regions" :key="region.id" :value="region.id">
+                                        {{ region.name }}
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="grid gap-2" v-if="(form.manageable_type == 'village' || form.manageable_type == 'group') && form.region_id">
                                 <Label for="village_id">{{ __('admin.label_layer_village') }} <span class="text-destructive">*</span></Label>
                                 <select
                                     id="village_id"
@@ -193,14 +223,14 @@ function submit() {
                                     :aria-invalid="!!form.errors.village_id"
                                 >
                                     <option value="">{{ __('admin.placeholder_assign_villages') }}</option>
-                                    <option v-for="village in villages" :key="village.id" :value="village.id">
+                                    <option v-for="village in filteredVillages" :key="village.id" :value="village.id">
                                         {{ village.name }}
                                     </option>
                                 </select>
                                 <InputError :message="form.errors.village_id" />
                             </div>
 
-                            <div class="grid gap-2" v-if="form.manageable_type == 'group'">
+                            <div class="grid gap-2" v-if="form.manageable_type == 'group' && form.village_id">
                                 <Label for="group_id">Group <span class="text-destructive">*</span></Label>
                                 <select
                                     id="group_id"

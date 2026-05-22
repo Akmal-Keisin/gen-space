@@ -43,7 +43,7 @@ class ViewAdminController extends Controller
     {
         $roles = Role::orderBy('name')->get(['id', 'name']);
         $regions = Region::orderBy('name')->get(['id', 'name']);
-        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $villages = Village::orderBy('name')->get(['id', 'name', 'region_id']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $manageable_types = ManageableType::list();
 
@@ -61,7 +61,7 @@ class ViewAdminController extends Controller
         $admin->load('roles');
         $roles = Role::orderBy('name')->get(['id', 'name']);
         $regions = Region::orderBy('name')->get(['id', 'name']);
-        $villages = Village::orderBy('name')->get(['id', 'name']);
+        $villages = Village::orderBy('name')->get(['id', 'name', 'region_id']);
         $groups = Group::orderBy('name')->get(['id', 'name', 'village_id']);
         $ManageableTypes = ManageableType::list();
 
