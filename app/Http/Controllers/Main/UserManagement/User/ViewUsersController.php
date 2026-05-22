@@ -10,6 +10,7 @@ use App\Models\Region;
 use App\Models\User;
 use App\Models\Village;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -26,7 +27,7 @@ class ViewUsersController extends Controller
         $search = $request->input('search');
 
         $users = User::with(['group', 'group.village'])
-            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%")
+            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%")
                 ->orWhere('phone_number', 'like', "%{$search}%"))
             ->latest('id')
             ->paginate(15)
@@ -216,7 +217,7 @@ class ViewUsersController extends Controller
             ['Field Validations:'],
             ['- Gender: male or female'],
             ['- Date of Birth: Format YYYY-MM-DD (e.g., 2000-01-15)'],
-            ['- Year Fields: Between 1950 and '.(date('Y') + 1)],
+            ['- Year Fields: Between 1950 and ' . (date('Y') + 1)],
             ['- Is SMK: yes/no or true/false'],
             ['- Senior High Status: enrolled, graduated, or dropped'],
             ['- College Status: enrolled, leave, graduated, or dropped'],
@@ -259,7 +260,7 @@ class ViewUsersController extends Controller
 
         // Create response
         $writer = new Xlsx($spreadsheet);
-        $fileName = 'users_import_template_'.date('Y-m-d').'.xlsx';
+        $fileName = 'users_import_template_' . date('Y-m-d') . '.xlsx';
 
         return response()->streamDownload(function () use ($writer) {
             $writer->save('php://output');

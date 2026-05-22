@@ -37,20 +37,19 @@ class RegionScope implements Scope
 
         // Village Admin can only see their parent region
         if ($admin->manageable_type === ManageableType::VILLAGE['value']) {
-            $builder->whereHas('villages', fn ($query) => $query->where('id', $admin->manageable_id));
+            $builder->whereHas('villages', fn($query) => $query->where('id', $admin->manageable_id));
 
             return;
         }
 
         // Group Admin can only see their parent region
         if ($admin->manageable_type === ManageableType::GROUP['value']) {
-            $builder->whereHas('villages.groups', fn ($query) => $query->where('id', $admin->manageable_id));
+            $builder->whereHas('villages.groups', fn($query) => $query->where('id', $admin->manageable_id));
 
             return;
         }
 
         // Other roles cannot see any region
         $builder->whereRaw('1 = 0');
-
     }
 }

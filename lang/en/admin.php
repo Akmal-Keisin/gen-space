@@ -36,18 +36,12 @@ return [
     'placeholder_new_password_confirmation' => 'Confirm new password',
 
     // Region Management
-    'label_manageable_type' => 'Region Layer',
+    'label_manageable_type' => 'Level',
     'placeholder_manageable_type' => 'Select layer to assign',
     'label_layer_global' => 'Global (All Regions)',
-    'label_layer_province' => 'Province Level',
-    'label_layer_regency' => 'Regency Level',
-    'label_layer_region' => 'Region (Kecamatan) Level',
+    'label_layer_region' => 'Region (Daerah) Level',
     'label_layer_village' => 'Village (Desa) Level',
 
-    'label_assign_provinces' => 'Assign Provinces',
-    'placeholder_assign_provinces' => 'Select provinces',
-    'label_assign_regencies' => 'Assign Regencies',
-    'placeholder_assign_regencies' => 'Select regencies',
     'label_assign_regions' => 'Assign Regions',
     'placeholder_assign_regions' => 'Select regions',
     'label_assign_villages' => 'Assign Villages',

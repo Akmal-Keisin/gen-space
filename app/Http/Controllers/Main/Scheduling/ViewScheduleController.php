@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Main\Scheduling;
 
+use App\Constant\ManageableType;
 use App\Constant\UserCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ScheduleResource;

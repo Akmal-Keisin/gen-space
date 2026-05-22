@@ -28,6 +28,19 @@ class UserScope implements Scope
             return;
         }
 
+        // Region Admin can only see their region
+        if ($admin->manageable_type === ManageableType::REGION['value']) {
+            $builder->whereHas('group', function ($query) use ($admin) {
+                $query->whereHas('village', function ($query) use ($admin) {
+                    $query->whereHas('region', function ($query) use ($admin) {
+                        $query->where('id', $admin->manageable_id);
+                    });
+                });
+            });
+
+            return;
+        }
+
         // Village Admin can only see their village
         if ($admin->manageable_type === ManageableType::VILLAGE['value']) {
             $builder->whereHas('group', function ($query) use ($admin) {
@@ -50,6 +63,5 @@ class UserScope implements Scope
 
         // Other roles cannot see any village
         $builder->whereRaw('1 = 0');
-
     }
 }
