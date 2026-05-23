@@ -34,235 +34,236 @@ erDiagram
 ### `users`
 Represents the main application users/members.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `group_id` | `bigint unsigned` | Yes | Foreign (Index) | Reference to `groups.id` (on delete cascade) |
-| `category` | `enum('pre-teenager', 'teenager', 'adult')` | Yes | - | Category designation for the user |
-| `name` | `string` | No | - | Full name of user (for authentication/display) |
-| `phone_number` | `string` | No | Unique | User's phone number |
-| `password` | `string` | No | - | Hashed password |
-| `remember_token` | `string(100)` | Yes | - | Laravel session persistence token |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column           | Type                                        | Nullable |   Key / Index   | Description                                                 |
+| :--------------- | :------------------------------------------ | :------: | :-------------: | :---------------------------------------------------------- |
+| `id`             | `bigint unsigned`                           |    No    |     Primary     | Unique identifier                                           |
+| `uuid`           | `uuid`                                      |    No    |     Unique      | Unique identifier for authentication and QR code generation |
+| `group_id`       | `bigint unsigned`                           |   Yes    | Foreign (Index) | Reference to `groups.id` (on delete cascade)                |
+| `category`       | `enum('pre-teenager', 'teenager', 'adult')` |   Yes    |        -        | Category designation for the user                           |
+| `name`           | `string`                                    |    No    |        -        | Full name of user (for authentication/display)              |
+| `phone_number`   | `string`                                    |    No    |     Unique      | User's phone number                                         |
+| `password`       | `string`                                    |    No    |        -        | Hashed password                                             |
+| `remember_token` | `string(100)`                               |   Yes    |        -        | Laravel session persistence token                           |
+| `created_at`     | `timestamp with time zone`                  |   Yes    |        -        | Record creation timestamp                                   |
+| `updated_at`     | `timestamp with time zone`                  |   Yes    |        -        | Record update timestamp                                     |
 
 ---
 
 ### `admins`
 Represents administrative accounts with potential scoped regional permissions.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `name` | `string` | No | - | Display name of the administrator |
-| `username` | `string` | No | Unique | Login credential username |
-| `password` | `string` | No | - | Hashed password |
-| `is_region_admin` | `boolean` | No | - | Flag indicating regional administrative scope (default: `false`) |
-| `manageable_id` | `bigint unsigned` | Yes | - | ID of the polymorphic entity managed (e.g., `regions.id`) |
-| `manageable_type` | `string` | Yes | - | Class type of the polymorphic entity managed |
-| `remember_token` | `string(100)` | Yes | - | Laravel session persistence token |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column            | Type                       | Nullable | Key / Index | Description                                                      |
+| :---------------- | :------------------------- | :------: | :---------: | :--------------------------------------------------------------- |
+| `id`              | `bigint unsigned`          |    No    |   Primary   | Unique identifier                                                |
+| `name`            | `string`                   |    No    |      -      | Display name of the administrator                                |
+| `username`        | `string`                   |    No    |   Unique    | Login credential username                                        |
+| `password`        | `string`                   |    No    |      -      | Hashed password                                                  |
+| `is_region_admin` | `boolean`                  |    No    |      -      | Flag indicating regional administrative scope (default: `false`) |
+| `manageable_id`   | `bigint unsigned`          |   Yes    |      -      | ID of the polymorphic entity managed (e.g., `regions.id`)        |
+| `manageable_type` | `string`                   |   Yes    |      -      | Class type of the polymorphic entity managed                     |
+| `remember_token`  | `string(100)`              |   Yes    |      -      | Laravel session persistence token                                |
+| `created_at`      | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp                                        |
+| `updated_at`      | `timestamp with time zone` |   Yes    |      -      | Record update timestamp                                          |
 
 ---
 
 ### `regions`
 Geographical or administrative regions. Re-created dynamically in migration updates.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `name` | `string` | No | - | Name of the region |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
-| `deleted_at` | `timestamp with time zone` | Yes | - | Soft deletion timestamp |
+| Column       | Type                       | Nullable | Key / Index | Description               |
+| :----------- | :------------------------- | :------: | :---------: | :------------------------ |
+| `id`         | `bigint unsigned`          |    No    |   Primary   | Unique identifier         |
+| `name`       | `string`                   |    No    |      -      | Name of the region        |
+| `created_at` | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp |
+| `updated_at` | `timestamp with time zone` |   Yes    |      -      | Record update timestamp   |
+| `deleted_at` | `timestamp with time zone` |   Yes    |      -      | Soft deletion timestamp   |
 
 ---
 
 ### `villages`
 Sub-geographical divisions belonging to regions.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `region_id` | `bigint unsigned` | No | Foreign | Reference to `regions.id` (on delete cascade) |
-| `name` | `string` | No | - | Name of the village |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
-| `deleted_at` | `timestamp with time zone` | Yes | - | Soft deletion timestamp |
+| Column       | Type                       | Nullable | Key / Index | Description                                   |
+| :----------- | :------------------------- | :------: | :---------: | :-------------------------------------------- |
+| `id`         | `bigint unsigned`          |    No    |   Primary   | Unique identifier                             |
+| `region_id`  | `bigint unsigned`          |    No    |   Foreign   | Reference to `regions.id` (on delete cascade) |
+| `name`       | `string`                   |    No    |      -      | Name of the village                           |
+| `created_at` | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp                     |
+| `updated_at` | `timestamp with time zone` |   Yes    |      -      | Record update timestamp                       |
+| `deleted_at` | `timestamp with time zone` |   Yes    |      -      | Soft deletion timestamp                       |
 
 ---
 
 ### `groups`
 Sub-divisions of villages used for user grouping.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `village_id` | `bigint unsigned` | No | Foreign | Reference to `villages.id` (on delete cascade) |
-| `name` | `string` | No | - | Name of the group |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
-| `deleted_at` | `timestamp with time zone` | Yes | - | Soft deletion timestamp |
+| Column       | Type                       | Nullable | Key / Index | Description                                    |
+| :----------- | :------------------------- | :------: | :---------: | :--------------------------------------------- |
+| `id`         | `bigint unsigned`          |    No    |   Primary   | Unique identifier                              |
+| `village_id` | `bigint unsigned`          |    No    |   Foreign   | Reference to `villages.id` (on delete cascade) |
+| `name`       | `string`                   |    No    |      -      | Name of the group                              |
+| `created_at` | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp                      |
+| `updated_at` | `timestamp with time zone` |   Yes    |      -      | Record update timestamp                        |
+| `deleted_at` | `timestamp with time zone` |   Yes    |      -      | Soft deletion timestamp                        |
 
 ---
 
 ### `user_bio_data`
 Personal details and background profile of each user.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `profile_photo_path`| `string(2048)` | Yes | - | S3/Local path to profile photo |
-| `full_name` | `string` | Yes | - | Full legal name |
-| `phone_number` | `string` | Yes | - | Secondary phone/contact number |
-| `nickname` | `string` | Yes | - | Familiar name |
-| `birth_city` | `string` | Yes | - | Birthplace city |
-| `date_of_birth` | `date` | Yes | - | Date of birth |
-| `gender` | `enum('male', 'female')`| Yes | - | Gender classification |
-| `talent` | `text` | Yes | - | Profile talents description |
-| `interests` | `text` | Yes | - | Profile interests description |
-| `father_name` | `string` | Yes | - | Father's full name |
-| `father_phone` | `string` | Yes | - | Father's contact number |
-| `mother_name` | `string` | Yes | - | Mother's full name |
-| `mother_phone` | `string` | Yes | - | Mother's contact number |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column               | Type                       | Nullable |   Key / Index   | Description                                 |
+| :------------------- | :------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`                 | `bigint unsigned`          |    No    |     Primary     | Unique identifier                           |
+| `user_id`            | `bigint unsigned`          |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `profile_photo_path` | `string(2048)`             |   Yes    |        -        | S3/Local path to profile photo              |
+| `full_name`          | `string`                   |   Yes    |        -        | Full legal name                             |
+| `phone_number`       | `string`                   |   Yes    |        -        | Secondary phone/contact number              |
+| `nickname`           | `string`                   |   Yes    |        -        | Familiar name                               |
+| `birth_city`         | `string`                   |   Yes    |        -        | Birthplace city                             |
+| `date_of_birth`      | `date`                     |   Yes    |        -        | Date of birth                               |
+| `gender`             | `enum('male', 'female')`   |   Yes    |        -        | Gender classification                       |
+| `talent`             | `text`                     |   Yes    |        -        | Profile talents description                 |
+| `interests`          | `text`                     |   Yes    |        -        | Profile interests description               |
+| `father_name`        | `string`                   |   Yes    |        -        | Father's full name                          |
+| `father_phone`       | `string`                   |   Yes    |        -        | Father's contact number                     |
+| `mother_name`        | `string`                   |   Yes    |        -        | Mother's full name                          |
+| `mother_phone`       | `string`                   |   Yes    |        -        | Mother's contact number                     |
+| `created_at`         | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`         | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_foreigner_data`
 Geographical address details for users (re-scoped as plain text storage to support non-normalized input).
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `province` | `string` | Yes | - | Foreign province text |
-| `regency` | `string` | Yes | - | Foreign regency text |
-| `region` | `string` | Yes | - | Foreign sub-district/region text |
-| `village` | `string` | Yes | - | Foreign village/ward text |
-| `group` | `string` | Yes | - | Foreign group name text |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column       | Type                       | Nullable |   Key / Index   | Description                                 |
+| :----------- | :------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`         | `bigint unsigned`          |    No    |     Primary     | Unique identifier                           |
+| `user_id`    | `bigint unsigned`          |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `province`   | `string`                   |   Yes    |        -        | Foreign province text                       |
+| `regency`    | `string`                   |   Yes    |        -        | Foreign regency text                        |
+| `region`     | `string`                   |   Yes    |        -        | Foreign sub-district/region text            |
+| `village`    | `string`                   |   Yes    |        -        | Foreign village/ward text                   |
+| `group`      | `string`                   |   Yes    |        -        | Foreign group name text                     |
+| `created_at` | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at` | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_education_elementary`
 Elementary school educational background of users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `name` | `string` | Yes | - | Name of the elementary school |
-| `address` | `string` | Yes | - | School address |
-| `year_entered` | `smallint unsigned` | Yes | - | Year the user started studying |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column         | Type                       | Nullable |   Key / Index   | Description                                 |
+| :------------- | :------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`           | `bigint unsigned`          |    No    |     Primary     | Unique identifier                           |
+| `user_id`      | `bigint unsigned`          |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `name`         | `string`                   |   Yes    |        -        | Name of the elementary school               |
+| `address`      | `string`                   |   Yes    |        -        | School address                              |
+| `year_entered` | `smallint unsigned`        |   Yes    |        -        | Year the user started studying              |
+| `created_at`   | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`   | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_education_junior_high`
 Junior high school educational background of users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `name` | `string` | Yes | - | Name of the junior high school |
-| `address` | `string` | Yes | - | School address |
-| `year_entered` | `smallint unsigned` | Yes | - | Year the user started studying |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column         | Type                       | Nullable |   Key / Index   | Description                                 |
+| :------------- | :------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`           | `bigint unsigned`          |    No    |     Primary     | Unique identifier                           |
+| `user_id`      | `bigint unsigned`          |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `name`         | `string`                   |   Yes    |        -        | Name of the junior high school              |
+| `address`      | `string`                   |   Yes    |        -        | School address                              |
+| `year_entered` | `smallint unsigned`        |   Yes    |        -        | Year the user started studying              |
+| `created_at`   | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`   | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_education_senior_high`
 Senior high/vocational school educational background of users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `name` | `string` | Yes | - | Name of the high school |
-| `address` | `string` | Yes | - | School address |
-| `is_smk` | `boolean` | Yes | - | Flag indicating vocational school status |
-| `smk_major` | `string` | Yes | - | Vocational major (e.g., Computer Science) |
-| `year_entered` | `smallint unsigned` | Yes | - | Year the user started studying |
-| `status` | `enum('enrolled', 'graduated', 'dropped')` | Yes | - | Graduation/enrollment status |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column         | Type                                       | Nullable |   Key / Index   | Description                                 |
+| :------------- | :----------------------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`           | `bigint unsigned`                          |    No    |     Primary     | Unique identifier                           |
+| `user_id`      | `bigint unsigned`                          |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `name`         | `string`                                   |   Yes    |        -        | Name of the high school                     |
+| `address`      | `string`                                   |   Yes    |        -        | School address                              |
+| `is_smk`       | `boolean`                                  |   Yes    |        -        | Flag indicating vocational school status    |
+| `smk_major`    | `string`                                   |   Yes    |        -        | Vocational major (e.g., Computer Science)   |
+| `year_entered` | `smallint unsigned`                        |   Yes    |        -        | Year the user started studying              |
+| `status`       | `enum('enrolled', 'graduated', 'dropped')` |   Yes    |        -        | Graduation/enrollment status                |
+| `created_at`   | `timestamp with time zone`                 |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`   | `timestamp with time zone`                 |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_education_college`
 Higher education background of users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `name` | `string` | Yes | - | Name of the university / college |
-| `faculty` | `string` | Yes | - | Faculty name |
-| `study_program` | `string` | Yes | - | Major/Study program |
-| `year_entered` | `smallint unsigned` | Yes | - | Year the user entered college |
-| `semester` | `tinyint unsigned` | Yes | - | Active semester number |
-| `status` | `enum('enrolled', 'leave', 'graduated', 'dropped')` | Yes | - | Academic enrollment status |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column          | Type                                                | Nullable |   Key / Index   | Description                                 |
+| :-------------- | :-------------------------------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`            | `bigint unsigned`                                   |    No    |     Primary     | Unique identifier                           |
+| `user_id`       | `bigint unsigned`                                   |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `name`          | `string`                                            |   Yes    |        -        | Name of the university / college            |
+| `faculty`       | `string`                                            |   Yes    |        -        | Faculty name                                |
+| `study_program` | `string`                                            |   Yes    |        -        | Major/Study program                         |
+| `year_entered`  | `smallint unsigned`                                 |   Yes    |        -        | Year the user entered college               |
+| `semester`      | `tinyint unsigned`                                  |   Yes    |        -        | Active semester number                      |
+| `status`        | `enum('enrolled', 'leave', 'graduated', 'dropped')` |   Yes    |        -        | Academic enrollment status                  |
+| `created_at`    | `timestamp with time zone`                          |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`    | `timestamp with time zone`                          |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_job_data`
 Employment and professional details of users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `employment_status`| `enum('working', 'open_to_work', 'not_working')` | Yes | - | Core employment classification |
-| `employment_type` | `enum('full_time', 'freelance', 'part_time', 'contract', 'volunteer', 'internship')` | Yes | - | Contract type |
-| `job_title` | `string` | Yes | - | Job role or title |
-| `address` | `string` | Yes | - | Work address / company address |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column              | Type                                                                                 | Nullable |   Key / Index   | Description                                 |
+| :------------------ | :----------------------------------------------------------------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`                | `bigint unsigned`                                                                    |    No    |     Primary     | Unique identifier                           |
+| `user_id`           | `bigint unsigned`                                                                    |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `employment_status` | `enum('working', 'open_to_work', 'not_working')`                                     |   Yes    |        -        | Core employment classification              |
+| `employment_type`   | `enum('full_time', 'freelance', 'part_time', 'contract', 'volunteer', 'internship')` |   Yes    |        -        | Contract type                               |
+| `job_title`         | `string`                                                                             |   Yes    |        -        | Job role or title                           |
+| `address`           | `string`                                                                             |   Yes    |        -        | Work address / company address              |
+| `created_at`        | `timestamp with time zone`                                                           |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`        | `timestamp with time zone`                                                           |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `user_marriage_data`
 Marriage plans and matching criteria for users.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `user_id` | `bigint unsigned` | No | Unique, Foreign | Reference to `users.id` (on delete cascade) |
-| `status` | `enum('ready_to_marry', 'not_ready', 'open_to_guidance')` | Yes | - | Marriage readiness status |
-| `candidate_criteria`| `text` | Yes | - | User's preferred criteria for a partner |
-| `target_marriage_age`| `tinyint unsigned` | Yes | - | Target age for marriage |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
+| Column                | Type                                                      | Nullable |   Key / Index   | Description                                 |
+| :-------------------- | :-------------------------------------------------------- | :------: | :-------------: | :------------------------------------------ |
+| `id`                  | `bigint unsigned`                                         |    No    |     Primary     | Unique identifier                           |
+| `user_id`             | `bigint unsigned`                                         |    No    | Unique, Foreign | Reference to `users.id` (on delete cascade) |
+| `status`              | `enum('ready_to_marry', 'not_ready', 'open_to_guidance')` |   Yes    |        -        | Marriage readiness status                   |
+| `candidate_criteria`  | `text`                                                    |   Yes    |        -        | User's preferred criteria for a partner     |
+| `target_marriage_age` | `tinyint unsigned`                                        |   Yes    |        -        | Target age for marriage                     |
+| `created_at`          | `timestamp with time zone`                                |   Yes    |        -        | Record creation timestamp                   |
+| `updated_at`          | `timestamp with time zone`                                |   Yes    |        -        | Record update timestamp                     |
 
 ---
 
 ### `schedules`
 Represents schedules with potential polymorphic regional scope.
 
-| Column | Type | Nullable | Key / Index | Description |
-| :--- | :--- | :---: | :---: | :--- |
-| `id` | `bigint unsigned` | No | Primary | Unique identifier |
-| `name` | `string` | No | - | Name of the scheduled event |
-| `date` | `date` | No | - | Event date |
-| `open_gate_at` | `time` | No | - | Gateway opening time |
-| `clock_in` | `time` | No | - | Event start/clock-in time limit |
-| `clock_out` | `time` | No | - | Event finish/clock-out time limit |
-| `user_categories` | `jsonb` | No | - | Targets specific user category enums |
-| `manageable_id` | `bigint unsigned` | Yes | - | ID of the polymorphic entity managing schedule (e.g., `regions.id`) |
-| `manageable_type` | `string` | Yes | - | Class type of the polymorphic entity managing schedule |
-| `created_at` | `timestamp with time zone` | Yes | - | Record creation timestamp |
-| `updated_at` | `timestamp with time zone` | Yes | - | Record update timestamp |
-| `deleted_at` | `timestamp with time zone` | Yes | - | Soft deletion timestamp |
+| Column            | Type                       | Nullable | Key / Index | Description                                                         |
+| :---------------- | :------------------------- | :------: | :---------: | :------------------------------------------------------------------ |
+| `id`              | `bigint unsigned`          |    No    |   Primary   | Unique identifier                                                   |
+| `name`            | `string`                   |    No    |      -      | Name of the scheduled event                                         |
+| `date`            | `date`                     |    No    |      -      | Event date                                                          |
+| `open_gate_at`    | `time`                     |    No    |      -      | Gateway opening time                                                |
+| `clock_in`        | `time`                     |    No    |      -      | Event start/clock-in time limit                                     |
+| `clock_out`       | `time`                     |    No    |      -      | Event finish/clock-out time limit                                   |
+| `user_categories` | `jsonb`                    |    No    |      -      | Targets specific user category enums                                |
+| `manageable_id`   | `bigint unsigned`          |   Yes    |      -      | ID of the polymorphic entity managing schedule (e.g., `regions.id`) |
+| `manageable_type` | `string`                   |   Yes    |      -      | Class type of the polymorphic entity managing schedule              |
+| `created_at`      | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp                                           |
+| `updated_at`      | `timestamp with time zone` |   Yes    |      -      | Record update timestamp                                             |
+| `deleted_at`      | `timestamp with time zone` |   Yes    |      -      | Soft deletion timestamp                                             |
 
 ---
 

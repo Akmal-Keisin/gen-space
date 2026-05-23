@@ -30,6 +30,7 @@ Core fields stored in the `users` table:
 
 | Field | Description |
 |---|---|
+| `uuid` | Unique identifier (automatically generated on model creation, used for secure frontend QR code representation) |
 | `name` | Display name for authentication/admin use |
 | `phone_number` | Unique login credential (used as username for web guard) |
 | `password` | Hashed password |
