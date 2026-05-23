@@ -6,18 +6,18 @@ export function useTrans() {
     /**
      * Translate the given key.
      */
-    const __ = (key: string, replacements: Record<string, string | number> = {}) => {
+    const __ = (key: string, replacements: Record<string, string | number> = {}): string => {
         const translations = (props.translations as Record<string, any>) || {};
         
         // Get translation using dot notation
-        let translation = key.split('.').reduce((t, i) => t?.[i], translations) || key;
+        let translation = key.split('.').reduce((t: any, i) => t?.[i], translations) as string || key;
 
         // Apply replacements
         Object.keys(replacements).forEach((r) => {
-            translation = translation.toString().replace(`:${r}`, replacements[r].toString());
+            translation = String(translation).replace(`:${r}`, String(replacements[r]));
         });
 
-        return translation;
+        return String(translation);
     };
 
     return { __ };

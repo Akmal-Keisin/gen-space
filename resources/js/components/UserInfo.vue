@@ -22,7 +22,10 @@ const showAvatar = computed(() => props.user.avatar && props.user.avatar !== '')
 <template>
     <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
         <AvatarImage v-if="showAvatar" :src="user.avatar!" :alt="user.name" />
-        <AvatarFallback class="rounded-lg text-black dark:text-white">
+        <AvatarFallback
+            class="rounded-lg text-white text-xs font-bold"
+            style="background: linear-gradient(135deg, hsl(162 72% 32%), hsl(176 60% 42%))"
+        >
             {{ getInitials(user.name) }}
         </AvatarFallback>
     </Avatar>

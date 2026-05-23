@@ -1,4 +1,4 @@
-# NS Project - Community Management System
+# Gen Space - Generus Management System
 
 A Laravel-based community and organization management system with comprehensive user profile tracking, including biographical, educational, occupational, and marital data.
 
