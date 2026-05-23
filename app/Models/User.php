@@ -29,6 +29,7 @@ class User extends Authenticatable
         'password',
         'group_id',
         'category',
+        'uuid',
     ];
 
     /**
@@ -56,6 +57,12 @@ class User extends Authenticatable
     public static function booted(): void
     {
         static::addGlobalScope(new UserScope);
+
+        static::creating(function (User $user) {
+            if (empty($user->uuid)) {
+                $user->uuid = (string) \Illuminate\Support\Str::uuid();
+            }
+        });
     }
 
     // Relations
