@@ -6,7 +6,7 @@ import { Link } from '@inertiajs/vue3';
 
 import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { useTrans } from '@/composables/useTrans';
-import { CalendarDays, KeyRound, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
+import { CalendarDays, KeyRound, LayoutDashboard, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { route } from 'ziggy-js';
 import NavMain from '../nav/NavMain.vue';
@@ -20,6 +20,12 @@ const { __ } = useTrans();
 
 const data = computed(() => ({
     navMain: [
+        {
+            title: __('dashboard.title') as string,
+            icon: LayoutDashboard,
+            url: route('dashboard'),
+            isActive: true,
+        },
         {
             title: __('common.sidebar.regional_data') as string,
             url: '#',
@@ -41,12 +47,6 @@ const data = computed(() => ({
             title: __('common.sidebar.scheduling') as string,
             icon: CalendarDays,
             url: route('scheduling.index'),
-            isActive: true,
-        },
-        {
-            title: __('attendance.title') as string,
-            icon: CalendarDays, // Or a different icon like Scan/Clock
-            url: route('attendance.index'),
             isActive: true,
         },
     ],
