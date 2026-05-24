@@ -8,9 +8,9 @@ export function useTrans() {
      */
     const __ = (key: string, replacements: Record<string, string | number> = {}): string => {
         const translations = (props.translations as Record<string, any>) || {};
-        
+
         // Get translation using dot notation
-        let translation = key.split('.').reduce((t: any, i) => t?.[i], translations) as string || key;
+        let translation = (key.split('.').reduce((t: any, i) => t?.[i], translations) as string) || key;
 
         // Apply replacements
         Object.keys(replacements).forEach((r) => {

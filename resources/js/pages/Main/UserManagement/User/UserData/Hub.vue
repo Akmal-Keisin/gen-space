@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Briefcase, Globe, GraduationCap, Heart, User } from 'lucide-vue-next';
 import { computed } from 'vue';

@@ -3,15 +3,14 @@
 namespace App\Services;
 
 use App\Models\Admin;
-use App\Models\Region;
-use App\Models\Village;
-use App\Models\Group;
-use App\Models\User;
-use App\Models\Schedule;
 use App\Models\Attendance;
 use App\Models\AttendanceUser;
+use App\Models\Group;
+use App\Models\Region;
+use App\Models\Schedule;
+use App\Models\User;
+use App\Models\Village;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 class DashboardService
 {
@@ -188,7 +187,7 @@ class DashboardService
                         (int) ($statusCounts['late'] ?? 0),
                         (int) ($statusCounts['pending'] ?? 0),
                     ],
-                ]
+                ],
             ],
         ];
     }
@@ -214,7 +213,7 @@ class DashboardService
                         (int) ($categoryCounts['teenager'] ?? 0),
                         (int) ($categoryCounts['adult'] ?? 0),
                     ],
-                ]
+                ],
             ],
         ];
     }
@@ -233,6 +232,7 @@ class DashboardService
             ->map(function ($schedule) {
                 // Add human readable manageable entity label
                 $schedule->scope_name = $schedule->manageable ? $schedule->manageable->name : 'N/A';
+
                 return $schedule;
             });
     }
@@ -250,6 +250,7 @@ class DashboardService
             ->get()
             ->map(function ($row) {
                 $row->rate = $row->total_records > 0 ? round(($row->attended_records / $row->total_records) * 100, 1) : 0;
+
                 return $row;
             })
             ->sortByDesc('rate')

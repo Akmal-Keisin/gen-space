@@ -4,6 +4,9 @@ namespace App\Http\Requests\Main\Scheduling;
 
 use App\Constant\ManageableType;
 use App\Constant\UserCategory;
+use App\Models\Group;
+use App\Models\Village;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,7 +23,7 @@ class StoreScheduleRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -40,11 +43,11 @@ class StoreScheduleRequest extends FormRequest
                 function ($attribute, $value, $fail) use ($user) {
                     if ($user?->manageable_type) {
                         if ($user->manageable_type === 'region') {
-                            if (!in_array($value, ['region', 'village', 'group'])) {
+                            if (! in_array($value, ['region', 'village', 'group'])) {
                                 $fail('You are not authorized to select this scope.');
                             }
                         } elseif ($user->manageable_type === 'village') {
-                            if (!in_array($value, ['village', 'group'])) {
+                            if (! in_array($value, ['village', 'group'])) {
                                 $fail('You are not authorized to select this scope.');
                             }
                         } elseif ($user->manageable_type === 'group') {
@@ -53,10 +56,10 @@ class StoreScheduleRequest extends FormRequest
                             }
                         }
                     }
-                }
+                },
             ],
             'region_id' => [
-                Rule::requiredIf(fn() => in_array($this->manageable_type, ['region', 'village', 'group'])),
+                Rule::requiredIf(fn () => in_array($this->manageable_type, ['region', 'village', 'group'])),
                 'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {
@@ -65,13 +68,13 @@ class StoreScheduleRequest extends FormRequest
                             $fail('You can only select your assigned region.');
                         }
                     } elseif ($user?->manageable_type === 'village') {
-                        $village = \App\Models\Village::find($user->manageable_id);
-                        if (!$village || $value != $village->region_id) {
+                        $village = Village::find($user->manageable_id);
+                        if (! $village || $value != $village->region_id) {
                             $fail('Invalid region selected.');
                         }
                     } elseif ($user?->manageable_type === 'group') {
-                        $group = \App\Models\Group::with('village')->find($user->manageable_id);
-                        if (!$group || !$group->village || $value != $group->village->region_id) {
+                        $group = Group::with('village')->find($user->manageable_id);
+                        if (! $group || ! $group->village || $value != $group->village->region_id) {
                             $fail('Invalid region selected.');
                         }
                     }
@@ -79,7 +82,7 @@ class StoreScheduleRequest extends FormRequest
                 'exists:regions,id',
             ],
             'village_id' => [
-                Rule::requiredIf(fn() => in_array($this->manageable_type, ['village', 'group'])),
+                Rule::requiredIf(fn () => in_array($this->manageable_type, ['village', 'group'])),
                 'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {
@@ -88,8 +91,8 @@ class StoreScheduleRequest extends FormRequest
                             $fail('You can only select your assigned village.');
                         }
                     } elseif ($user?->manageable_type === 'group') {
-                        $group = \App\Models\Group::find($user->manageable_id);
-                        if (!$group || $value != $group->village_id) {
+                        $group = Group::find($user->manageable_id);
+                        if (! $group || $value != $group->village_id) {
                             $fail('Invalid village selected.');
                         }
                     }
@@ -97,7 +100,7 @@ class StoreScheduleRequest extends FormRequest
                 'exists:villages,id',
             ],
             'group_id' => [
-                Rule::requiredIf(fn() => $this->manageable_type === 'group'),
+                Rule::requiredIf(fn () => $this->manageable_type === 'group'),
                 'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {

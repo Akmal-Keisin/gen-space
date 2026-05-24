@@ -4,8 +4,12 @@ namespace Database\Seeders;
 
 use App\Models\Attendance;
 use App\Models\AttendanceUser;
+use App\Models\Group;
+use App\Models\Region;
 use App\Models\Schedule;
 use App\Models\User;
+use App\Models\Village;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class AttendanceSeeder extends Seeder
@@ -27,23 +31,23 @@ class AttendanceSeeder extends Seeder
 
             // Determine users based on manageable
             $usersQuery = User::withoutGlobalScopes();
-            
+
             $manageableClass = $schedule->manageable_type;
             $manageableId = $schedule->manageable_id;
 
-            if ($manageableClass === \App\Models\Region::class) {
+            if ($manageableClass === Region::class) {
                 $usersQuery->whereHas('group.village', function ($q) use ($manageableId) {
                     $q->where('region_id', $manageableId);
                 });
-            } elseif ($manageableClass === \App\Models\Village::class) {
+            } elseif ($manageableClass === Village::class) {
                 $usersQuery->whereHas('group', function ($q) use ($manageableId) {
                     $q->where('village_id', $manageableId);
                 });
-            } elseif ($manageableClass === \App\Models\Group::class) {
+            } elseif ($manageableClass === Group::class) {
                 $usersQuery->where('group_id', $manageableId);
             }
 
-            if (!empty($schedule->user_categories)) {
+            if (! empty($schedule->user_categories)) {
                 $usersQuery->whereIn('category', $schedule->user_categories);
             }
 
@@ -52,10 +56,10 @@ class AttendanceSeeder extends Seeder
             foreach ($users as $user) {
                 $statuses = ['early', 'on-time', 'late', 'pending'];
                 $status = $statuses[array_rand($statuses)];
-                
+
                 $attendedAt = null;
                 if ($status !== 'pending') {
-                    $clockIn = \Carbon\Carbon::parse($schedule->date->format('Y-m-d') . ' ' . $schedule->clock_in);
+                    $clockIn = Carbon::parse($schedule->date->format('Y-m-d').' '.$schedule->clock_in);
                     if ($status === 'early') {
                         $attendedAt = $clockIn->copy()->subMinutes(rand(1, 60));
                     } elseif ($status === 'on-time') {

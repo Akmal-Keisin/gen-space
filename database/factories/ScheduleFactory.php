@@ -2,13 +2,14 @@
 
 namespace Database\Factories;
 
-use App\Models\Region;
-use App\Models\Village;
 use App\Models\Group;
+use App\Models\Region;
+use App\Models\Schedule;
+use App\Models\Village;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Schedule>
+ * @extends Factory<Schedule>
  */
 class ScheduleFactory extends Factory
 {
@@ -21,7 +22,7 @@ class ScheduleFactory extends Factory
         $clockOut = date('H:i', strtotime($clockIn) + $this->faker->numberBetween(1, 4) * 3600);
 
         return [
-            'name' => 'Schedule ' . $this->faker->words(3, true),
+            'name' => 'Schedule '.$this->faker->words(3, true),
             'date' => $this->faker->dateTimeBetween('-1 month', '+1 month')->format('Y-m-d'),
             'clock_in' => $clockIn,
             'clock_out' => $clockOut,

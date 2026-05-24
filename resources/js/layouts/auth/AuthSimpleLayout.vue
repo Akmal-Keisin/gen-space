@@ -9,40 +9,66 @@ defineProps<{
 </script>
 
 <template>
-    <div class="auth-page relative min-h-svh bg-background text-foreground flex">
-
+    <div class="auth-page relative flex min-h-svh bg-background text-foreground">
         <!-- ── Left decorative panel (hidden on mobile) ── -->
         <div
-            class="relative hidden lg:flex lg:w-[48%] xl:w-[44%] flex-col overflow-hidden"
+            class="relative hidden flex-col overflow-hidden lg:flex lg:w-[48%] xl:w-[44%]"
             style="background: linear-gradient(155deg, hsl(162 72% 20%), hsl(168 72% 14%) 40%, hsl(176 75% 12%))"
         >
             <!-- Background mesh grid -->
             <div
-                class="absolute inset-0 pointer-events-none"
-                style="background-image: linear-gradient(hsl(162 60% 50% / 0.08) 1px, transparent 1px), linear-gradient(90deg, hsl(162 60% 50% / 0.08) 1px, transparent 1px); background-size: 48px 48px"
+                class="pointer-events-none absolute inset-0"
+                style="
+                    background-image:
+                        linear-gradient(hsl(162 60% 50% / 0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, hsl(162 60% 50% / 0.08) 1px, transparent 1px);
+                    background-size: 48px 48px;
+                "
             />
 
             <!-- Radial glow -->
             <div
-                class="absolute inset-0 pointer-events-none"
-                style="background: radial-gradient(ellipse 70% 60% at 30% 40%, hsl(162 72% 40% / 0.25) 0%, transparent 65%), radial-gradient(ellipse 50% 40% at 80% 80%, hsl(176 75% 35% / 0.2) 0%, transparent 60%)"
+                class="pointer-events-none absolute inset-0"
+                style="
+                    background:
+                        radial-gradient(ellipse 70% 60% at 30% 40%, hsl(162 72% 40% / 0.25) 0%, transparent 65%),
+                        radial-gradient(ellipse 50% 40% at 80% 80%, hsl(176 75% 35% / 0.2) 0%, transparent 60%);
+                "
             />
 
             <!-- Floating Islamic stars -->
-            <div class="absolute inset-0 pointer-events-none overflow-hidden">
-                <div class="panel-star absolute" style="width:28px;height:28px;top:8%;left:12%;animation-delay:0s;animation-duration:7s;opacity:0.25" />
-                <div class="panel-star absolute" style="width:16px;height:16px;top:22%;left:72%;animation-delay:1.5s;animation-duration:5s;opacity:0.2" />
-                <div class="panel-star absolute" style="width:22px;height:22px;top:58%;left:18%;animation-delay:3s;animation-duration:8s;opacity:0.2" />
-                <div class="panel-star absolute" style="width:14px;height:14px;top:75%;left:62%;animation-delay:0.8s;animation-duration:6s;opacity:0.18" />
-                <div class="panel-star absolute" style="width:32px;height:32px;top:42%;left:80%;animation-delay:2.2s;animation-duration:9s;opacity:0.15" />
-                <div class="panel-star absolute" style="width:12px;height:12px;top:88%;left:30%;animation-delay:4s;animation-duration:6s;opacity:0.2" />
+            <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                <div
+                    class="panel-star absolute"
+                    style="width: 28px; height: 28px; top: 8%; left: 12%; animation-delay: 0s; animation-duration: 7s; opacity: 0.25"
+                />
+                <div
+                    class="panel-star absolute"
+                    style="width: 16px; height: 16px; top: 22%; left: 72%; animation-delay: 1.5s; animation-duration: 5s; opacity: 0.2"
+                />
+                <div
+                    class="panel-star absolute"
+                    style="width: 22px; height: 22px; top: 58%; left: 18%; animation-delay: 3s; animation-duration: 8s; opacity: 0.2"
+                />
+                <div
+                    class="panel-star absolute"
+                    style="width: 14px; height: 14px; top: 75%; left: 62%; animation-delay: 0.8s; animation-duration: 6s; opacity: 0.18"
+                />
+                <div
+                    class="panel-star absolute"
+                    style="width: 32px; height: 32px; top: 42%; left: 80%; animation-delay: 2.2s; animation-duration: 9s; opacity: 0.15"
+                />
+                <div
+                    class="panel-star absolute"
+                    style="width: 12px; height: 12px; top: 88%; left: 30%; animation-delay: 4s; animation-duration: 6s; opacity: 0.2"
+                />
             </div>
 
             <!-- Top: Back to home link -->
             <div class="relative z-10 p-8">
-                <Link :href="route('home')" class="inline-flex items-center gap-2.5 group">
+                <Link :href="route('home')" class="group inline-flex items-center gap-2.5">
                     <div
-                        class="w-9 h-9 rounded-[8px] flex items-center justify-center p-[6px] text-white shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] p-[6px] text-white transition-transform duration-200 group-hover:scale-105"
                         style="background: hsl(162 60% 50% / 0.25); border: 1px solid hsl(162 60% 60% / 0.3)"
                     >
                         <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -50,21 +76,26 @@ defineProps<{
                             <circle cx="20" cy="20" r="5" fill="white" opacity="0.7" />
                         </svg>
                     </div>
-                    <span class="text-sm font-semibold text-white/70 group-hover:text-white transition-colors duration-200">Gen Space</span>
+                    <span class="text-sm font-semibold text-white/70 transition-colors duration-200 group-hover:text-white">Gen Space</span>
                 </Link>
             </div>
 
             <!-- Center: Main decorative content -->
-            <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-10 -mt-8">
-
+            <div class="relative z-10 -mt-8 flex flex-1 flex-col items-center justify-center px-10">
                 <!-- Large Islamic arch ornament -->
                 <div class="panel-arch-float relative mb-8">
                     <div
-                        class="relative w-[200px] h-[260px] panel-arch overflow-hidden"
-                        style="background: hsl(162 60% 50% / 0.12); border: 1px solid hsl(162 60% 60% / 0.25); box-shadow: 0 0 60px hsl(162 60% 40% / 0.2), inset 0 1px 0 hsl(162 60% 70% / 0.15)"
+                        class="panel-arch relative h-[260px] w-[200px] overflow-hidden"
+                        style="
+                            background: hsl(162 60% 50% / 0.12);
+                            border: 1px solid hsl(162 60% 60% / 0.25);
+                            box-shadow:
+                                0 0 60px hsl(162 60% 40% / 0.2),
+                                inset 0 1px 0 hsl(162 60% 70% / 0.15);
+                        "
                     >
                         <!-- Arch SVG geometric pattern -->
-                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M30 250 Q30 90 100 40 Q170 90 170 250 Z" fill="white" opacity="0.04" />
                             <path d="M50 250 Q50 110 100 68 Q150 110 150 250 Z" fill="white" opacity="0.04" />
                             <!-- Big star at top -->
@@ -99,43 +130,41 @@ defineProps<{
                 </div>
 
                 <!-- Heading -->
-                <div class="text-center space-y-3 max-w-[280px]">
+                <div class="max-w-[280px] space-y-3 text-center">
                     <div class="text-[1.8rem] leading-none text-white/30" style="font-family: 'Amiri', serif">بِسْمِ اللَّهِ</div>
-                    <h2 class="text-2xl font-bold text-white leading-tight">Panel Admin<br/>Gen Space</h2>
-                    <p class="text-sm text-white/55 leading-relaxed">
-                        Kelola jadwal kajian dan absensi komunitas Generus dengan mudah.
-                    </p>
+                    <h2 class="text-2xl leading-tight font-bold text-white">Panel Admin<br />Gen Space</h2>
+                    <p class="text-sm leading-relaxed text-white/55">Kelola jadwal kajian dan absensi komunitas Generus dengan mudah.</p>
                 </div>
             </div>
 
             <!-- Bottom: Quote -->
             <div class="relative z-10 p-8 pt-0">
-                <div
-                    class="rounded-2xl p-5"
-                    style="background: hsl(162 60% 50% / 0.1); border: 1px solid hsl(162 60% 60% / 0.2)"
-                >
-                    <p class="text-sm text-white/70 leading-relaxed italic" style="font-family: 'Amiri', serif">
+                <div class="rounded-2xl p-5" style="background: hsl(162 60% 50% / 0.1); border: 1px solid hsl(162 60% 60% / 0.2)">
+                    <p class="text-sm leading-relaxed text-white/70 italic" style="font-family: 'Amiri', serif">
                         "Menuntut ilmu adalah kewajiban setiap Muslim."
                     </p>
-                    <p class="text-xs text-white/40 mt-2 not-italic">— HR. Ibn Majah</p>
+                    <p class="mt-2 text-xs text-white/40 not-italic">— HR. Ibn Majah</p>
                 </div>
             </div>
         </div>
 
         <!-- ── Right: Login form panel ── -->
-        <div class="flex-1 flex flex-col items-center justify-center px-6 py-12 relative">
-
+        <div class="relative flex flex-1 flex-col items-center justify-center px-6 py-12">
             <!-- Background subtle gradient -->
             <div
-                class="absolute inset-0 pointer-events-none"
-                style="background: radial-gradient(ellipse 70% 60% at 80% 20%, hsl(162 72% 88% / 0.35) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 20% 90%, hsl(204 60% 88% / 0.25) 0%, transparent 55%)"
+                class="pointer-events-none absolute inset-0"
+                style="
+                    background:
+                        radial-gradient(ellipse 70% 60% at 80% 20%, hsl(162 72% 88% / 0.35) 0%, transparent 60%),
+                        radial-gradient(ellipse 50% 40% at 20% 90%, hsl(204 60% 88% / 0.25) 0%, transparent 55%);
+                "
             />
 
             <!-- Mobile-only: back link & logo -->
-            <div class="lg:hidden absolute top-6 left-6 flex items-center gap-2.5">
-                <Link :href="route('home')" class="inline-flex items-center gap-2 group">
+            <div class="absolute top-6 left-6 flex items-center gap-2.5 lg:hidden">
+                <Link :href="route('home')" class="group inline-flex items-center gap-2">
                     <div
-                        class="w-8 h-8 rounded-[8px] flex items-center justify-center p-[5px] text-white shrink-0"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] p-[5px] text-white"
                         style="background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%))"
                     >
                         <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -143,20 +172,35 @@ defineProps<{
                             <circle cx="20" cy="20" r="5" fill="white" opacity="0.7" />
                         </svg>
                     </div>
-                    <span class="text-sm font-semibold" style="background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text">Gen Space</span>
+                    <span
+                        class="text-sm font-semibold"
+                        style="
+                            background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%));
+                            -webkit-background-clip: text;
+                            -webkit-text-fill-color: transparent;
+                            background-clip: text;
+                        "
+                        >Gen Space</span
+                    >
                 </Link>
             </div>
 
             <!-- Form container -->
             <div class="relative w-full max-w-[400px]">
-
                 <!-- Logo + heading (centered) -->
-                <div class="flex flex-col items-center gap-4 mb-8">
+                <div class="mb-8 flex flex-col items-center gap-4">
                     <!-- Logo from AppLogoIcon, wrapped in themed container -->
-                    <Link :href="route('home')" class="flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden transition-transform duration-200 hover:scale-105" style="background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%)); box-shadow: 0 6px 20px hsl(162 72% 27% / 0.35)">
+                    <Link
+                        :href="route('home')"
+                        class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl transition-transform duration-200 hover:scale-105"
+                        style="
+                            background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%));
+                            box-shadow: 0 6px 20px hsl(162 72% 27% / 0.35);
+                        "
+                    >
                         <AppLogoIcon class="size-10 fill-current text-white" />
                     </Link>
-                    <div class="text-center space-y-1">
+                    <div class="space-y-1 text-center">
                         <h1 class="text-2xl font-bold tracking-tight text-foreground">{{ title }}</h1>
                         <p class="text-sm text-muted-foreground">{{ description }}</p>
                     </div>
@@ -164,12 +208,17 @@ defineProps<{
 
                 <!-- Form card -->
                 <div
-                    class="relative rounded-2xl p-7 border border-border/60 backdrop-blur-sm"
-                    style="background: hsl(162 35% 96% / 0.85); box-shadow: 0 4px 24px hsl(162 72% 27% / 0.08), 0 1px 4px hsl(162 72% 27% / 0.05)"
+                    class="relative rounded-2xl border border-border/60 p-7 backdrop-blur-sm"
+                    style="
+                        background: hsl(162 35% 96% / 0.85);
+                        box-shadow:
+                            0 4px 24px hsl(162 72% 27% / 0.08),
+                            0 1px 4px hsl(162 72% 27% / 0.05);
+                    "
                 >
                     <!-- Top accent bar -->
                     <div
-                        class="absolute top-0 left-8 right-8 h-[3px] rounded-b-full"
+                        class="absolute top-0 right-8 left-8 h-[3px] rounded-b-full"
                         style="background: linear-gradient(90deg, hsl(162 72% 27%), hsl(176 60% 38%))"
                     />
 
@@ -180,10 +229,14 @@ defineProps<{
                 <div class="mt-6 text-center">
                     <Link
                         :href="route('home')"
-                        class="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
+                        class="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:text-primary"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
-                            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5">
+                            <path
+                                fill-rule="evenodd"
+                                d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
+                                clip-rule="evenodd"
+                            />
                         </svg>
                         Kembali ke beranda
                     </Link>
@@ -208,27 +261,49 @@ defineProps<{
     animation: archFloat 7s ease-in-out infinite;
 }
 @keyframes archFloat {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-12px); }
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
 /* Floating Islamic geometric star */
 .panel-star {
     background: conic-gradient(
         from 0deg,
-        white 0deg 45deg, transparent 45deg 90deg,
-        white 90deg 135deg, transparent 135deg 180deg,
-        white 180deg 225deg, transparent 225deg 270deg,
-        white 270deg 315deg, transparent 315deg 360deg
+        white 0deg 45deg,
+        transparent 45deg 90deg,
+        white 90deg 135deg,
+        transparent 135deg 180deg,
+        white 180deg 225deg,
+        transparent 225deg 270deg,
+        white 270deg 315deg,
+        transparent 315deg 360deg
     );
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
     animation: starDrift linear infinite;
 }
 @keyframes starDrift {
-    0%   { transform: translateY(0px) rotate(0deg);    opacity: 0.15; }
-    25%  {                                              opacity: 0.35; }
-    50%  { transform: translateY(-20px) rotate(180deg); opacity: 0.25; }
-    75%  {                                              opacity: 0.35; }
-    100% { transform: translateY(0px) rotate(360deg);  opacity: 0.15; }
+    0% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.15;
+    }
+    25% {
+        opacity: 0.35;
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 0.25;
+    }
+    75% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translateY(0px) rotate(360deg);
+        opacity: 0.15;
+    }
 }
 </style>

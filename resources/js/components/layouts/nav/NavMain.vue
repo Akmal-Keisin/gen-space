@@ -37,17 +37,9 @@ const isActive = (url: string) => {
 
 <template>
     <SidebarGroup>
-        <SidebarGroupLabel class="text-[10px] uppercase tracking-widest text-sidebar-foreground/40 px-3 mb-1">
-            Menu Utama
-        </SidebarGroupLabel>
+        <SidebarGroupLabel class="mb-1 px-3 text-[10px] tracking-widest text-sidebar-foreground/40 uppercase"> Menu Utama </SidebarGroupLabel>
         <SidebarMenu class="gap-0.5">
-            <Collapsible
-                v-for="item in items"
-                :key="item.title"
-                as-child
-                :default-open="item.isActive"
-                class="group/collapsible"
-            >
+            <Collapsible v-for="item in items" :key="item.title" as-child :default-open="item.isActive" class="group/collapsible">
                 <!-- ── Item with children (collapsible) ── -->
                 <SidebarMenuItem v-if="item.items">
                     <CollapsibleTrigger as-child>
@@ -67,23 +59,20 @@ const isActive = (url: string) => {
                         </SidebarMenuButton>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                        <SidebarMenuSub class="ml-3 border-l border-sidebar-border/50 pl-3 gap-0.5">
+                        <SidebarMenuSub class="ml-3 gap-0.5 border-l border-sidebar-border/50 pl-3">
                             <SidebarMenuSubItem v-for="subItem in item.items" :key="subItem.title">
                                 <SidebarMenuSubButton
                                     as-child
                                     :class="[
                                         'rounded-md px-2.5 py-1.5 text-[13px] transition-all duration-150',
                                         isActive(subItem.url)
-                                            ? 'bg-primary/12 text-primary font-semibold'
-                                            : 'text-sidebar-foreground/65 hover:text-sidebar-foreground hover:bg-sidebar-accent/60',
+                                            ? 'bg-primary/12 font-semibold text-primary'
+                                            : 'text-sidebar-foreground/65 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground',
                                     ]"
                                 >
                                     <Link :href="subItem.url" class="flex items-center gap-2">
                                         <!-- Active indicator dot -->
-                                        <span
-                                            v-if="isActive(subItem.url)"
-                                            class="h-1.5 w-1.5 rounded-full bg-primary shrink-0"
-                                        />
+                                        <span v-if="isActive(subItem.url)" class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                                         <span>{{ subItem.title }}</span>
                                     </Link>
                                 </SidebarMenuSubButton>
@@ -99,22 +88,15 @@ const isActive = (url: string) => {
                         :class="[
                             'rounded-lg text-sm font-medium transition-all duration-150',
                             isActive(item.url)
-                                ? 'bg-primary/12 text-primary font-semibold'
+                                ? 'bg-primary/12 font-semibold text-primary'
                                 : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                         ]"
                     >
                         <Link :href="item.url" class="flex items-center gap-2.5">
-                            <component
-                                :is="item.icon"
-                                v-if="item.icon"
-                                :class="['size-4 shrink-0', isActive(item.url) ? 'text-primary' : '']"
-                            />
+                            <component :is="item.icon" v-if="item.icon" :class="['size-4 shrink-0', isActive(item.url) ? 'text-primary' : '']" />
                             <span>{{ item.title }}</span>
                             <!-- Active left-bar indicator -->
-                            <span
-                                v-if="isActive(item.url)"
-                                class="ml-auto h-1.5 w-1.5 rounded-full bg-primary shrink-0"
-                            />
+                            <span v-if="isActive(item.url)" class="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>

@@ -109,7 +109,13 @@ function submit() {
 
                             <div class="grid gap-2">
                                 <Label for="group">{{ __('user_foreigner.label_group') }}</Label>
-                                <Input id="group" v-model="form.group" type="text" :placeholder="__('user_foreigner.placeholder_group')" :aria-invalid="!!form.errors.group" />
+                                <Input
+                                    id="group"
+                                    v-model="form.group"
+                                    type="text"
+                                    :placeholder="__('user_foreigner.placeholder_group')"
+                                    :aria-invalid="!!form.errors.group"
+                                />
                                 <InputError :message="form.errors.group" />
                             </div>
                         </div>

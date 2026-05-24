@@ -22,7 +22,7 @@ class ViewScheduleController extends Controller
         $query = Schedule::with('manageable');
 
         if ($request->has('search')) {
-            $query->where('name', 'ilike', '%' . $request->search . '%');
+            $query->where('name', 'ilike', '%'.$request->search.'%');
         }
 
         $schedules = $query->latest()->paginate(10)->withQueryString();

@@ -30,7 +30,7 @@ class SuperAdminSeeder extends Seeder
         );
 
         // Assign the role if not already assigned
-        if (!$admin->hasRole($role->name)) {
+        if (! $admin->hasRole($role->name)) {
             $admin->assignRole($role);
         }
     }

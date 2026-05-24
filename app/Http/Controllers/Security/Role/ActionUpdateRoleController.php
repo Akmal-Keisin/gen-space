@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Security\Role;
 
+use App\Constant\Permissions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Security\UpdateRoleRequest;
 use Illuminate\Http\RedirectResponse;
@@ -17,7 +18,9 @@ class ActionUpdateRoleController extends Controller
         ]);
 
         // Sync permissions - this will add new ones and remove old ones
-        $role->syncPermissions($data['permissions'] ?? []);
+        $permissions = $data['permissions'] ?? [];
+        $filteredPermissions = Permissions::filterByViewPolicy($permissions);
+        $role->syncPermissions($filteredPermissions);
 
         return redirect()->route('security.roles.index')->with('success', __('role.messages.updated'));
     }

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link } from '@inertiajs/vue3';
-import { ArrowLeft, Database, Pencil, QrCode, Download, Copy, Check } from 'lucide-vue-next';
+import { ArrowLeft, Check, Copy, Database, Download, Pencil, QrCode } from 'lucide-vue-next';
 import QrcodeVue from 'qrcode.vue';
+import { ref } from 'vue';
 
 interface User {
     id: number;
@@ -153,8 +153,10 @@ const copyUUID = () => {
                     </Card>
 
                     <!-- QR Code Card -->
-                    <Card class="overflow-hidden border border-primary/10 bg-gradient-to-br from-card to-primary/5 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
-                        <CardHeader class="pb-2 border-b border-primary/5">
+                    <Card
+                        class="overflow-hidden border border-primary/10 bg-gradient-to-br from-card to-primary/5 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5"
+                    >
+                        <CardHeader class="border-b border-primary/5 pb-2">
                             <div class="flex items-center gap-2">
                                 <div class="rounded-lg bg-primary/10 p-2 text-primary">
                                     <QrCode class="h-5 w-5" />
@@ -165,15 +167,17 @@ const copyUUID = () => {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent class="flex flex-col items-center justify-center p-6 space-y-6">
+                        <CardContent class="flex flex-col items-center justify-center space-y-6 p-6">
                             <!-- QR Code Container with dynamic border and scanning micro-animation effect -->
-                            <div class="relative group qr-code-container p-4 bg-white rounded-2xl shadow-inner border border-primary/15 transition-transform duration-500 hover:scale-105">
+                            <div
+                                class="group qr-code-container relative rounded-2xl border border-primary/15 bg-white p-4 shadow-inner transition-transform duration-500 hover:scale-105"
+                            >
                                 <!-- Neon corners decoration -->
-                                <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-primary rounded-tl"></div>
-                                <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-primary rounded-tr"></div>
-                                <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-primary rounded-bl"></div>
-                                <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-primary rounded-br"></div>
-                                
+                                <div class="absolute -top-1 -left-1 h-4 w-4 rounded-tl border-t-2 border-l-2 border-primary"></div>
+                                <div class="absolute -top-1 -right-1 h-4 w-4 rounded-tr border-t-2 border-r-2 border-primary"></div>
+                                <div class="absolute -bottom-1 -left-1 h-4 w-4 rounded-bl border-b-2 border-l-2 border-primary"></div>
+                                <div class="absolute -right-1 -bottom-1 h-4 w-4 rounded-br border-r-2 border-b-2 border-primary"></div>
+
                                 <qrcode-vue
                                     v-if="user.uuid"
                                     :value="user.uuid"
@@ -187,12 +191,14 @@ const copyUUID = () => {
 
                             <div class="w-full space-y-3 text-center">
                                 <!-- Monospace UUID label -->
-                                <div class="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg bg-muted text-xs font-mono text-muted-foreground w-full select-all">
-                                    <span class="truncate max-w-[240px]">{{ user.uuid }}</span>
-                                    <button 
-                                        @click="copyUUID" 
+                                <div
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-muted px-3 py-1.5 font-mono text-xs text-muted-foreground select-all"
+                                >
+                                    <span class="max-w-[240px] truncate">{{ user.uuid }}</span>
+                                    <button
+                                        @click="copyUUID"
                                         type="button"
-                                        class="text-primary hover:text-primary/80 transition-colors p-1 rounded hover:bg-primary/10"
+                                        class="rounded p-1 text-primary transition-colors hover:bg-primary/10 hover:text-primary/80"
                                         title="Copy UUID"
                                     >
                                         <Check v-if="copied" class="h-3.5 w-3.5 text-green-500" />
@@ -201,10 +207,10 @@ const copyUUID = () => {
                                 </div>
 
                                 <!-- Action buttons -->
-                                <div class="flex gap-2 w-full">
-                                    <Button 
-                                        variant="outline" 
-                                        class="w-full text-xs font-medium gap-2 border-primary/20 hover:bg-primary/5 transition-all duration-300"
+                                <div class="flex w-full gap-2">
+                                    <Button
+                                        variant="outline"
+                                        class="w-full gap-2 border-primary/20 text-xs font-medium transition-all duration-300 hover:bg-primary/5"
                                         @click="downloadQRCode"
                                     >
                                         <Download class="h-4 w-4" />

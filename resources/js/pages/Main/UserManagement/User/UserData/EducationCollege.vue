@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -111,7 +111,14 @@ function submit() {
                             </div>
                             <div class="grid gap-2">
                                 <Label for="semester">{{ __('user_education.college.label_semester') }}</Label>
-                                <Input id="semester" v-model.number="form.semester" type="number" min="1" :placeholder="__('user_education.college.placeholder_semester')" :aria-invalid="!!form.errors.semester" />
+                                <Input
+                                    id="semester"
+                                    v-model.number="form.semester"
+                                    type="number"
+                                    min="1"
+                                    :placeholder="__('user_education.college.placeholder_semester')"
+                                    :aria-invalid="!!form.errors.semester"
+                                />
                                 <InputError :message="form.errors.semester" />
                             </div>
                             <div class="grid gap-2">

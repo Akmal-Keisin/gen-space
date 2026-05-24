@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useTrans } from '@/composables/useTrans';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Admin } from '@/types/models/admin';
-import { useTrans } from '@/composables/useTrans';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Pencil, Shield, User } from 'lucide-vue-next';
 

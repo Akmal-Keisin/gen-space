@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Admin;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Attendance extends Model
 {
@@ -27,7 +27,7 @@ class Attendance extends Model
         return $this->belongsTo(Schedule::class);
     }
 
-    public function attendanceUsers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function attendanceUsers(): HasMany
     {
         return $this->hasMany(AttendanceUser::class);
     }

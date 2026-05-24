@@ -1,16 +1,10 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { router } from '@inertiajs/vue3';
-import { Download, FileUp, Upload, AlertCircle, CheckCircle2, Info } from 'lucide-vue-next';
+import { AlertCircle, CheckCircle2, Download, FileUp, Info, Upload } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 const props = defineProps<{
@@ -77,27 +71,23 @@ function closeDialog() {
 
 <template>
     <Dialog :open="props.open" @update:open="closeDialog">
-        <DialogContent class="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent class="max-h-[90vh] max-w-2xl overflow-y-auto">
             <DialogHeader>
                 <DialogTitle class="flex items-center gap-2">
                     <Upload class="h-5 w-5" />
                     Import Users
                 </DialogTitle>
-                <DialogDescription>
-                    Upload an Excel file to import users with their additional data
-                </DialogDescription>
+                <DialogDescription> Upload an Excel file to import users with their additional data </DialogDescription>
             </DialogHeader>
 
             <div class="space-y-6">
                 <!-- Download Template Section -->
                 <div class="rounded-lg border bg-muted/50 p-4">
                     <div class="flex items-start gap-3">
-                        <Download class="h-5 w-5 text-primary mt-0.5" />
+                        <Download class="mt-0.5 h-5 w-5 text-primary" />
                         <div class="flex-1 space-y-2">
                             <h3 class="font-medium">Step 1: Download Template</h3>
-                            <p class="text-sm text-muted-foreground">
-                                Download the Excel template with proper headers and an example row
-                            </p>
+                            <p class="text-sm text-muted-foreground">Download the Excel template with proper headers and an example row</p>
                             <Button @click="downloadTemplate" variant="outline" size="sm">
                                 <Download class="mr-2 h-4 w-4" />
                                 Download Template
@@ -107,12 +97,12 @@ function closeDialog() {
                 </div>
 
                 <!-- Instructions Section -->
-                <div class="rounded-lg border bg-blue-50 dark:bg-blue-950 p-4">
+                <div class="rounded-lg border bg-blue-50 p-4 dark:bg-blue-950">
                     <div class="flex gap-3">
-                        <Info class="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+                        <Info class="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-400" />
                         <div class="space-y-2">
                             <p class="font-medium text-blue-900 dark:text-blue-100">Important Instructions:</p>
-                            <ul class="list-disc list-inside space-y-1 text-sm text-blue-800 dark:text-blue-200">
+                            <ul class="list-inside list-disc space-y-1 text-sm text-blue-800 dark:text-blue-200">
                                 <li><strong>Required fields:</strong> Name, Phone Number, Password</li>
                                 <li><strong>Phone numbers must be unique</strong> - existing users will be updated</li>
                                 <li>All other fields are optional and can be left empty</li>
@@ -126,8 +116,8 @@ function closeDialog() {
                 </div>
 
                 <!-- Validation Rules Section -->
-                <div class="rounded-lg border p-4 space-y-3">
-                    <h3 class="font-medium flex items-center gap-2">
+                <div class="space-y-3 rounded-lg border p-4">
+                    <h3 class="flex items-center gap-2 font-medium">
                         <CheckCircle2 class="h-4 w-4 text-green-600" />
                         Field Validations
                     </h3>
@@ -156,9 +146,7 @@ function closeDialog() {
                         </div>
                         <div>
                             <strong>Employment Type:</strong>
-                            <span class="text-muted-foreground">
-                                full_time, freelance, part_time, contract, volunteer, internship
-                            </span>
+                            <span class="text-muted-foreground"> full_time, freelance, part_time, contract, volunteer, internship </span>
                         </div>
                         <div>
                             <strong>Marriage Status:</strong>
@@ -170,7 +158,7 @@ function closeDialog() {
                 <!-- File Upload Section -->
                 <div class="space-y-3">
                     <div class="flex items-start gap-3">
-                        <FileUp class="h-5 w-5 text-primary mt-0.5" />
+                        <FileUp class="mt-0.5 h-5 w-5 text-primary" />
                         <div class="flex-1">
                             <h3 class="font-medium">Step 2: Upload Excel File</h3>
                             <p class="text-sm text-muted-foreground">Select your filled Excel file to import</p>
@@ -179,14 +167,7 @@ function closeDialog() {
 
                     <div class="space-y-2">
                         <Label for="file">Excel File (max 10MB)</Label>
-                        <Input
-                            id="file"
-                            ref="fileInput"
-                            type="file"
-                            accept=".xlsx,.xls"
-                            @change="handleFileSelect"
-                            :disabled="uploading"
-                        />
+                        <Input id="file" ref="fileInput" type="file" accept=".xlsx,.xls" @change="handleFileSelect" :disabled="uploading" />
                         <p v-if="selectedFile" class="text-sm text-muted-foreground">
                             Selected: {{ selectedFile.name }} ({{ (selectedFile.size / 1024).toFixed(2) }} KB)
                         </p>
@@ -194,18 +175,18 @@ function closeDialog() {
                 </div>
 
                 <!-- Import Behavior Alert -->
-                <div class="rounded-lg border bg-amber-50 dark:bg-amber-950 p-4">
+                <div class="rounded-lg border bg-amber-50 p-4 dark:bg-amber-950">
                     <div class="flex gap-3">
-                        <AlertCircle class="h-5 w-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+                        <AlertCircle class="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
                         <div class="text-sm text-amber-800 dark:text-amber-200">
-                            <strong>Import Behavior:</strong> If a phone number already exists, the user's data will be
-                            updated. If it's a new phone number, a new user will be created. Empty cells will be skipped.
+                            <strong>Import Behavior:</strong> If a phone number already exists, the user's data will be updated. If it's a new phone
+                            number, a new user will be created. Empty cells will be skipped.
                         </div>
                     </div>
                 </div>
 
                 <!-- Actions -->
-                <div class="flex justify-end gap-2 pt-4 border-t">
+                <div class="flex justify-end gap-2 border-t pt-4">
                     <Button variant="outline" @click="closeDialog" :disabled="uploading"> Cancel </Button>
                     <Button @click="handleImport" :disabled="!selectedFile || uploading">
                         <Upload class="mr-2 h-4 w-4" />

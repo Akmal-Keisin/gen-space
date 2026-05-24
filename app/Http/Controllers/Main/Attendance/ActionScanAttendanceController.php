@@ -24,7 +24,7 @@ class ActionScanAttendanceController extends Controller
         if (! $user) {
             return response()->json([
                 'status' => 'error',
-                'code'   => 'user_not_found',
+                'code' => 'user_not_found',
             ], 422);
         }
 
@@ -36,7 +36,7 @@ class ActionScanAttendanceController extends Controller
         if (! $attendanceUser) {
             return response()->json([
                 'status' => 'error',
-                'code'   => 'out_of_scope',
+                'code' => 'out_of_scope',
             ], 422);
         }
 
@@ -44,7 +44,7 @@ class ActionScanAttendanceController extends Controller
         if ($attendanceUser->attended_at !== null) {
             return response()->json([
                 'status' => 'error',
-                'code'   => 'already_attended',
+                'code' => 'already_attended',
             ], 422);
         }
 
@@ -56,7 +56,7 @@ class ActionScanAttendanceController extends Controller
         if ($clockIn) {
             $now = Carbon::now();
             $clockInTime = Carbon::createFromFormat('H:i', $clockIn)->setDate($now->year, $now->month, $now->day);
-            
+
             // Compare down to the minute
             $nowMinute = $now->format('H:i');
             $clockInMinute = $clockInTime->format('H:i');
@@ -78,7 +78,7 @@ class ActionScanAttendanceController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'name'   => $user->name,
+            'name' => $user->name,
             'attendance_status' => $status,
         ]);
     }

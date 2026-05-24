@@ -6,8 +6,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
@@ -31,16 +31,40 @@ const props = defineProps<Props>();
 
 const { __ } = useTrans();
 
+const initialPermissions = (() => {
+    let list = [...props.role.permissions];
+    for (const group of props.permissionGroups) {
+        const viewPermission = group.permissions.find((p) => p.endsWith(':view'));
+        if (viewPermission && !list.includes(viewPermission)) {
+            // Remove all other permissions of this group
+            list = list.filter((p) => !group.permissions.includes(p) || p === viewPermission);
+        }
+    }
+    return list;
+})();
+
 const form = useForm({
     name: props.role.name,
-    permissions: [...props.role.permissions] as string[],
+    permissions: initialPermissions,
 });
 
-function togglePermission(permission: string) {
+function togglePermission(permission: string, groupPermissions: string[]) {
     const index = form.permissions.indexOf(permission);
     if (index > -1) {
         form.permissions.splice(index, 1);
+
+        // If the view permission is deselected, also deselect all other permissions in this group
+        if (permission.endsWith(':view')) {
+            form.permissions = form.permissions.filter((p) => !groupPermissions.includes(p) || p === permission);
+        }
     } else {
+        // If it's not the view permission, make sure the view permission is selected first
+        if (!permission.endsWith(':view')) {
+            const viewPermission = groupPermissions.find((p) => p.endsWith(':view'));
+            if (viewPermission && !form.permissions.includes(viewPermission)) {
+                return;
+            }
+        }
         form.permissions.push(permission);
     }
 }
@@ -66,6 +90,14 @@ function isGroupSelected(permissions: string[]) {
 
 function isPermissionSelected(permission: string) {
     return form.permissions.includes(permission);
+}
+
+function isPermissionDisabled(permission: string, groupPermissions: string[]) {
+    if (permission.endsWith(':view')) {
+        return false;
+    }
+    const viewPermission = groupPermissions.find((p) => p.endsWith(':view'));
+    return viewPermission ? !form.permissions.includes(viewPermission) : false;
 }
 
 function isGroupPartiallySelected(permissions: string[]) {
@@ -151,11 +183,20 @@ function submit() {
                                             <Checkbox
                                                 :id="permission"
                                                 :model-value="isPermissionSelected(permission)"
-                                                @update:model-value="togglePermission(permission)"
+                                                :disabled="isPermissionDisabled(permission, group.permissions)"
+                                                @update:model-value="togglePermission(permission, group.permissions)"
                                             />
                                         </TableCell>
                                         <TableCell>
-                                            <Label :for="permission" class="cursor-pointer font-mono text-sm font-normal">
+                                            <Label
+                                                :for="permission"
+                                                :class="[
+                                                    'font-mono text-sm font-normal',
+                                                    isPermissionDisabled(permission, group.permissions)
+                                                        ? 'cursor-not-allowed opacity-50'
+                                                        : 'cursor-pointer',
+                                                ]"
+                                            >
                                                 {{ permission }}
                                             </Label>
                                         </TableCell>

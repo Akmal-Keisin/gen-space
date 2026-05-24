@@ -26,11 +26,8 @@ const breadcrumbItems: BreadcrumbItem[] = [
 
         <SettingsLayout>
             <div class="space-y-6">
-                <HeadingSmall 
-                    :title="__('common.settings.appearance.title')" 
-                    :description="__('common.settings.appearance.description')" 
-                />
-                
+                <HeadingSmall :title="__('common.settings.appearance.title')" :description="__('common.settings.appearance.description')" />
+
                 <div class="space-y-4">
                     <div class="space-y-2">
                         <p class="text-sm font-medium">{{ __('common.settings.appearance.theme') }}</p>

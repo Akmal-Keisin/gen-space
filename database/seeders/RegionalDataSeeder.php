@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Group;
 use App\Models\Region;
 use App\Models\Village;
-use App\Models\Group;
 use Illuminate\Database\Seeder;
 
 class RegionalDataSeeder extends Seeder

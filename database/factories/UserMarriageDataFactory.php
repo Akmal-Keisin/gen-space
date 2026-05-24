@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Models\UserMarriageData;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\UserMarriageData>
+ * @extends Factory<UserMarriageData>
  */
 class UserMarriageDataFactory extends Factory
 {

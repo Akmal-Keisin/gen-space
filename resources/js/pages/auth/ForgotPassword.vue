@@ -4,8 +4,8 @@ import TextLink from '@/components/custom-ui/typography/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/AuthLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
@@ -36,7 +36,15 @@ const submit = () => {
             <form @submit.prevent="submit">
                 <div class="grid gap-2">
                     <Label for="email">{{ __('auth_ui.forgot_password.label_email') }}</Label>
-                    <Input id="email" type="email" name="email" autocomplete="off" v-model="form.email" autofocus :placeholder="__('auth_ui.forgot_password.placeholder_email')" />
+                    <Input
+                        id="email"
+                        type="email"
+                        name="email"
+                        autocomplete="off"
+                        v-model="form.email"
+                        autofocus
+                        :placeholder="__('auth_ui.forgot_password.placeholder_email')"
+                    />
                     <InputError :message="form.errors.email" />
                 </div>
 

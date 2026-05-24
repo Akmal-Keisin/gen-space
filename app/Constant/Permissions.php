@@ -128,4 +128,68 @@ class Permissions
 
         return array_values($reflectionClass->getConstants());
     }
+
+    /**
+     * Filter permissions based on the view permission policy.
+     * If the view permission of a module is not present in the input array,
+     * all other permissions of that module are removed.
+     */
+    public static function filterByViewPolicy(array $permissions): array
+    {
+        $groups = self::list();
+        $inputPermissions = array_values($permissions);
+        $filteredPermissions = [];
+
+        foreach ($groups as $group) {
+            if (! is_array($group) || ! isset($group['permissions'])) {
+                continue;
+            }
+
+            $groupPermissions = $group['permissions'];
+
+            // Find the view permission in this group
+            $viewPermission = null;
+            foreach ($groupPermissions as $permission) {
+                if (str_ends_with($permission, ':view')) {
+                    $viewPermission = $permission;
+                    break;
+                }
+            }
+
+            if ($viewPermission) {
+                $hasView = in_array($viewPermission, $inputPermissions);
+                foreach ($groupPermissions as $permission) {
+                    if (in_array($permission, $inputPermissions)) {
+                        if ($permission === $viewPermission || $hasView) {
+                            $filteredPermissions[] = $permission;
+                        }
+                    }
+                }
+            } else {
+                // If there's no view permission defined for this group, keep existing selected permissions
+                foreach ($groupPermissions as $permission) {
+                    if (in_array($permission, $inputPermissions)) {
+                        $filteredPermissions[] = $permission;
+                    }
+                }
+            }
+        }
+
+        // Also keep any input permissions that might not belong to any defined group,
+        // though in practice all should belong to a group.
+        $allGroupPermissions = [];
+        foreach ($groups as $group) {
+            if (is_array($group) && isset($group['permissions'])) {
+                $allGroupPermissions = array_merge($allGroupPermissions, $group['permissions']);
+            }
+        }
+
+        foreach ($inputPermissions as $permission) {
+            if (! in_array($permission, $allGroupPermissions)) {
+                $filteredPermissions[] = $permission;
+            }
+        }
+
+        return array_values(array_unique($filteredPermissions));
+    }
 }

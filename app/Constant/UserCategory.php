@@ -38,6 +38,6 @@ class UserCategory
     {
         $reflectionClass = new ReflectionClass(__CLASS__);
 
-        return array_map(fn($item) => $item['value'], array_values($reflectionClass->getConstants()));
+        return array_map(fn ($item) => $item['value'], array_values($reflectionClass->getConstants()));
     }
 }

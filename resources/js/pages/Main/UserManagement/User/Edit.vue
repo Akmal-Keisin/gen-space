@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
@@ -131,7 +131,13 @@ function submit() {
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
                                 <Label for="name">{{ __('user.label_name') }}</Label>
-                                <Input id="name" v-model="form.name" type="text" :placeholder="__('user.placeholder_name')" :aria-invalid="!!form.errors.name" />
+                                <Input
+                                    id="name"
+                                    v-model="form.name"
+                                    type="text"
+                                    :placeholder="__('user.placeholder_name')"
+                                    :aria-invalid="!!form.errors.name"
+                                />
                                 <InputError :message="form.errors.name" />
                             </div>
 

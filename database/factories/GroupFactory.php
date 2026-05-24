@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Group;
 use App\Models\Village;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Group>
+ * @extends Factory<Group>
  */
 class GroupFactory extends Factory
 {
@@ -14,7 +15,7 @@ class GroupFactory extends Factory
     {
         return [
             'village_id' => Village::factory(),
-            'name' => 'Group ' . $this->faker->streetName() . ' ' . $this->faker->numberBetween(1, 1000),
+            'name' => 'Group '.$this->faker->streetName().' '.$this->faker->numberBetween(1, 1000),
         ];
     }
 }

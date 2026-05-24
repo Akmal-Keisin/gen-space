@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Security\Role;
 
+use App\Constant\Permissions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Security\StoreRoleRequest;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,8 @@ class ActionStoreRoleController extends Controller
 
         // Sync permissions
         if (! empty($data['permissions'])) {
-            $role->syncPermissions($data['permissions']);
+            $filteredPermissions = Permissions::filterByViewPolicy($data['permissions']);
+            $role->syncPermissions($filteredPermissions);
         }
 
         return redirect()->route('security.roles.index')->with('success', __('role.messages.created'));

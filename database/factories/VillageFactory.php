@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\Region;
+use App\Models\Village;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Village>
+ * @extends Factory<Village>
  */
 class VillageFactory extends Factory
 {
@@ -14,7 +15,7 @@ class VillageFactory extends Factory
     {
         return [
             'region_id' => Region::factory(),
-            'name' => 'Village ' . $this->faker->city() . ' ' . $this->faker->numberBetween(1, 1000),
+            'name' => 'Village '.$this->faker->city().' '.$this->faker->numberBetween(1, 1000),
         ];
     }
 }

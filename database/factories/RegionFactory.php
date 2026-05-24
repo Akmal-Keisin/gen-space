@@ -2,17 +2,18 @@
 
 namespace Database\Factories;
 
+use App\Models\Region;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Region>
+ * @extends Factory<Region>
  */
 class RegionFactory extends Factory
 {
     public function definition(): array
     {
         return [
-            'name' => 'Region ' . $this->faker->city() . ' ' . $this->faker->numberBetween(1, 1000),
+            'name' => 'Region '.$this->faker->city().' '.$this->faker->numberBetween(1, 1000),
         ];
     }
 }

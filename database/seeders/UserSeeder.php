@@ -25,6 +25,7 @@ class UserSeeder extends Seeder
 
         if ($groups->isEmpty()) {
             $this->command->warn('No groups found. Please run RegionalDataSeeder first.');
+
             return;
         }
 

@@ -2,11 +2,11 @@
 import DataPagination, { PaginationMeta } from '@/components/shared/DataPagination.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
+import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, router } from '@inertiajs/vue3';
 import { Eye, Pencil, Plus, Search, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -74,7 +74,7 @@ function deleteSchedule(id: number) {
                     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
                         <CardTitle>{{ __('scheduling.all_schedules') }}</CardTitle>
                         <div class="relative w-full md:w-64">
-                            <Search class="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Search class="absolute top-2.5 left-2 h-4 w-4 text-muted-foreground" />
                             <Input v-model="search" type="search" :placeholder="__('scheduling.search_placeholder')" class="pl-8" />
                         </div>
                     </div>

@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Models\UserForeignerData;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\UserForeignerData>
+ * @extends Factory<UserForeignerData>
  */
 class UserForeignerDataFactory extends Factory
 {
@@ -16,9 +17,9 @@ class UserForeignerDataFactory extends Factory
             'user_id' => User::factory(),
             'province' => $this->faker->state(),
             'regency' => $this->faker->city(),
-            'region' => 'Foreign Region ' . $this->faker->word(),
-            'village' => 'Foreign Village ' . $this->faker->word(),
-            'group' => 'Foreign Group ' . $this->faker->word(),
+            'region' => 'Foreign Region '.$this->faker->word(),
+            'village' => 'Foreign Village '.$this->faker->word(),
+            'group' => 'Foreign Group '.$this->faker->word(),
         ];
     }
 }

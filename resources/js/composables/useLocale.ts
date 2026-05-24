@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/vue3';
-import { ref, onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 
 type Locale = 'en' | 'id';
 

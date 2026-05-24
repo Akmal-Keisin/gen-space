@@ -38,15 +38,15 @@ class ActionStoreAttendanceController extends Controller
 
         if ($schedule->manageable_type && $schedule->manageable_id) {
             if ($schedule->manageable_type === 'region') {
-                $query->whereHas('group.village', fn($q) => $q->where('region_id', $schedule->manageable_id));
+                $query->whereHas('group.village', fn ($q) => $q->where('region_id', $schedule->manageable_id));
             } elseif ($schedule->manageable_type === 'village') {
-                $query->whereHas('group', fn($q) => $q->where('village_id', $schedule->manageable_id));
+                $query->whereHas('group', fn ($q) => $q->where('village_id', $schedule->manageable_id));
             } elseif ($schedule->manageable_type === 'group') {
                 $query->where('group_id', $schedule->manageable_id);
             }
         }
 
-        if (!empty($schedule->user_categories)) {
+        if (! empty($schedule->user_categories)) {
             $query->whereIn('category', $schedule->user_categories);
         }
 

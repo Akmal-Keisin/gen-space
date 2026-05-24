@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AuthBase from '@/layouts/AuthLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AuthBase from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
@@ -37,15 +37,14 @@ const submit = () => {
         <!-- Status message -->
         <div
             v-if="status"
-            class="mb-4 flex items-center gap-2 rounded-lg bg-primary/10 border border-primary/20 px-4 py-2.5 text-sm font-medium text-primary"
+            class="mb-4 flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 px-4 py-2.5 text-sm font-medium text-primary"
         >
-            <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
             {{ status }}
         </div>
 
         <form @submit.prevent="submit" class="flex flex-col gap-5">
             <div class="grid gap-5">
-
                 <!-- Username field -->
                 <div class="grid gap-2">
                     <Label for="username" class="text-sm font-semibold text-foreground">
@@ -60,7 +59,7 @@ const submit = () => {
                         autocomplete="username"
                         v-model="form.username"
                         :placeholder="__('auth_ui.login.placeholder_username')"
-                        class="h-11 rounded-xl border-border/70 bg-background/80 focus-visible:ring-primary/30 focus-visible:border-primary transition-colors duration-200"
+                        class="h-11 rounded-xl border-border/70 bg-background/80 transition-colors duration-200 focus-visible:border-primary focus-visible:ring-primary/30"
                     />
                     <InputError :message="form.errors.username" />
                 </div>
@@ -88,7 +87,7 @@ const submit = () => {
                         autocomplete="current-password"
                         v-model="form.password"
                         :placeholder="__('auth_ui.login.placeholder_password')"
-                        class="h-11 rounded-xl border-border/70 bg-background/80 focus-visible:ring-primary/30 focus-visible:border-primary transition-colors duration-200"
+                        class="h-11 rounded-xl border-border/70 bg-background/80 transition-colors duration-200 focus-visible:border-primary focus-visible:ring-primary/30"
                     />
                     <InputError :message="form.errors.password" />
                 </div>
@@ -96,7 +95,7 @@ const submit = () => {
                 <!-- Remember me -->
                 <div class="flex items-center gap-2.5">
                     <Checkbox id="remember" v-model="form.remember" :tabindex="3" />
-                    <Label for="remember" class="text-sm text-muted-foreground cursor-pointer select-none">
+                    <Label for="remember" class="cursor-pointer text-sm text-muted-foreground select-none">
                         {{ __('auth_ui.login.remember_me') }}
                     </Label>
                 </div>
@@ -106,9 +105,9 @@ const submit = () => {
                     type="submit"
                     :tabindex="4"
                     :disabled="form.processing"
-                    class="login-btn mt-1 h-11 w-full rounded-xl font-semibold text-white border-0 transition-all duration-200 disabled:opacity-60"
+                    class="login-btn mt-1 h-11 w-full rounded-xl border-0 font-semibold text-white transition-all duration-200 disabled:opacity-60"
                 >
-                    <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin mr-2" />
+                    <LoaderCircle v-if="form.processing" class="mr-2 h-4 w-4 animate-spin" />
                     {{ __('auth_ui.login.button_login') }}
                 </Button>
             </div>
@@ -134,11 +133,15 @@ const submit = () => {
 <style scoped>
 .login-btn {
     background: linear-gradient(135deg, hsl(162 72% 27%), hsl(176 60% 38%));
-    box-shadow: 0 4px 16px hsl(162 72% 27% / 0.35), 0 1px 3px hsl(162 72% 27% / 0.2);
+    box-shadow:
+        0 4px 16px hsl(162 72% 27% / 0.35),
+        0 1px 3px hsl(162 72% 27% / 0.2);
 }
 .login-btn:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 6px 22px hsl(162 72% 27% / 0.45), 0 2px 6px hsl(162 72% 27% / 0.25);
+    box-shadow:
+        0 6px 22px hsl(162 72% 27% / 0.45),
+        0 2px 6px hsl(162 72% 27% / 0.25);
     filter: brightness(1.06);
 }
 .login-btn:active:not(:disabled) {
