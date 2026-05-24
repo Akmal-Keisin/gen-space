@@ -116,6 +116,7 @@ class Permissions
             'attendance:delete',
             'attendance:detail',
             'attendance:scan',
+            'attendance.dashboard:view',
         ],
     ];
 

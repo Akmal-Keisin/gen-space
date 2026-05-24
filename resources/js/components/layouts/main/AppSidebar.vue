@@ -51,9 +51,13 @@ const data = computed(() => ({
         },
         {
             title: __('attendance.title') as string,
-            icon: CalendarDays, // Or a different icon like Scan/Clock
-            url: route('attendance.index'),
+            url: '#',
+            icon: CalendarDays,
             isActive: true,
+            items: [
+                { title: __('dashboard.title') as string, url: route('attendance.dashboard.index') },
+                { title: __('attendance.title') as string, url: route('attendance.index') },
+            ],
         },
     ],
     navSecurity: [
