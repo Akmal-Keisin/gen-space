@@ -166,9 +166,9 @@ const doughnutChartOptions = computed<ChartOptions<'doughnut'>>(() => ({
 const getCategoryColor = (cat: string) => {
     switch (cat.toLowerCase()) {
         case 'pre-teenager':
-            return 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400 border-pink-200/50';
+            return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border-emerald-200/50';
         case 'teenager':
-            return 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400 border-violet-200/50';
+            return 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400 border-teal-200/50';
         case 'adult':
             return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 border-indigo-200/50';
         default:

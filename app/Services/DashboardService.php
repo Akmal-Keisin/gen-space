@@ -143,22 +143,22 @@ class DashboardService
             'datasets' => [
                 [
                     'label' => __('Early'),
-                    'backgroundColor' => '#10B981', // Tailwind green-500
+                    'backgroundColor' => '#10B981', // Tailwind emerald-500 (Primary Theme Shade)
                     'data' => $datasets['early'],
                 ],
                 [
                     'label' => __('On Time'),
-                    'backgroundColor' => '#3B82F6', // Tailwind blue-500
+                    'backgroundColor' => '#06B6D4', // Tailwind cyan-500 (Theme Complementary Cyan)
                     'data' => $datasets['on_time'],
                 ],
                 [
                     'label' => __('Late'),
-                    'backgroundColor' => '#F59E0B', // Tailwind amber-500
+                    'backgroundColor' => '#F59E0B', // Tailwind amber-500 (Amber)
                     'data' => $datasets['late'],
                 ],
                 [
                     'label' => __('Absent / Pending'),
-                    'backgroundColor' => '#EF4444', // Tailwind red-500
+                    'backgroundColor' => '#E11D48', // Tailwind rose-600 (Rose Crimson)
                     'data' => $datasets['pending'],
                 ],
             ],
@@ -180,8 +180,8 @@ class DashboardService
             'labels' => [__('Early'), __('On Time'), __('Late'), __('Absent')],
             'datasets' => [
                 [
-                    'backgroundColor' => ['#10B981', '#3B82F6', '#F59E0B', '#EF4444'],
-                    'hoverBackgroundColor' => ['#059669', '#2563EB', '#D97706', '#DC2626'],
+                    'backgroundColor' => ['#10B981', '#06B6D4', '#F59E0B', '#E11D48'],
+                    'hoverBackgroundColor' => ['#059669', '#0891B2', '#D97706', '#BE123C'],
                     'data' => [
                         (int) ($statusCounts['early'] ?? 0),
                         (int) ($statusCounts['on-time'] ?? 0),
@@ -207,8 +207,8 @@ class DashboardService
             'labels' => [__('Pre-Teenager'), __('Teenager'), __('Adult')],
             'datasets' => [
                 [
-                    'backgroundColor' => ['#EC4899', '#8B5CF6', '#6366F1'], // pink-500, violet-500, indigo-500
-                    'hoverBackgroundColor' => ['#DB2777', '#7C3AED', '#4F46E5'],
+                    'backgroundColor' => ['#10B981', '#0D9488', '#6366F1'], // emerald-500, teal-600, indigo-500 (Monochromatic theme shift)
+                    'hoverBackgroundColor' => ['#059669', '#0F766E', '#4F46E5'],
                     'data' => [
                         (int) ($categoryCounts['pre-teenager'] ?? 0),
                         (int) ($categoryCounts['teenager'] ?? 0),
