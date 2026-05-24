@@ -23,7 +23,7 @@ A Laravel-based community and organization management system with comprehensive 
 - `resources/js/components/`: Reusable Vue components, including Shadcn-inspired UI elements in `ui/`.
 - `lang/`: Localization dictionaries for English (`en`) and Indonesian (`id`).
 - `database/migrations/`: Structured database schema reflecting the complex user data model.
-- `routes/`: Web routes partitioned by domain (`auth.php`, `master-data.php`, `security.php`, `settings.php`, `scheduling.php`, and `attendance.php`).
+- `routes/`: Web routes partitioned by domain (`auth.php`, `master-data.php`, `security.php`, `settings.php`, `scheduling.php`, and `attendance.php`). Note that `scheduling.php` includes both list and calendar view data endpoints.
 
 ## Key Commands
 

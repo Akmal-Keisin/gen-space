@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('scheduling')->name('scheduling.')->group(function () {
+        Route::get('events', [ViewScheduleController::class, 'events'])->name('events')->middleware('permission:scheduling:view');
         Route::get('/', [ViewScheduleController::class, 'index'])->name('index')->middleware('permission:scheduling:view');
         Route::get('create', [ViewScheduleController::class, 'create'])->name('create')->middleware('permission:scheduling:create');
         Route::post('/', ActionStoreScheduleController::class)->name('store')->middleware('permission:scheduling:create');

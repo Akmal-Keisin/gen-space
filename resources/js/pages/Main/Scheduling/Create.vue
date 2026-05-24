@@ -55,9 +55,12 @@ const initialRegionId = props.regions.length === 1 ? props.regions[0].id : '';
 const initialVillageId = props.villages.length === 1 ? props.villages[0].id : '';
 const initialGroupId = props.groups.length === 1 ? props.groups[0].id : '';
 
+const urlParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+const initialDate = urlParams.get('date') || '';
+
 const form = useForm({
     name: '',
-    date: '',
+    date: initialDate,
     clock_in: '',
     clock_out: '',
     user_categories: [] as string[],

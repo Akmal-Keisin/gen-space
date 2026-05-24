@@ -13,7 +13,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Calendar, Layers, TrendingUp, Users } from 'lucide-vue-next';
 
 // Charting
-import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, ChartOptions, Filler, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from 'chart.js';
+import {
+    ArcElement,
+    BarElement,
+    CategoryScale,
+    Chart as ChartJS,
+    ChartOptions,
+    Filler,
+    Legend,
+    LinearScale,
+    LineElement,
+    PointElement,
+    Title,
+    Tooltip,
+} from 'chart.js';
 import { Bar, Doughnut, Line } from 'vue-chartjs';
 
 // Register Chart.js components
@@ -152,7 +165,9 @@ const getStatusBadgeVariant = (rate: number) => {
             <!-- Header section -->
             <div class="flex flex-col items-start justify-between gap-4 border-b border-border/40 pb-5 md:flex-row md:items-center">
                 <div>
-                    <h1 class="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-3xl font-extrabold tracking-tight text-transparent">
+                    <h1
+                        class="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-3xl font-extrabold tracking-tight text-transparent"
+                    >
                         {{ __('Attendance Dashboard') }}
                     </h1>
                     <p class="mt-1 text-sm text-muted-foreground">{{ __('Detailed performance reporting for attendance') }}</p>
@@ -163,7 +178,9 @@ const getStatusBadgeVariant = (rate: number) => {
             <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 <!-- KPI 1: Total Sessions -->
                 <Card class="group relative overflow-hidden border border-border/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div class="absolute top-0 right-0 p-6 text-indigo-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10">
+                    <div
+                        class="absolute top-0 right-0 p-6 text-indigo-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10"
+                    >
                         <Layers class="h-24 w-24" />
                     </div>
                     <CardHeader class="flex flex-row items-center justify-between pb-2">
@@ -180,7 +197,9 @@ const getStatusBadgeVariant = (rate: number) => {
 
                 <!-- KPI 2: Sessions This Month -->
                 <Card class="group relative overflow-hidden border border-border/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div class="absolute top-0 right-0 p-6 text-amber-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10">
+                    <div
+                        class="absolute top-0 right-0 p-6 text-amber-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10"
+                    >
                         <Calendar class="h-24 w-24" />
                     </div>
                     <CardHeader class="flex flex-row items-center justify-between pb-2">
@@ -197,7 +216,9 @@ const getStatusBadgeVariant = (rate: number) => {
 
                 <!-- KPI 3: Overall Attendance Rate -->
                 <Card class="group relative overflow-hidden border border-border/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div class="absolute top-0 right-0 p-6 text-emerald-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10">
+                    <div
+                        class="absolute top-0 right-0 p-6 text-emerald-500 opacity-5 transition-all duration-300 group-hover:scale-110 dark:opacity-10"
+                    >
                         <TrendingUp class="h-24 w-24" />
                     </div>
                     <CardHeader class="flex flex-row items-center justify-between pb-2">
@@ -208,15 +229,29 @@ const getStatusBadgeVariant = (rate: number) => {
                     </CardHeader>
                     <CardContent>
                         <div class="flex items-baseline gap-2">
-                            <span class="text-3xl font-extrabold tracking-tight text-foreground"> {{ props.kpiStats.overall_attendance_rate }}% </span>
+                            <span class="text-3xl font-extrabold tracking-tight text-foreground">
+                                {{ props.kpiStats.overall_attendance_rate }}%
+                            </span>
                             <Badge variant="outline" :class="getStatusBadgeVariant(props.kpiStats.overall_attendance_rate)">
-                                {{ props.kpiStats.overall_attendance_rate >= 80 ? __('Excellent') : props.kpiStats.overall_attendance_rate >= 60 ? __('Good') : __('Needs Focus') }}
+                                {{
+                                    props.kpiStats.overall_attendance_rate >= 80
+                                        ? __('Excellent')
+                                        : props.kpiStats.overall_attendance_rate >= 60
+                                          ? __('Good')
+                                          : __('Needs Focus')
+                                }}
                             </Badge>
                         </div>
                         <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                             <div
                                 class="h-full rounded-full transition-all duration-500"
-                                :class="props.kpiStats.overall_attendance_rate >= 80 ? 'bg-emerald-500' : props.kpiStats.overall_attendance_rate >= 60 ? 'bg-sky-500' : 'bg-amber-500'"
+                                :class="
+                                    props.kpiStats.overall_attendance_rate >= 80
+                                        ? 'bg-emerald-500'
+                                        : props.kpiStats.overall_attendance_rate >= 60
+                                          ? 'bg-sky-500'
+                                          : 'bg-amber-500'
+                                "
                                 :style="{ width: props.kpiStats.overall_attendance_rate + '%' }"
                             ></div>
                         </div>
@@ -271,11 +306,7 @@ const getStatusBadgeVariant = (rate: number) => {
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-sm font-medium text-muted-foreground">{{ __('Month') }}:</label>
-                            <input 
-                                type="month" 
-                                v-model="selectedMonth" 
-                                class="rounded-md border border-border bg-background px-3 py-1.5 text-sm"
-                            />
+                            <input type="month" v-model="selectedMonth" class="rounded-md border border-border bg-background px-3 py-1.5 text-sm" />
                         </div>
                     </CardHeader>
                     <CardContent class="h-[320px] pt-4">

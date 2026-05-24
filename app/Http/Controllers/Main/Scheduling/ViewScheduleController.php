@@ -39,6 +39,26 @@ class ViewScheduleController extends Controller
         ]);
     }
 
+    public function events(Request $request)
+    {
+        $admin = $request->user();
+        
+        // Scope events to the authenticated admin
+        $schedules = Schedule::forAdmin($admin)->get();
+        
+        $events = $schedules->map(function ($schedule) {
+            return [
+                'id' => (string) $schedule->id,
+                'title' => $schedule->name,
+                'start' => $schedule->date->format('Y-m-d') . ' ' . substr($schedule->clock_in, 0, 5),
+                'end' => $schedule->date->format('Y-m-d') . ' ' . substr($schedule->clock_out, 0, 5),
+                'calendarId' => $schedule->manageable_type ?? 'default',
+            ];
+        });
+
+        return response()->json($events);
+    }
+
     public function create(): Response
     {
         $regions = Region::orderBy('name')->get(['id', 'name']);
