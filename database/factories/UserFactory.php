@@ -25,6 +25,9 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'uuid' => (string) Str::uuid(),
+            'group_id' => null, // Set in seeder
+            'category' => fake()->randomElement(['pre-teenager', 'teenager', 'adult']),
             'name' => fake()->name(),
             'phone_number' => fake()->unique()->numerify('08##########'),
             'password' => static::$password ??= Hash::make('password'),

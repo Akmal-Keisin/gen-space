@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Admin;
 
 class Schedule extends Model
 {
@@ -33,5 +34,55 @@ class Schedule extends Model
     public function attendances(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Attendance::class);
+    }
+
+    public function scopeForAdmin($query, Admin $admin)
+    {
+        if ($admin->hasRole('Super Admin')) {
+            return $query;
+        }
+
+        if ($admin->manageable_type === \App\Constant\ManageableType::REGION['value']) {
+            return $query->where(function ($q) use ($admin) {
+                $q->where(function ($q2) use ($admin) {
+                    $q2->where('manageable_type', 'region')
+                      ->where('manageable_id', $admin->manageable_id);
+                })->orWhere(function ($q2) use ($admin) {
+                    $q2->where('manageable_type', 'village')
+                      ->whereIn('manageable_id', function ($sub) use ($admin) {
+                          $sub->select('id')->from('villages')->where('region_id', $admin->manageable_id);
+                      });
+                })->orWhere(function ($q2) use ($admin) {
+                    $q2->where('manageable_type', 'group')
+                      ->whereIn('manageable_id', function ($sub) use ($admin) {
+                          $sub->select('groups.id')
+                              ->from('groups')
+                              ->join('villages', 'groups.village_id', '=', 'villages.id')
+                              ->where('villages.region_id', $admin->manageable_id);
+                      });
+                });
+            });
+        }
+
+        if ($admin->manageable_type === \App\Constant\ManageableType::VILLAGE['value']) {
+            return $query->where(function ($q) use ($admin) {
+                $q->where(function ($q2) use ($admin) {
+                    $q2->where('manageable_type', 'village')
+                      ->where('manageable_id', $admin->manageable_id);
+                })->orWhere(function ($q2) use ($admin) {
+                    $q2->where('manageable_type', 'group')
+                      ->whereIn('manageable_id', function ($sub) use ($admin) {
+                          $sub->select('id')->from('groups')->where('village_id', $admin->manageable_id);
+                      });
+                });
+            });
+        }
+
+        if ($admin->manageable_type === \App\Constant\ManageableType::GROUP['value']) {
+            return $query->where('manageable_type', 'group')
+              ->where('manageable_id', $admin->manageable_id);
+        }
+
+        return $query->whereRaw('1 = 0');
     }
 }
