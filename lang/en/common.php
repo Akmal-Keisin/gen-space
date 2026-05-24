@@ -9,6 +9,7 @@ return [
         'user_management' => 'User Management',
         'schedule_management' => 'Schedule Management',
         'scheduling' => 'Scheduling',
+        'attendance' => 'Attendance',
         'security' => [
             'title' => 'Security',
             'admin' => 'Admin',
