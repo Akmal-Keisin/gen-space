@@ -2,11 +2,11 @@
 import InputError from '@/components/custom-ui/typography/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
@@ -42,7 +42,6 @@ interface ScheduleData {
     id: number;
     name: string;
     date: string;
-    open_gate_at: string;
     clock_in: string;
     clock_out: string;
     user_categories: string[];
@@ -57,7 +56,7 @@ interface Scoping {
 }
 
 const props = defineProps<{
-    schedule: { data: ScheduleData };
+    schedule: ScheduleData;
     userCategories: UserCategoryOption[];
     regions: Region[];
     villages: Village[];
@@ -70,18 +69,17 @@ const { __ } = useTrans();
 const page = usePage();
 const user = computed(() => (page.props.auth as any)?.user);
 
-const initialManageableType = props.schedule.data.manageable_type || user.value?.manageable_type || '';
+const initialManageableType = props.schedule.manageable_type || user.value?.manageable_type || '';
 const initialRegionId = props.scoping.region_id || (props.regions.length === 1 ? props.regions[0].id : '');
 const initialVillageId = props.scoping.village_id || (props.villages.length === 1 ? props.villages[0].id : '');
 const initialGroupId = props.scoping.group_id || (props.groups.length === 1 ? props.groups[0].id : '');
 
 const form = useForm({
-    name: props.schedule.data.name,
-    date: props.schedule.data.date,
-    open_gate_at: props.schedule.data.open_gate_at,
-    clock_in: props.schedule.data.clock_in,
-    clock_out: props.schedule.data.clock_out,
-    user_categories: props.schedule.data.user_categories,
+    name: props.schedule.name,
+    date: props.schedule.date,
+    clock_in: props.schedule.clock_in,
+    clock_out: props.schedule.clock_out,
+    user_categories: props.schedule.user_categories,
     manageable_type: initialManageableType,
     region_id: initialRegionId as any,
     village_id: initialVillageId as any,
@@ -94,19 +92,19 @@ const filteredManageableTypes = computed(() => {
     if (!userVal.manageable_type) return props.manageableTypes;
 
     if (userVal.manageable_type === 'region') {
-        return props.manageableTypes.filter(t => ['region', 'village', 'group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['region', 'village', 'group'].includes(t.value));
     }
     if (userVal.manageable_type === 'village') {
-        return props.manageableTypes.filter(t => ['village', 'group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['village', 'group'].includes(t.value));
     }
     if (userVal.manageable_type === 'group') {
-        return props.manageableTypes.filter(t => ['group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['group'].includes(t.value));
     }
     return [];
 });
 
 function submit() {
-    form.put(route('scheduling.update', props.schedule.data.id), {
+    form.put(route('scheduling.update', props.schedule.id), {
         preserveScroll: true,
     });
 }
@@ -132,26 +130,35 @@ const filteredGroups = computed(() => {
     return props.groups.filter((v) => v.village_id === Number(form.village_id));
 });
 
-watch(() => form.manageable_type, (newVal, oldVal) => {
-    if (oldVal !== undefined) {
-        form.region_id = '';
-        form.village_id = '';
-        form.group_id = '';
-    }
-});
+watch(
+    () => form.manageable_type,
+    (newVal, oldVal) => {
+        if (oldVal !== undefined) {
+            form.region_id = '';
+            form.village_id = '';
+            form.group_id = '';
+        }
+    },
+);
 
-watch(() => form.region_id, (newVal, oldVal) => {
-    if (oldVal !== undefined) {
-        form.village_id = '';
-        form.group_id = '';
-    }
-});
+watch(
+    () => form.region_id,
+    (newVal, oldVal) => {
+        if (oldVal !== undefined) {
+            form.village_id = '';
+            form.group_id = '';
+        }
+    },
+);
 
-watch(() => form.village_id, (newVal, oldVal) => {
-    if (oldVal !== undefined) {
-        form.group_id = '';
-    }
-});
+watch(
+    () => form.village_id,
+    (newVal, oldVal) => {
+        if (oldVal !== undefined) {
+            form.group_id = '';
+        }
+    },
+);
 </script>
 
 <template>
@@ -178,7 +185,13 @@ watch(() => form.village_id, (newVal, oldVal) => {
                         <div class="grid gap-6 md:grid-cols-2">
                             <div class="grid gap-2">
                                 <Label for="name">{{ __('scheduling.label_name') }}</Label>
-                                <Input id="name" v-model="form.name" type="text" :placeholder="__('scheduling.placeholder_name')" :aria-invalid="!!form.errors.name" />
+                                <Input
+                                    id="name"
+                                    v-model="form.name"
+                                    type="text"
+                                    :placeholder="__('scheduling.placeholder_name')"
+                                    :aria-invalid="!!form.errors.name"
+                                />
                                 <InputError :message="form.errors.name" />
                             </div>
 
@@ -186,12 +199,6 @@ watch(() => form.village_id, (newVal, oldVal) => {
                                 <Label for="date">{{ __('scheduling.label_date') }}</Label>
                                 <Input id="date" v-model="form.date" type="date" :aria-invalid="!!form.errors.date" />
                                 <InputError :message="form.errors.date" />
-                            </div>
-
-                            <div class="grid gap-2">
-                                <Label for="open_gate_at">{{ __('scheduling.label_open_gate_at') }}</Label>
-                                <Input id="open_gate_at" v-model="form.open_gate_at" type="time" :aria-invalid="!!form.errors.open_gate_at" />
-                                <InputError :message="form.errors.open_gate_at" />
                             </div>
 
                             <div class="grid gap-2">
@@ -216,7 +223,7 @@ watch(() => form.village_id, (newVal, oldVal) => {
                                         :checked="form.user_categories.includes(category.value)"
                                         @update:checked="toggleCategory(category.value)"
                                     />
-                                    <Label :for="category.value" class="text-sm font-normal cursor-pointer">
+                                    <Label :for="category.value" class="cursor-pointer text-sm font-normal">
                                         {{ category.label }}
                                     </Label>
                                 </div>
@@ -226,7 +233,9 @@ watch(() => form.village_id, (newVal, oldVal) => {
 
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="manageable_type">Scope <span v-if="!!$page.props.auth.user?.manageable_type" class="text-destructive">*</span></Label>
+                                <Label for="manageable_type"
+                                    >Scope <span v-if="!!$page.props.auth.user?.manageable_type" class="text-destructive">*</span></Label
+                                >
                                 <select
                                     id="manageable_type"
                                     v-model="form.manageable_type"

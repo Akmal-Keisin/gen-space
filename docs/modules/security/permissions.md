@@ -8,8 +8,8 @@ Provides a **read-only** listing of all defined permission strings. Permissions 
 
 ## 2. Permission Required
 
-| Operation | Permission String |
-|---|---|
+| Operation | Permission String           |
+| --------- | --------------------------- |
 | View list | `security.permissions:view` |
 
 ---
@@ -18,9 +18,9 @@ Provides a **read-only** listing of all defined permission strings. Permissions 
 
 Prefix: `/security/permissions`, name prefix: `security.permissions.`
 
-| Method | URI | Route Name | Controller |
-|---|---|---|---|
-| GET | `/security/permissions` | `security.permissions.index` | `ViewPermissionController@index` |
+| Method | URI                     | Route Name                   | Controller                       |
+| ------ | ----------------------- | ---------------------------- | -------------------------------- |
+| GET    | `/security/permissions` | `security.permissions.index` | `ViewPermissionController@index` |
 
 ---
 
@@ -28,12 +28,12 @@ Prefix: `/security/permissions`, name prefix: `security.permissions.`
 
 Table: `permissions` (Spatie)
 
-| Column | Type | Notes |
-|---|---|---|
-| `id` | bigint unsigned | PK |
-| `name` | string | Permission string (e.g., `master-data.region:view`) |
-| `guard_name` | string | `admin` |
-| `created_at` / `updated_at` | timestamp | |
+| Column                      | Type            | Notes                                               |
+| --------------------------- | --------------- | --------------------------------------------------- |
+| `id`                        | bigint unsigned | PK                                                  |
+| `name`                      | string          | Permission string (e.g., `master-data.region:view`) |
+| `guard_name`                | string          | `admin`                                             |
+| `created_at` / `updated_at` | timestamp       |                                                     |
 
 Full schema: [database_structure.md](../../../database/database_structure.md#permissions)
 
@@ -49,16 +49,16 @@ For the full reference, see: [auth-and-security.md — All Permission Strings](.
 
 ## 6. Backend Components
 
-| Type | File |
-|---|---|
+| Type            | File                                                                    |
+| --------------- | ----------------------------------------------------------------------- |
 | View Controller | `app/Http/Controllers/Security/Permission/ViewPermissionController.php` |
 
 ---
 
 ## 7. Frontend Page
 
-| Vue Page | Route |
-|---|---|
+| Vue Page                                           | Route                       |
+| -------------------------------------------------- | --------------------------- |
 | `resources/js/pages/Security/Permission/Index.vue` | `GET /security/permissions` |
 
 **Props**: `permissions` (all permissions, grouped by module)

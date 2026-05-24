@@ -18,6 +18,7 @@ erDiagram
     users ||--o| user_education_college : "has one"
     users ||--o| user_job_data : "has one"
     users ||--o| user_marriage_data : "has one"
+    users ||--o{ attendances : "has many"
     
     regions ||--o{ villages : "contains"
     villages ||--o{ groups : "contains"
@@ -25,6 +26,9 @@ erDiagram
 
     admins }|--o| regions : "manages (polymorphic)"
     schedules }|--o| regions : "belongs to (polymorphic)"
+    schedules ||--o| attendances : "has one"
+    attendances ||--o{ attendance_users : "has many"
+    attendance_users }|--|| users : "belongs to"
 ```
 
 ---
@@ -255,7 +259,6 @@ Represents schedules with potential polymorphic regional scope.
 | `id`              | `bigint unsigned`          |    No    |   Primary   | Unique identifier                                                   |
 | `name`            | `string`                   |    No    |      -      | Name of the scheduled event                                         |
 | `date`            | `date`                     |    No    |      -      | Event date                                                          |
-| `open_gate_at`    | `time`                     |    No    |      -      | Gateway opening time                                                |
 | `clock_in`        | `time`                     |    No    |      -      | Event start/clock-in time limit                                     |
 | `clock_out`       | `time`                     |    No    |      -      | Event finish/clock-out time limit                                   |
 | `user_categories` | `jsonb`                    |    No    |      -      | Targets specific user category enums                                |
@@ -264,6 +267,37 @@ Represents schedules with potential polymorphic regional scope.
 | `created_at`      | `timestamp with time zone` |   Yes    |      -      | Record creation timestamp                                           |
 | `updated_at`      | `timestamp with time zone` |   Yes    |      -      | Record update timestamp                                             |
 | `deleted_at`      | `timestamp with time zone` |   Yes    |      -      | Soft deletion timestamp                                             |
+
+---
+
+### `attendances`
+Represents an opened attendance session for a schedule.
+
+| Column        | Type                       | Nullable |   Key / Index   | Description                                       |
+| :------------ | :------------------------- | :------: | :-------------: | :------------------------------------------------ |
+| `id`          | `bigint unsigned`          |    No    |     Primary     | Unique identifier                                 |
+| `schedule_id` | `bigint unsigned`          |    No    | Unique, Foreign | Reference to `schedules.id` (on delete cascade)   |
+| `schedule_snapshot` | `jsonb`              |    No    |        -        | Snapshot of schedule data                         |
+| `date`        | `date`                     |    No    |        -        | Date the session was created                      |
+| `created_at`  | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                         |
+| `updated_at`  | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                           |
+
+---
+
+### `attendance_users`
+Stores pre-assigned eligible users for an attendance session and tracks their check-in status.
+
+| Column        | Type                       | Nullable |   Key / Index   | Description                                       |
+| :------------ | :------------------------- | :------: | :-------------: | :------------------------------------------------ |
+| `id`          | `bigint unsigned`          |    No    |     Primary     | Unique identifier                                 |
+| `attendance_id`| `bigint unsigned`         |    No    | Foreign (Index) | Reference to `attendances.id` (on delete cascade) |
+| `user_id`     | `bigint unsigned`          |    No    | Foreign (Index) | Reference to `users.id` (on delete cascade)       |
+| `status`      | `string`                   |    No    |        -        | Status (`pending`, `early`, `on-time`, `late`)    |
+| `attended_at` | `timestamp with time zone` |   Yes    |        -        | Time the scan occurred (stored in UTC)            |
+| `created_at`  | `timestamp with time zone` |   Yes    |        -        | Record creation timestamp                         |
+| `updated_at`  | `timestamp with time zone` |   Yes    |        -        | Record update timestamp                           |
+
+*Unique Constraint*: `[attendance_id, user_id]` (prevents duplicate attendee assignments)
 
 ---
 

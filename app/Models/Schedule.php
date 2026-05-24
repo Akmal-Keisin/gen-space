@@ -15,7 +15,6 @@ class Schedule extends Model
         'date',
         'clock_in',
         'clock_out',
-        'open_gate_at',
         'user_categories',
         'manageable_type',
         'manageable_id',
@@ -29,5 +28,10 @@ class Schedule extends Model
     public function manageable(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function attendances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Attendance::class);
     }
 }

@@ -14,11 +14,11 @@ All security routes live under `/security/` and require the relevant `security.*
 
 ## 2. Sub-modules
 
-| Sub-module | Spec | Description |
-|---|---|---|
-| Admins | [admins.md](./admins.md) | Admin account CRUD + manageable assignment |
-| Roles | [roles.md](./roles.md) | Role CRUD + permission sync |
-| Permissions | [permissions.md](./permissions.md) | Read-only permission listing |
+| Sub-module  | Spec                               | Description                                |
+| ----------- | ---------------------------------- | ------------------------------------------ |
+| Admins      | [admins.md](./admins.md)           | Admin account CRUD + manageable assignment |
+| Roles       | [roles.md](./roles.md)             | Role CRUD + permission sync                |
+| Permissions | [permissions.md](./permissions.md) | Read-only permission listing               |
 
 ---
 

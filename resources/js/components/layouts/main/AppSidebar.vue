@@ -43,6 +43,12 @@ const data = computed(() => ({
             url: route('scheduling.index'),
             isActive: true,
         },
+        {
+            title: __('attendance.title') as string,
+            icon: CalendarDays, // Or a different icon like Scan/Clock
+            url: route('attendance.index'),
+            isActive: true,
+        },
     ],
     navSecurity: [
         { title: __('common.sidebar.security.admin') as string, url: route('security.admins.index'), icon: UserCog, isActive: true },

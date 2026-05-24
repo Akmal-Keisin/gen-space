@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\Main\Scheduling\ActionDeleteScheduleController;
+use App\Http\Controllers\Main\Scheduling\ActionScanAttendanceController;
 use App\Http\Controllers\Main\Scheduling\ActionStoreScheduleController;
 use App\Http\Controllers\Main\Scheduling\ActionUpdateScheduleController;
+use App\Http\Controllers\Main\Scheduling\ViewScannerController;
 use App\Http\Controllers\Main\Scheduling\ViewScheduleController;
 use Illuminate\Support\Facades\Route;
 

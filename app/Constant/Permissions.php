@@ -106,6 +106,19 @@ class Permissions
         ],
     ];
 
+    // Main: Attendance
+    const MAIN_ATTENDANCE = [
+        'moduleName' => 'Attendance',
+        'permissions' => [
+            'attendance:view',
+            'attendance:create',
+            'attendance:edit',
+            'attendance:delete',
+            'attendance:detail',
+            'attendance:scan',
+        ],
+    ];
+
     /**
      * Return all contant value list as array
      */

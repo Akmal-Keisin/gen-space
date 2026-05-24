@@ -8,13 +8,13 @@ Manages admin accounts for the GenSpace admin panel. Each admin can be assigned 
 
 ## 2. Permissions Required
 
-| Operation | Permission String |
-|---|---|
-| View list | `security.admins:view` |
+| Operation   | Permission String        |
+| ----------- | ------------------------ |
+| View list   | `security.admins:view`   |
 | View detail | `security.admins:detail` |
-| Create | `security.admins:create` |
-| Edit | `security.admins:edit` |
-| Delete | `security.admins:delete` |
+| Create      | `security.admins:create` |
+| Edit        | `security.admins:edit`   |
+| Delete      | `security.admins:delete` |
 
 ---
 
@@ -22,15 +22,15 @@ Manages admin accounts for the GenSpace admin panel. Each admin can be assigned 
 
 Prefix: `/security/admins`, name prefix: `security.admins.`
 
-| Method | URI | Route Name | Controller |
-|---|---|---|---|
-| GET | `/security/admins` | `security.admins.index` | `ViewAdminController@index` |
-| GET | `/security/admins/create` | `security.admins.create` | `ViewAdminController@create` |
-| POST | `/security/admins` | `security.admins.store` | `ActionStoreAdminController` |
-| GET | `/security/admins/{admin}/edit` | `security.admins.edit` | `ViewAdminController@edit` |
-| PUT | `/security/admins/{admin}` | `security.admins.update` | `ActionUpdateAdminController` |
-| GET | `/security/admins/{admin}` | `security.admins.show` | `ViewAdminController@show` |
-| DELETE | `/security/admins/{admin}` | `security.admins.destroy` | `ActionDeleteAdminController` |
+| Method | URI                             | Route Name                | Controller                    |
+| ------ | ------------------------------- | ------------------------- | ----------------------------- |
+| GET    | `/security/admins`              | `security.admins.index`   | `ViewAdminController@index`   |
+| GET    | `/security/admins/create`       | `security.admins.create`  | `ViewAdminController@create`  |
+| POST   | `/security/admins`              | `security.admins.store`   | `ActionStoreAdminController`  |
+| GET    | `/security/admins/{admin}/edit` | `security.admins.edit`    | `ViewAdminController@edit`    |
+| PUT    | `/security/admins/{admin}`      | `security.admins.update`  | `ActionUpdateAdminController` |
+| GET    | `/security/admins/{admin}`      | `security.admins.show`    | `ViewAdminController@show`    |
+| DELETE | `/security/admins/{admin}`      | `security.admins.destroy` | `ActionDeleteAdminController` |
 
 ---
 
@@ -38,17 +38,17 @@ Prefix: `/security/admins`, name prefix: `security.admins.`
 
 Table: `admins`
 
-| Column | Type | Notes |
-|---|---|---|
-| `id` | bigint unsigned | PK |
-| `name` | string | Display name |
-| `username` | string | Unique login credential |
-| `password` | string | Hashed |
-| `is_region_admin` | boolean | `true` = geo-scoped admin (default: `false`) |
-| `manageable_id` | bigint unsigned | FK to geo-entity (nullable) |
-| `manageable_type` | string | `region`, `village`, or `group` (nullable) |
-| `remember_token` | string | Session token |
-| `created_at` / `updated_at` | timestampTz | |
+| Column                      | Type            | Notes                                        |
+| --------------------------- | --------------- | -------------------------------------------- |
+| `id`                        | bigint unsigned | PK                                           |
+| `name`                      | string          | Display name                                 |
+| `username`                  | string          | Unique login credential                      |
+| `password`                  | string          | Hashed                                       |
+| `is_region_admin`           | boolean         | `true` = geo-scoped admin (default: `false`) |
+| `manageable_id`             | bigint unsigned | FK to geo-entity (nullable)                  |
+| `manageable_type`           | string          | `region`, `village`, or `group` (nullable)   |
+| `remember_token`            | string          | Session token                                |
+| `created_at` / `updated_at` | timestampTz     |                                              |
 
 Full schema: [database_structure.md](../../../database/database_structure.md#admins)
 
@@ -80,27 +80,27 @@ Full schema: [database_structure.md](../../../database/database_structure.md#adm
 
 ## 6. Backend Components
 
-| Type | File |
-|---|---|
-| View Controller | `app/Http/Controllers/Security/Admin/ViewAdminController.php` |
-| Store Action | `app/Http/Controllers/Security/Admin/ActionStoreAdminController.php` |
-| Update Action | `app/Http/Controllers/Security/Admin/ActionUpdateAdminController.php` |
-| Delete Action | `app/Http/Controllers/Security/Admin/ActionDeleteAdminController.php` |
-| Store Request | `app/Http/Requests/Security/StoreAdminRequest.php` |
-| Update Request | `app/Http/Requests/Security/UpdateAdminRequest.php` |
-| API Resource | `app/Http/Resources/AdminResource.php` |
-| Model | `app/Models/Admin.php` |
+| Type            | File                                                                  |
+| --------------- | --------------------------------------------------------------------- |
+| View Controller | `app/Http/Controllers/Security/Admin/ViewAdminController.php`         |
+| Store Action    | `app/Http/Controllers/Security/Admin/ActionStoreAdminController.php`  |
+| Update Action   | `app/Http/Controllers/Security/Admin/ActionUpdateAdminController.php` |
+| Delete Action   | `app/Http/Controllers/Security/Admin/ActionDeleteAdminController.php` |
+| Store Request   | `app/Http/Requests/Security/StoreAdminRequest.php`                    |
+| Update Request  | `app/Http/Requests/Security/UpdateAdminRequest.php`                   |
+| API Resource    | `app/Http/Resources/AdminResource.php`                                |
+| Model           | `app/Models/Admin.php`                                                |
 
 ---
 
 ## 7. Frontend Pages
 
-| Vue Page | Route |
-|---|---|
-| `resources/js/pages/Security/Admin/Index.vue` | `GET /security/admins` |
-| `resources/js/pages/Security/Admin/Create.vue` | `GET /security/admins/create` |
-| `resources/js/pages/Security/Admin/Edit.vue` | `GET /security/admins/{admin}/edit` |
-| `resources/js/pages/Security/Admin/Show.vue` | `GET /security/admins/{admin}` |
+| Vue Page                                       | Route                               |
+| ---------------------------------------------- | ----------------------------------- |
+| `resources/js/pages/Security/Admin/Index.vue`  | `GET /security/admins`              |
+| `resources/js/pages/Security/Admin/Create.vue` | `GET /security/admins/create`       |
+| `resources/js/pages/Security/Admin/Edit.vue`   | `GET /security/admins/{admin}/edit` |
+| `resources/js/pages/Security/Admin/Show.vue`   | `GET /security/admins/{admin}`      |
 
 **Index props**: `admins` (paginated `AdminResource`), `can {create, edit, delete, detail}`
 

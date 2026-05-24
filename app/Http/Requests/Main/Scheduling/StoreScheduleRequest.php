@@ -29,7 +29,6 @@ class StoreScheduleRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'date' => ['required', 'date'],
-            'open_gate_at' => ['required', 'date_format:H:i', 'before:clock_in'],
             'clock_in' => ['required', 'date_format:H:i'],
             'clock_out' => ['required', 'date_format:H:i', 'after:clock_in'],
             'user_categories' => ['required', 'array'],
@@ -57,7 +56,8 @@ class StoreScheduleRequest extends FormRequest
                 }
             ],
             'region_id' => [
-                Rule::requiredIf(fn () => in_array($this->manageable_type, ['region', 'village', 'group'])),
+                Rule::requiredIf(fn() => in_array($this->manageable_type, ['region', 'village', 'group'])),
+                'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {
                     if ($user?->manageable_type === 'region') {
@@ -79,7 +79,8 @@ class StoreScheduleRequest extends FormRequest
                 'exists:regions,id',
             ],
             'village_id' => [
-                Rule::requiredIf(fn () => in_array($this->manageable_type, ['village', 'group'])),
+                Rule::requiredIf(fn() => in_array($this->manageable_type, ['village', 'group'])),
+                'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {
                     if ($user?->manageable_type === 'village') {
@@ -96,7 +97,8 @@ class StoreScheduleRequest extends FormRequest
                 'exists:villages,id',
             ],
             'group_id' => [
-                Rule::requiredIf(fn () => $this->manageable_type === 'group'),
+                Rule::requiredIf(fn() => $this->manageable_type === 'group'),
+                'nullable',
                 'integer',
                 function ($attribute, $value, $fail) use ($user) {
                     if ($user?->manageable_type === 'group') {

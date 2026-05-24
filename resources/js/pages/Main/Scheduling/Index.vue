@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
 import { Link, router } from '@inertiajs/vue3';
-import { Pencil, Plus, Search, Trash2, Eye } from 'lucide-vue-next';
+import { Eye, Pencil, Plus, Search, Trash2 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 
 interface Schedule {

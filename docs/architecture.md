@@ -2,17 +2,17 @@
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Backend framework | Laravel 13 (PHP 8.2+) |
-| Frontend framework | Vue 3 + TypeScript |
-| Frontend ↔ Backend bridge | Inertia.js v2 |
-| UI components | Reka UI + Tailwind CSS v4 |
-| RBAC | Spatie Laravel Permission v6 |
-| Data import | Maatwebsite Excel v3.1 (PhpSpreadsheet) |
-| Type-safe routes (frontend) | Ziggy v2 |
-| Build tool | Vite 6 |
-| SSR support | Inertia SSR (`ssr.ts`) |
+| Layer                       | Technology                              |
+| --------------------------- | --------------------------------------- |
+| Backend framework           | Laravel 13 (PHP 8.2+)                   |
+| Frontend framework          | Vue 3 + TypeScript                      |
+| Frontend ↔ Backend bridge   | Inertia.js v2                           |
+| UI components               | Reka UI + Tailwind CSS v4               |
+| RBAC                        | Spatie Laravel Permission v6            |
+| Data import                 | Maatwebsite Excel v3.1 (PhpSpreadsheet) |
+| Type-safe routes (frontend) | Ziggy v2                                |
+| Build tool                  | Vite 6                                  |
+| SSR support                 | Inertia SSR (`ssr.ts`)                  |
 
 ---
 
@@ -80,10 +80,10 @@ GenSpace follows a deliberate single-responsibility naming pattern:
 
 GenSpace uses **two separate Laravel auth guards**:
 
-| Guard | Model | Table | Purpose |
-|---|---|---|---|
-| `admin` | `App\Models\Admin` | `admins` | Admin panel — current web application |
-| `web` | `App\Models\User` | `users` | Reserved for future user-facing mobile app or separate platform |
+| Guard   | Model              | Table    | Purpose                                                         |
+| ------- | ------------------ | -------- | --------------------------------------------------------------- |
+| `admin` | `App\Models\Admin` | `admins` | Admin panel — current web application                           |
+| `web`   | `App\Models\User`  | `users`  | Reserved for future user-facing mobile app or separate platform |
 
 This separation ensures that adding a user-facing app in the future does not conflict with admin authentication. The `web` guard is intentionally kept isolated from the current admin panel.
 
@@ -114,22 +114,22 @@ Each `Admin` has:
 
 Four Eloquent global scopes are applied automatically:
 
-| Scope | File | Model | Applied at |
-|---|---|---|---|
-| `RegionScope` | `app/Scope/RegionScope.php` | `Region` | Boot (registered in model) |
-| `VillageScope` | `app/Scope/VillageScope.php` | `Village` | Boot (registered in model) |
-| `GroupScope` | `app/Scope/GroupScope.php` | `Group` | Boot (registered in model) |
-| `UserScope` | `app/Scope/UserScope.php` | `User` | Boot via `static::addGlobalScope()` |
+| Scope          | File                         | Model     | Applied at                          |
+| -------------- | ---------------------------- | --------- | ----------------------------------- |
+| `RegionScope`  | `app/Scope/RegionScope.php`  | `Region`  | Boot (registered in model)          |
+| `VillageScope` | `app/Scope/VillageScope.php` | `Village` | Boot (registered in model)          |
+| `GroupScope`   | `app/Scope/GroupScope.php`   | `Group`   | Boot (registered in model)          |
+| `UserScope`    | `app/Scope/UserScope.php`    | `User`    | Boot via `static::addGlobalScope()` |
 
 ### Scope Visibility Matrix
 
-| Admin Type | Sees Regions | Sees Villages | Sees Groups | Sees Users |
-|---|---|---|---|---|
-| Super Admin | All | All | All | All |
-| Region Admin | Own region only | Villages in own region | Groups in own region | Users in own region |
-| Village Admin | Parent region | Own village only | Groups in own village | Users in own village |
-| Group Admin | Parent region | Parent village | Own group only | Users in own group |
-| Other (no manageable) | None | None | None | None |
+| Admin Type            | Sees Regions    | Sees Villages          | Sees Groups           | Sees Users           |
+| --------------------- | --------------- | ---------------------- | --------------------- | -------------------- |
+| Super Admin           | All             | All                    | All                   | All                  |
+| Region Admin          | Own region only | Villages in own region | Groups in own region  | Users in own region  |
+| Village Admin         | Parent region   | Own village only       | Groups in own village | Users in own village |
+| Group Admin           | Parent region   | Parent village         | Own group only        | Users in own group   |
+| Other (no manageable) | None            | None                   | None                  | None                 |
 
 > See [auth-and-security.md](./auth-and-security.md) for scope implementation details.
 
@@ -164,12 +164,12 @@ ManageableType::GROUP   = ['value' => 'group',   'model' => 'App\Models\Group']
 
 Every page receives these shared props via `HandleInertiaRequests::share()`:
 
-| Prop | Type | Description |
-|---|---|---|
-| `auth.user` | `Admin\|null` | Currently authenticated admin |
-| `ziggy` | `object` | All named routes for frontend use |
-| `sidebarOpen` | `boolean` | Sidebar state from cookie |
-| `locale` | `string` | Current app locale |
-| `translations` | `object` | PHP lang file translations |
-| `name` | `string` | App name |
-| `quote` | `{message, author}` | Random inspiring quote |
+| Prop           | Type                | Description                       |
+| -------------- | ------------------- | --------------------------------- |
+| `auth.user`    | `Admin\|null`       | Currently authenticated admin     |
+| `ziggy`        | `object`            | All named routes for frontend use |
+| `sidebarOpen`  | `boolean`           | Sidebar state from cookie         |
+| `locale`       | `string`            | Current app locale                |
+| `translations` | `object`            | PHP lang file translations        |
+| `name`         | `string`            | App name                          |
+| `quote`        | `{message, author}` | Random inspiring quote            |

@@ -8,12 +8,12 @@ Manages Spatie permission roles. Roles are named groups of permissions. Each adm
 
 ## 2. Permissions Required
 
-| Operation | Permission String |
-|---|---|
-| View list | `security.roles:view` |
-| Create | `security.roles:create` |
-| Edit + sync permissions | `security.roles:edit` |
-| Delete | `security.roles:delete` |
+| Operation               | Permission String       |
+| ----------------------- | ----------------------- |
+| View list               | `security.roles:view`   |
+| Create                  | `security.roles:create` |
+| Edit + sync permissions | `security.roles:edit`   |
+| Delete                  | `security.roles:delete` |
 
 ---
 
@@ -21,14 +21,14 @@ Manages Spatie permission roles. Roles are named groups of permissions. Each adm
 
 Prefix: `/security/roles`, name prefix: `security.roles.`
 
-| Method | URI | Route Name | Controller |
-|---|---|---|---|
-| GET | `/security/roles` | `security.roles.index` | `ViewRoleController@index` |
-| GET | `/security/roles/create` | `security.roles.create` | `ViewRoleController@create` |
-| POST | `/security/roles` | `security.roles.store` | `ActionStoreRoleController` |
-| GET | `/security/roles/{role}/edit` | `security.roles.edit` | `ViewRoleController@edit` |
-| PUT | `/security/roles/{role}` | `security.roles.update` | `ActionUpdateRoleController` |
-| DELETE | `/security/roles/{role}` | `security.roles.destroy` | `ActionDeleteRoleController` |
+| Method | URI                           | Route Name               | Controller                   |
+| ------ | ----------------------------- | ------------------------ | ---------------------------- |
+| GET    | `/security/roles`             | `security.roles.index`   | `ViewRoleController@index`   |
+| GET    | `/security/roles/create`      | `security.roles.create`  | `ViewRoleController@create`  |
+| POST   | `/security/roles`             | `security.roles.store`   | `ActionStoreRoleController`  |
+| GET    | `/security/roles/{role}/edit` | `security.roles.edit`    | `ViewRoleController@edit`    |
+| PUT    | `/security/roles/{role}`      | `security.roles.update`  | `ActionUpdateRoleController` |
+| DELETE | `/security/roles/{role}`      | `security.roles.destroy` | `ActionDeleteRoleController` |
 
 ---
 
@@ -36,12 +36,12 @@ Prefix: `/security/roles`, name prefix: `security.roles.`
 
 Table: `roles` (Spatie)
 
-| Column | Type | Notes |
-|---|---|---|
-| `id` | bigint unsigned | PK |
-| `name` | string | Unique role name (e.g., `Super Admin`) |
-| `guard_name` | string | `admin` guard |
-| `created_at` / `updated_at` | timestamp | |
+| Column                      | Type            | Notes                                  |
+| --------------------------- | --------------- | -------------------------------------- |
+| `id`                        | bigint unsigned | PK                                     |
+| `name`                      | string          | Unique role name (e.g., `Super Admin`) |
+| `guard_name`                | string          | `admin` guard                          |
+| `created_at` / `updated_at` | timestamp       |                                        |
 
 Full schema: [database_structure.md](../../../database/database_structure.md#roles)
 
@@ -66,26 +66,26 @@ Full schema: [database_structure.md](../../../database/database_structure.md#rol
 
 ## 6. Backend Components
 
-| Type | File |
-|---|---|
-| View Controller | `app/Http/Controllers/Security/Role/ViewRoleController.php` |
-| Store Action | `app/Http/Controllers/Security/Role/ActionStoreRoleController.php` |
-| Update Action | `app/Http/Controllers/Security/Role/ActionUpdateRoleController.php` |
-| Delete Action | `app/Http/Controllers/Security/Role/ActionDeleteRoleController.php` |
-| Store Request | `app/Http/Requests/Security/StoreRoleRequest.php` |
-| Update Request | `app/Http/Requests/Security/UpdateRoleRequest.php` |
-| API Resource | `app/Http/Resources/RoleResource.php` |
-| Service | `app/Services/PermissionService.php` |
+| Type            | File                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| View Controller | `app/Http/Controllers/Security/Role/ViewRoleController.php`         |
+| Store Action    | `app/Http/Controllers/Security/Role/ActionStoreRoleController.php`  |
+| Update Action   | `app/Http/Controllers/Security/Role/ActionUpdateRoleController.php` |
+| Delete Action   | `app/Http/Controllers/Security/Role/ActionDeleteRoleController.php` |
+| Store Request   | `app/Http/Requests/Security/StoreRoleRequest.php`                   |
+| Update Request  | `app/Http/Requests/Security/UpdateRoleRequest.php`                  |
+| API Resource    | `app/Http/Resources/RoleResource.php`                               |
+| Service         | `app/Services/PermissionService.php`                                |
 
 ---
 
 ## 7. Frontend Pages
 
-| Vue Page | Route |
-|---|---|
-| `resources/js/pages/Security/Role/Index.vue` | `GET /security/roles` |
-| `resources/js/pages/Security/Role/Create.vue` | `GET /security/roles/create` |
-| `resources/js/pages/Security/Role/Edit.vue` | `GET /security/roles/{role}/edit` |
+| Vue Page                                      | Route                             |
+| --------------------------------------------- | --------------------------------- |
+| `resources/js/pages/Security/Role/Index.vue`  | `GET /security/roles`             |
+| `resources/js/pages/Security/Role/Create.vue` | `GET /security/roles/create`      |
+| `resources/js/pages/Security/Role/Edit.vue`   | `GET /security/roles/{role}/edit` |
 
 **Index props**: `roles` (paginated `RoleResource`), `can {create, edit, delete}`
 

@@ -10,15 +10,15 @@ Personal account settings for the authenticated admin. Covers profile updates, p
 
 Middleware: `auth`
 
-| Method | URI | Route Name | Controller | Description |
-|---|---|---|---|---|
-| GET | `/settings` | — | redirect | Redirects to `/settings/profile` |
-| GET | `/settings/profile` | `profile.edit` | `ViewProfileController@index` | Profile edit form |
-| PATCH | `/settings/profile` | `profile.update` | `ActionUpdateProfileController` | Update profile |
-| DELETE | `/settings/profile` | `profile.destroy` | `ActionDestroyProfileController` | Delete own account |
-| GET | `/settings/password` | `password.edit` | `ViewPasswordController@index` | Password change form |
-| PUT | `/settings/password` | `password.update` | `ActionUpdatePasswordController` | Update password |
-| GET | `/settings/appearance` | `appearance` | *(inline Inertia render)* | Appearance settings |
+| Method | URI                    | Route Name        | Controller                       | Description                      |
+| ------ | ---------------------- | ----------------- | -------------------------------- | -------------------------------- |
+| GET    | `/settings`            | —                 | redirect                         | Redirects to `/settings/profile` |
+| GET    | `/settings/profile`    | `profile.edit`    | `ViewProfileController@index`    | Profile edit form                |
+| PATCH  | `/settings/profile`    | `profile.update`  | `ActionUpdateProfileController`  | Update profile                   |
+| DELETE | `/settings/profile`    | `profile.destroy` | `ActionDestroyProfileController` | Delete own account               |
+| GET    | `/settings/password`   | `password.edit`   | `ViewPasswordController@index`   | Password change form             |
+| PUT    | `/settings/password`   | `password.update` | `ActionUpdatePasswordController` | Update password                  |
+| GET    | `/settings/appearance` | `appearance`      | *(inline Inertia render)*        | Appearance settings              |
 
 ---
 
@@ -26,11 +26,11 @@ Middleware: `auth`
 
 Profile and password changes affect the `admins` table:
 
-| Field Updated | Operation |
-|---|---|
-| `name`, `username` | Profile update |
-| `password` | Password update |
-| *(full record)* | Account deletion |
+| Field Updated      | Operation        |
+| ------------------ | ---------------- |
+| `name`, `username` | Profile update   |
+| `password`         | Password update  |
+| *(full record)*    | Account deletion |
 
 ---
 
@@ -52,24 +52,24 @@ Profile and password changes affect the `admins` table:
 
 ## 5. Backend Components
 
-| Type | File |
-|---|---|
-| Profile View | `app/Http/Controllers/Settings/Profile/ViewProfileController.php` |
-| Profile Update | `app/Http/Controllers/Settings/Profile/ActionUpdateProfileController.php` |
-| Profile Destroy | `app/Http/Controllers/Settings/Profile/ActionDestroyProfileController.php` |
-| Password View | `app/Http/Controllers/Settings/Password/ViewPasswordController.php` |
-| Password Update | `app/Http/Controllers/Settings/Password/ActionUpdatePasswordController.php` |
-| Appearance Middleware | `app/Http/Middleware/HandleAppearance.php` |
+| Type                  | File                                                                        |
+| --------------------- | --------------------------------------------------------------------------- |
+| Profile View          | `app/Http/Controllers/Settings/Profile/ViewProfileController.php`           |
+| Profile Update        | `app/Http/Controllers/Settings/Profile/ActionUpdateProfileController.php`   |
+| Profile Destroy       | `app/Http/Controllers/Settings/Profile/ActionDestroyProfileController.php`  |
+| Password View         | `app/Http/Controllers/Settings/Password/ViewPasswordController.php`         |
+| Password Update       | `app/Http/Controllers/Settings/Password/ActionUpdatePasswordController.php` |
+| Appearance Middleware | `app/Http/Middleware/HandleAppearance.php`                                  |
 
 ---
 
 ## 6. Frontend Pages
 
-| Vue Page | Route |
-|---|---|
-| `resources/js/pages/Settings/Profile/Index.vue` (or similar) | `GET /settings/profile` |
-| `resources/js/pages/Settings/Password/Index.vue` (or similar) | `GET /settings/password` |
-| `resources/js/pages/Settings/Appearance/Index.vue` | `GET /settings/appearance` |
+| Vue Page                                                      | Route                      |
+| ------------------------------------------------------------- | -------------------------- |
+| `resources/js/pages/Settings/Profile/Index.vue` (or similar)  | `GET /settings/profile`    |
+| `resources/js/pages/Settings/Password/Index.vue` (or similar) | `GET /settings/password`   |
+| `resources/js/pages/Settings/Appearance/Index.vue`            | `GET /settings/appearance` |
 
 **Profile props**: `mustVerifyEmail` (bool), `status` (flash message string)
 

@@ -14,12 +14,12 @@ This hierarchy is the backbone of all data scoping in the application. Every adm
 
 ## 2. Sub-modules
 
-| Sub-module | Spec | Description |
-|---|---|---|
-| Region | [region.md](./region.md) | Top-level geographic entity |
-| Village | [village.md](./village.md) | Belongs to a Region |
-| Group | [group.md](./group.md) | Belongs to a Village |
-| Users | [users/spec.md](./users/spec.md) | Members, belong to a Group |
+| Sub-module | Spec                             | Description                 |
+| ---------- | -------------------------------- | --------------------------- |
+| Region     | [region.md](./region.md)         | Top-level geographic entity |
+| Village    | [village.md](./village.md)       | Belongs to a Region         |
+| Group      | [group.md](./group.md)           | Belongs to a Village        |
+| Users      | [users/spec.md](./users/spec.md) | Members, belong to a Group  |
 
 ---
 
@@ -39,12 +39,12 @@ Defined in `routes/master-data.php`.
 
 See [database/database_structure.md](../../../database/database_structure.md) for full column-level detail.
 
-| Table | Key Relations |
-|---|---|
-| `regions` | Top-level — has many villages |
+| Table      | Key Relations                         |
+| ---------- | ------------------------------------- |
+| `regions`  | Top-level — has many villages         |
 | `villages` | belongs to `regions`, has many groups |
-| `groups` | belongs to `villages`, has many users |
-| `users` | belongs to `groups` |
+| `groups`   | belongs to `villages`, has many users |
+| `users`    | belongs to `groups`                   |
 
 ---
 

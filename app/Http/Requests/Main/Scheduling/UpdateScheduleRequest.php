@@ -29,7 +29,6 @@ class UpdateScheduleRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'date' => ['required', 'date'],
-            'open_gate_at' => ['required', 'date_format:H:i', 'before:clock_in'],
             'clock_in' => ['required', 'date_format:H:i'],
             'clock_out' => ['required', 'date_format:H:i', 'after:clock_in'],
             'user_categories' => ['required', 'array'],

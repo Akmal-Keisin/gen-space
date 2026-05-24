@@ -2,11 +2,11 @@
 import InputError from '@/components/custom-ui/typography/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { useTrans } from '@/composables/useTrans';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 import { computed, watch } from 'vue';
@@ -58,7 +58,6 @@ const initialGroupId = props.groups.length === 1 ? props.groups[0].id : '';
 const form = useForm({
     name: '',
     date: '',
-    open_gate_at: '',
     clock_in: '',
     clock_out: '',
     user_categories: [] as string[],
@@ -74,18 +73,19 @@ const filteredManageableTypes = computed(() => {
     if (!userVal.manageable_type) return props.manageableTypes;
 
     if (userVal.manageable_type === 'region') {
-        return props.manageableTypes.filter(t => ['region', 'village', 'group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['region', 'village', 'group'].includes(t.value));
     }
     if (userVal.manageable_type === 'village') {
-        return props.manageableTypes.filter(t => ['village', 'group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['village', 'group'].includes(t.value));
     }
     if (userVal.manageable_type === 'group') {
-        return props.manageableTypes.filter(t => ['group'].includes(t.value));
+        return props.manageableTypes.filter((t) => ['group'].includes(t.value));
     }
     return [];
 });
 
 function submit() {
+    console.log(form);
     form.post(route('scheduling.store'), {
         preserveScroll: true,
     });
@@ -112,20 +112,29 @@ const filteredGroups = computed(() => {
     return props.groups.filter((v) => v.village_id === Number(form.village_id));
 });
 
-watch(() => form.manageable_type, () => {
-    form.region_id = '';
-    form.village_id = '';
-    form.group_id = '';
-});
+watch(
+    () => form.manageable_type,
+    () => {
+        form.region_id = '';
+        form.village_id = '';
+        form.group_id = '';
+    },
+);
 
-watch(() => form.region_id, () => {
-    form.village_id = '';
-    form.group_id = '';
-});
+watch(
+    () => form.region_id,
+    () => {
+        form.village_id = '';
+        form.group_id = '';
+    },
+);
 
-watch(() => form.village_id, () => {
-    form.group_id = '';
-});
+watch(
+    () => form.village_id,
+    () => {
+        form.group_id = '';
+    },
+);
 </script>
 
 <template>
@@ -152,7 +161,13 @@ watch(() => form.village_id, () => {
                         <div class="grid gap-6 md:grid-cols-2">
                             <div class="grid gap-2">
                                 <Label for="name">{{ __('scheduling.label_name') }}</Label>
-                                <Input id="name" v-model="form.name" type="text" :placeholder="__('scheduling.placeholder_name')" :aria-invalid="!!form.errors.name" />
+                                <Input
+                                    id="name"
+                                    v-model="form.name"
+                                    type="text"
+                                    :placeholder="__('scheduling.placeholder_name')"
+                                    :aria-invalid="!!form.errors.name"
+                                />
                                 <InputError :message="form.errors.name" />
                             </div>
 
@@ -160,12 +175,6 @@ watch(() => form.village_id, () => {
                                 <Label for="date">{{ __('scheduling.label_date') }}</Label>
                                 <Input id="date" v-model="form.date" type="date" :aria-invalid="!!form.errors.date" />
                                 <InputError :message="form.errors.date" />
-                            </div>
-
-                            <div class="grid gap-2">
-                                <Label for="open_gate_at">{{ __('scheduling.label_open_gate_at') }}</Label>
-                                <Input id="open_gate_at" v-model="form.open_gate_at" type="time" :aria-invalid="!!form.errors.open_gate_at" />
-                                <InputError :message="form.errors.open_gate_at" />
                             </div>
 
                             <div class="grid gap-2">
@@ -188,9 +197,9 @@ watch(() => form.village_id, () => {
                                     <Checkbox
                                         :id="category.value"
                                         :checked="form.user_categories.includes(category.value)"
-                                        @update:checked="toggleCategory(category.value)"
+                                        @update:model-value="toggleCategory(category.value)"
                                     />
-                                    <Label :for="category.value" class="text-sm font-normal cursor-pointer">
+                                    <Label :for="category.value" class="cursor-pointer text-sm font-normal">
                                         {{ category.label }}
                                     </Label>
                                 </div>
@@ -200,7 +209,9 @@ watch(() => form.village_id, () => {
 
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="grid gap-2">
-                                <Label for="manageable_type">Scope <span v-if="!!$page.props.auth.user?.manageable_type" class="text-destructive">*</span></Label>
+                                <Label for="manageable_type"
+                                    >Scope <span v-if="!!$page.props.auth.user?.manageable_type" class="text-destructive">*</span></Label
+                                >
                                 <select
                                     id="manageable_type"
                                     v-model="form.manageable_type"

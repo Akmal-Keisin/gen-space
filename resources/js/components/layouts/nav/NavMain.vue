@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/sidebar';
 import { Link, usePage } from '@inertiajs/vue3';
 import { ChevronRight, type LucideIcon } from 'lucide-vue-next';
-import { computed } from 'vue';
 
 defineProps<{
     items: {

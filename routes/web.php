@@ -16,3 +16,4 @@ require __DIR__.'/settings.php';
 require __DIR__.'/security.php';
 require __DIR__.'/master-data.php';
 require __DIR__.'/scheduling.php';
+require __DIR__.'/attendance.php';
