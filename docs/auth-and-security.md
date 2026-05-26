@@ -2,12 +2,11 @@
 
 ## Auth Guards
 
-GenSpace intentionally uses two separate Laravel auth guards. See [architecture.md](./architecture.md#auth-guards) for the rationale.
+GenSpace currently uses the default `web` guard configured specifically for Admin authentication. See [architecture.md](./architecture.md#auth-guards) for the rationale.
 
 | Guard   | Model              | Table    | Current Use                                          |
 | ------- | ------------------ | -------- | ---------------------------------------------------- |
-| `admin` | `App\Models\Admin` | `admins` | Admin panel (this application)                       |
-| `web`   | `App\Models\User`  | `users`  | Reserved — future user-facing mobile app or platform |
+| `web`   | `App\Models\Admin` | `admins` | Admin panel (this application)                       |
 
 ---
 
@@ -105,6 +104,17 @@ Defined in `app/Constant/Permissions.php`. Organized by module:
 | `scheduling:edit`   | Edit schedules       |
 | `scheduling:delete` | Delete schedules     |
 | `scheduling:detail` | View schedule detail |
+
+### Attendance (`MAIN_ATTENDANCE`)
+| Permission                  | Description                  |
+| --------------------------- | ---------------------------- |
+| `attendance:view`           | List attendance sessions     |
+| `attendance:create`         | Create attendance sessions   |
+| `attendance:edit`           | Edit attendance sessions     |
+| `attendance:delete`         | Delete attendance sessions   |
+| `attendance:detail`         | View session detail          |
+| `attendance:scan`           | QR scanner for attendance    |
+| `attendance.dashboard:view` | View the attendance dashboard|
 
 ---
 

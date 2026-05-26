@@ -13,44 +13,44 @@ use Inertia\Response;
 
 class ViewVillageController extends Controller
 {
-    public function index(Request $request): Response
-    {
-        $search = $request->input('search');
+	public function index(Request $request): Response
+	{
+		$search = $request->input('search');
 
-        $villages = Village::with('region')
-            ->when($search, fn ($query) => $query->where('name', 'like', "%{$search}%"))
-            ->latest('id')
-            ->paginate(15)
-            ->withQueryString();
+		$villages = Village::with('region')
+			->when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
+			->latest('id')
+			->paginate(15)
+			->withQueryString();
 
-        return Inertia::render('Main/Master/Village/Index', [
-            'villages' => VillageResource::collection($villages),
-            'can' => [
-                'create' => Gate::allows('master-data.village:create'),
-                'edit' => Gate::allows('master-data.village:edit'),
-                'delete' => Gate::allows('master-data.village:delete'),
-            ],
-        ]);
-    }
+		return Inertia::render('Main/Master/Village/Index', [
+			'villages' => VillageResource::collection($villages),
+			'can' => [
+				'create' => Gate::allows('master-data.village:create'),
+				'edit' => Gate::allows('master-data.village:edit'),
+				'delete' => Gate::allows('master-data.village:delete'),
+			],
+		]);
+	}
 
-    public function create(): Response
-    {
-        return Inertia::render('Main/Master/Village/Create', [
-            'regions' => Region::orderBy('name')->get(['id', 'name']),
-            'can' => [
-                'create' => Gate::allows('master-data.village:create'),
-            ],
-        ]);
-    }
+	public function create(): Response
+	{
+		return Inertia::render('Main/Master/Village/Create', [
+			'regions' => Region::orderBy('name', 'asc')->get(['id', 'name']),
+			'can' => [
+				'create' => Gate::allows('master-data.village:create'),
+			],
+		]);
+	}
 
-    public function edit(Village $village): Response
-    {
-        return Inertia::render('Main/Master/Village/Edit', [
-            'village' => new VillageResource($village),
-            'regions' => Region::orderBy('name')->get(['id', 'name']),
-            'can' => [
-                'edit' => Gate::allows('master-data.village:edit'),
-            ],
-        ]);
-    }
+	public function edit(Village $village): Response
+	{
+		return Inertia::render('Main/Master/Village/Edit', [
+			'village' => new VillageResource($village),
+			'regions' => Region::orderBy('name', 'asc')->get(['id', 'name']),
+			'can' => [
+				'edit' => Gate::allows('master-data.village:edit'),
+			],
+		]);
+	}
 }

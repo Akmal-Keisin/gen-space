@@ -28,6 +28,7 @@ import {
     Tooltip,
 } from 'chart.js';
 import { Bar, Doughnut, Line } from 'vue-chartjs';
+import MonthPicker from '@/components/ui/month-picker/MonthPicker.vue';
 
 // Register Chart.js components
 ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale, ArcElement, LineElement, PointElement, Filler);
@@ -306,7 +307,7 @@ const getStatusBadgeVariant = (rate: number) => {
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-sm font-medium text-muted-foreground">{{ __('Month') }}:</label>
-                            <input type="month" v-model="selectedMonth" class="rounded-md border border-border bg-background px-3 py-1.5 text-sm" />
+                            <MonthPicker v-model="selectedMonth" />
                         </div>
                     </CardHeader>
                     <CardContent class="h-[320px] pt-4">

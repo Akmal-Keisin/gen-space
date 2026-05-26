@@ -210,7 +210,6 @@ defineProps<{
                 <div
                     class="relative rounded-2xl border border-border/60 p-7 backdrop-blur-sm"
                     style="
-                        background: hsl(162 35% 96% / 0.85);
                         box-shadow:
                             0 4px 24px hsl(162 72% 27% / 0.08),
                             0 1px 4px hsl(162 72% 27% / 0.05);

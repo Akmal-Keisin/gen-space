@@ -73,16 +73,7 @@ const features = [
     <div class="gs-page relative min-h-screen overflow-x-hidden bg-background text-foreground">
         <!-- ── Animated Background ── -->
         <div class="pointer-events-none fixed inset-0 z-0">
-            <!-- Radial gradient blobs -->
-            <div
-                class="absolute inset-0"
-                style="
-                    background:
-                        radial-gradient(ellipse 80% 60% at 10% -10%, hsl(162 72% 85%) 0%, transparent 60%),
-                        radial-gradient(ellipse 60% 50% at 90% 80%, hsl(204 60% 88%) 0%, transparent 55%),
-                        radial-gradient(ellipse 50% 40% at 50% 50%, hsl(176 60% 92%) 0%, transparent 70%);
-                "
-            />
+            
             <!-- Subtle mesh grid -->
             <div
                 class="absolute inset-0"

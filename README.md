@@ -12,18 +12,19 @@ A Laravel-based community and organization management system with comprehensive 
     - **Inertia.js**: Monolith approach with a decoupled Vue frontend.
     - **Spatie Laravel Permission**: Granular role and permission management.
     - **Laravel Resources**: Consistent data transformation for Inertia responses.
-    - **Phone-based Auth**: Primary identifier for users and admins is the phone number.
+    - **Authentication Profiles**: Primary identifier for users is their phone number, while Admins use a designated username.
 
 ## Project Structure
 
-- `app/Http/Controllers/`: Domain-organized controllers (Auth, Main, Security, Settings) and it's children hierarchy.
+- `app/Http/Controllers/`: Domain-organized controllers (`Auth`, `Main`, `Security`, `Settings`) along with root-level controllers like `ViewDashboardController.php`.
 - `app/Http/Resources/`: Eloquent resources for consistent data transformation for Inertia responses.
-- `app/Models/`: Core domain models including `User`, `Admin`, `Village`, `Group`, `Region`, and `Schedule`.
+- `app/Models/`: Core domain models including `User` (and associated `User*Data` models), `Admin`, `Village`, `Group`, `Region`, `Schedule`, `Attendance`, and `AttendanceUser`.
 - `resources/js/pages/`: Inertia page components organized by domain.
 - `resources/js/components/`: Reusable Vue components, including Shadcn-inspired UI elements in `ui/`.
 - `lang/`: Localization dictionaries for English (`en`) and Indonesian (`id`).
 - `database/migrations/`: Structured database schema reflecting the complex user data model.
-- `routes/`: Web routes partitioned by domain (`auth.php`, `master-data.php`, `security.php`, `settings.php`, `scheduling.php`, and `attendance.php`). Note that `scheduling.php` includes both list and calendar view data endpoints.
+- `routes/`: Web routes partitioned by domain (`auth.php`, `master-data.php`, `security.php`, `settings.php`, `scheduling.php`, `attendance.php`), along with `web.php` for root application routes and `console.php`. Note that `scheduling.php` includes both list and calendar view data endpoints.
+- `docs/`: For the documentation of project, this will be updated when needed. Try to read from here first to get a big picture of the project and understand the context of the project faster. Do not read the code directly, as it is not well-organized and will be confusing.
 
 ## Key Commands
 
@@ -44,7 +45,7 @@ A Laravel-based community and organization management system with comprehensive 
 
 ## Development Conventions
 
-- **Authentication**: Authentication is strictly phone-number based. Password defaults to a combination of name and phone digits if not provided during creation.
+- **Authentication**: User authentication is strictly phone-number based (passwords default to a combination of name and phone digits if not provided during creation). Admin authentication uses a designated `username`.
 - **State Management**: Uses Inertia's built-in state management; complex frontend state should prefer Vue Composables in `resources/js/composables/`.
 - **Localization**: All user-facing strings must be localized using the `useTrans` composable on the frontend and standard Laravel `__()` on the backend. Supports English (`en`) and Indonesian (`id`).
 - **Permissions**: Gate checks are consistently used in controllers and passed to Inertia pages via the `can` prop.

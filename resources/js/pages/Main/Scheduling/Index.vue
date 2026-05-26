@@ -68,7 +68,7 @@ function deleteSchedule(id: number) {
                         <Button
                             variant="ghost"
                             size="sm"
-                            :class="[viewMode === 'list' ? 'bg-background shadow-sm' : 'hover:bg-background/50']"
+                            :class="[viewMode === 'list' ? 'bg-accent text-accent-foreground shadow-sm' : '']"
                             @click="viewMode = 'list'"
                         >
                             <List class="mr-2 h-4 w-4" />
@@ -77,7 +77,7 @@ function deleteSchedule(id: number) {
                         <Button
                             variant="ghost"
                             size="sm"
-                            :class="[viewMode === 'calendar' ? 'bg-background shadow-sm' : 'hover:bg-background/50']"
+                            :class="[viewMode === 'calendar' ? 'bg-accent text-accent-foreground shadow-sm' : '']"
                             @click="viewMode = 'calendar'"
                         >
                             <Calendar class="mr-2 h-4 w-4" />

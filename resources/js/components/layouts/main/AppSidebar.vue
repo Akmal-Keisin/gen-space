@@ -6,7 +6,7 @@ import { Link } from '@inertiajs/vue3';
 
 import NavSecurity from '@/components/layouts/nav/NavSecurity.vue';
 import { useTrans } from '@/composables/useTrans';
-import { CalendarDays, KeyRound, LayoutDashboard, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
+import { CalendarDays, FileCheck, KeyRound, LayoutDashboard, MapPinHouse, Shield, UserCog, Users2 } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { route } from 'ziggy-js';
 import NavMain from '../nav/NavMain.vue';
@@ -52,7 +52,7 @@ const data = computed(() => ({
         {
             title: __('attendance.title') as string,
             url: '#',
-            icon: CalendarDays,
+            icon: FileCheck,
             isActive: true,
             items: [
                 { title: __('dashboard.title') as string, url: route('attendance.dashboard.index') },

@@ -78,16 +78,13 @@ GenSpace follows a deliberate single-responsibility naming pattern:
 
 ## Auth Guards
 
-GenSpace uses **two separate Laravel auth guards**:
+GenSpace configures the default `web` auth guard to point to the `admins` provider:
 
 | Guard   | Model              | Table    | Purpose                                                         |
 | ------- | ------------------ | -------- | --------------------------------------------------------------- |
-| `admin` | `App\Models\Admin` | `admins` | Admin panel — current web application                           |
-| `web`   | `App\Models\User`  | `users`  | Reserved for future user-facing mobile app or separate platform |
+| `web`   | `App\Models\Admin` | `admins` | Admin panel — current web application                           |
 
-This separation ensures that adding a user-facing app in the future does not conflict with admin authentication. The `web` guard is intentionally kept isolated from the current admin panel.
-
-All current routes in the admin panel use the `admin` guard via `auth:admin` middleware (configured in `config/auth.php`).
+All current routes in the admin panel use the standard `auth` middleware which resolves to this `web` guard (configured in `config/auth.php`).
 
 ---
 

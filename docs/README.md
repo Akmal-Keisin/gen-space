@@ -29,6 +29,7 @@
 | Users — Job Data | [modules/master-data/users/user-data/job.md](./modules/master-data/users/user-data/job.md) | Employment profile |
 | Users — Marriage Data | [modules/master-data/users/user-data/marriage.md](./modules/master-data/users/user-data/marriage.md) | Marriage readiness profile |
 | Scheduling | [modules/scheduling/spec.md](./modules/scheduling/spec.md) | Event schedules with geo-scoping |
+| Attendance | [modules/attendance/spec.md](./modules/attendance/spec.md) | Attendance tracking, scanning, and geo-scoped dashboards |
 | Security — Overview | [modules/security/spec.md](./modules/security/spec.md) | Admin panel security module |
 | Security — Admins | [modules/security/admins.md](./modules/security/admins.md) | Admin account management |
 | Security — Roles | [modules/security/roles.md](./modules/security/roles.md) | Role management (Spatie) |
@@ -39,7 +40,7 @@
 
 ## Key Concepts to Know First
 
-1. **Two separate auth guards** — `admin` (admins table) and `web` (users table, reserved for future user-facing platform). All current admin panel routes use the `admin` guard.
+1. **Auth Guard** — The application currently uses the default `web` guard, which is specifically configured to authenticate admins via the `admins` provider.
 2. **Geo-hierarchy** — Data is scoped by `Region → Village → Group`. Every admin is assigned a `manageable_type` + `manageable_id` that limits what data they can see.
 3. **Global Query Scopes** — Four Eloquent scopes (`RegionScope`, `VillageScope`, `GroupScope`, `UserScope`) automatically filter DB queries based on the authenticated admin's manageable entity.
 4. **Spatie RBAC** — All route access is gated by named permission strings (e.g., `master-data.region:view`). See [auth-and-security.md](./auth-and-security.md) for the full list.
